@@ -191,25 +191,46 @@ address { font-style: normal; }
   margin-bottom: 27px;
 }
 .home-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(18px, 3.2vw, 44px); }
-.home-service { padding-top: 15px; border-top: 2px solid #c4d5c9; }
+.clinic-icon { width: 22px; height: 22px; }
+.icon-tile { display: grid; width: 43px; height: 43px; flex: none; place-items: center; border-radius: 8px; background: #eaf2ec; color: var(--green); }
+.service-card-link { display: block; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 9px; }
+.service-card-link:hover, .service-card-link:focus-visible { background: #f6f9f6; border-color: #8ba596; }
+.service-card-link .icon-tile { margin-bottom: 11px; }
 .home-service h3, .home-provider h3 { font-size: clamp(1.1rem, 1.54vw, 1.25rem); line-height: 1.45; }
-.home-service h3 a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.home-service h3 a:hover, .home-service h3 span { color: var(--green); }
+.home-service h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.link-arrow { color: var(--green); }
 .home-service ul, .home-service p { margin: 8px 0 0; color: var(--muted); }
 .home-service ul { padding-left: 1.17rem; }
 .home-service li + li { margin-top: 3px; }
 .home-service li::marker { color: var(--green); }
 .home-team { background: var(--mist); }
-.home-team-layout, .home-visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 27px clamp(28px, 6vw, 90px); }
+.home-team-layout, .home-guide, .home-visit, .home-faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 27px clamp(28px, 6vw, 90px); }
 .home-section-copy p { margin-block: 12px; max-width: 39ch; color: var(--muted); }
 .home-provider { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 17px 24px; }
 .home-provider img { width: clamp(105px, 12vw, 156px); height: auto; border-radius: 8px; }
 .home-provider p { margin-top: 4px; color: var(--muted); }
+.home-guide, .home-faq-layout { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: start; }
+.home-guide-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.home-guide-links li { border-bottom: 1px solid var(--line); }
+.home-guide-links a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 6px; border-radius: 6px; }
+.home-guide-links a:hover, .home-guide-links a:focus-visible { background: #f3f7f3; }
+.home-guide-links small { display: block; margin-top: 2px; color: var(--muted); font-size: .91rem; }
+.home-visit { border-top: 1px solid var(--line); }
 .home-visit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding: clamp(16px, 2.2vw, 30px); border: 1px solid var(--line); border-radius: 8px; }
 .home-visit-details > :first-child { grid-row: span 2; }
 .home-visit-details dt { color: var(--muted); font-size: .84rem; font-weight: 600; }
 .home-visit-details dd + dd { margin-top: 8px; }
 .home-visit-details .text-link { font-size: .92rem; }
+.home-faq { background: var(--mist); }
+.home-faq-list details { border-bottom: 1px solid var(--line); }
+.home-faq-list details:first-child { border-top: 1px solid var(--line); }
+.home-faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 47px; padding: 10px 8px; font-weight: 600; cursor: pointer; list-style: none; }
+.home-faq-list summary::-webkit-details-marker { display: none; }
+.home-faq-list summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; transform: rotate(45deg); border: solid var(--green); border-width: 0 2px 2px 0; }
+.home-faq-list details[open] summary::after { transform: rotate(225deg); }
+.home-faq-list summary:hover { color: var(--green); }
+.home-faq-list p { padding: 0 8px 13px; color: var(--muted); }
+.home-faq-list p a { color: var(--green); font-weight: 600; }
 
 .page-intro { background: var(--mist); padding-block: clamp(35px, 5.6vw, 76px); }
 .page-intro h1, .search-page h1 {
@@ -230,6 +251,7 @@ address { font-style: normal; }
 }
 .detail-row:last-child { border-bottom: 1px solid var(--line); }
 .detail-copy p { margin-bottom: 8px; color: var(--muted); }
+.detail-copy .text-link { margin-top: 9px; }
 .detail-row ul, .visit-policy ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
 .detail-row li, .visit-policy li { margin-block: 3px 7px; }
 .detail-row li::marker, .visit-policy li::marker { color: var(--green); }
@@ -258,6 +280,17 @@ address { font-style: normal; }
 .visit-questions p { margin-top: 3px; }
 .policy-links { display: flex; flex-wrap: wrap; gap: 9px 21px; margin-top: 16px; }
 
+.guide-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.guide-nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; color: var(--green); font-size: .91rem; font-weight: 600; }
+.guide-nav a:hover { background: var(--mist); border-color: #8ba596; }
+.guide-topic { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: 14px 35px; padding: clamp(19px, 3.2vw, 34px) clamp(11px, 1.4vw, 20px); border-top: 1px solid var(--line); scroll-margin-top: 15px; }
+.guide-topic:last-child { border-bottom: 1px solid var(--line); }
+.guide-topic:target { background: #f4f8f4; box-shadow: inset 3px 0 var(--green); }
+.guide-topic ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+.guide-topic li + li { margin-top: 8px; }
+.guide-topic li::marker { color: var(--green); }
+.guide-topic li .text-link { display: inline; }
+
 .search-page { min-height: 52vh; padding-block: clamp(36px, 5vw, 76px); overflow-wrap: anywhere; }
 .search-summary { margin-top: 16px; color: var(--muted); }
 .search-result-list { max-width: 47rem; margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -266,6 +299,12 @@ address { font-style: normal; }
 .search-result-link:hover .search-result-title { color: var(--green-hover); }
 .search-result-title { color: var(--green); font-size: 1.16rem; }
 .search-result-description { margin-top: 5px; color: var(--muted); }
+.search-result-link[href^="/patient-guide/"] .search-result-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 
 .site-footer { background: #283b32; color: #fff; padding-block: 20px; font-size: .88rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 26px; }
@@ -279,14 +318,16 @@ address { font-style: normal; }
   .team-layout { gap: 25px; }
   .provider-photo { grid-template-columns: 1fr; gap: 10px; }
 }
-@media (max-width: 730px) {
+@media (max-width: 830px) {
   .utility-inner { gap: 1px 14px; font-size: .76rem; min-height: 32px; }
   .header-inner { min-height: 0; grid-template-columns: 1fr auto; gap: 1px 12px; padding-bottom: 12px; }
   .brand img { width: 79px; }
   .report-link { min-height: 42px; padding: 8px 11px; font-size: .85rem; }
-  .site-header nav { grid-column: 1 / -1; grid-row: 2; justify-content: start; margin-left: -8px; gap: 6px; }
+  .site-header nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: start; margin-left: -8px; gap: 4px; }
   .site-header nav a { padding: 8px; }
   .site-search { grid-column: 1 / -1; grid-row: 3; height: 39px; margin-top: 5px; }
+}
+@media (max-width: 730px) {
   .hero-image { object-position: 54% 43%; }
   .hero-banner::after { background: linear-gradient(0deg, rgb(10 26 22 / .95), rgb(10 26 22 / .81) 40%, rgb(10 26 22 / .49) 63%, rgb(10 26 22 / .06) 100%); }
   .hero-content { align-items: end; min-height: clamp(470px, 115vw, 575px); padding-block: 28px 30px; }
@@ -294,9 +335,28 @@ address { font-style: normal; }
   .hero-description { max-width: 25rem; }
   .actions { margin-top: 18px; }
   .button { padding-inline: 13px; font-size: .9rem; min-height: 44px; }
-  .home-service-grid, .home-team-layout, .home-visit, .detail-row, .team-layout, .visit-layout { grid-template-columns: 1fr; }
+  .home-service-grid, .home-team-layout, .home-guide, .home-visit, .home-faq-layout, .guide-topic, .detail-row, .team-layout, .visit-layout { grid-template-columns: 1fr; }
   .detail-row h2 br { display: none; }
   .provider-photo { grid-template-columns: auto 1fr; gap: 15px; }
   .provider-list li { grid-template-columns: 1fr; gap: 3px; }
   .visit-policy { padding-block: 6px 0; }
+}
+
+@keyframes clinic-arrive {
+  from { opacity: .82; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-copy { animation: clinic-arrive .36s ease-out both; }
+  .home-faq-list details[open] p { animation: clinic-arrive .18s ease-out both; }
+  .service-card-link, .home-guide-links a, .button, .guide-nav a { transition: background-color .18s ease-out, border-color .18s ease-out; }
+  .icon-tile, .link-arrow, .text-link > span[aria-hidden], .home-faq-list summary::after { transition: transform .18s ease-out; }
+  .service-card-link:is(:hover, :focus-visible) .icon-tile, .home-guide-links a:is(:hover, :focus-visible) .icon-tile { transform: translateY(-2px); }
+  .service-card-link:is(:hover, :focus-visible) .link-arrow, .home-guide-links a:is(:hover, :focus-visible) .link-arrow, .text-link:is(:hover, :focus-visible) > span[aria-hidden] { transform: translateX(3px); }
+
+  @supports (animation-timeline: view()) {
+    .reveal-section { animation: clinic-arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
+  }
 }

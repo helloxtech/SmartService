@@ -3,6 +3,7 @@
 import servicesHtml from "../services/index.html?raw";
 import teamHtml from "../team/index.html?raw";
 import visitHtml from "../visit/index.html?raw";
+import patientGuideHtml from "../patient-guide/index.html?raw";
 
 type SearchEntry = {
   title: string;
@@ -53,7 +54,12 @@ function buildSearchIndex(): SearchEntry[] {
     entryFromElement(section, "Plan your visit", "/visit/"),
   );
 
-  return [...serviceEntries, ...teamEntry, ...visitEntries];
+  const patientGuide = documentFrom(patientGuideHtml);
+  const guideEntries = Array.from(patientGuide.querySelectorAll<HTMLElement>(".guide-topic[id]")).map((section) =>
+    entryFromElement(section, "Patient guide", `/patient-guide/#${section.id}`),
+  );
+
+  return [...serviceEntries, ...teamEntry, ...visitEntries, ...guideEntries];
 }
 
 function matches(entry: SearchEntry, query: string) {
@@ -108,7 +114,7 @@ if (input) input.value = query;
 
 if (summary && results) {
   if (!query) {
-    summary.textContent = "Enter a service, provider, or visit detail to search the clinic website.";
+    summary.textContent = "Search for a service, care provider, or patient guide topic.";
   } else {
     const matchesForQuery = buildSearchIndex()
       .filter((entry) => matches(entry, query))

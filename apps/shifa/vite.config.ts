@@ -2,14 +2,33 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Bandage, ClipboardList, FileText, HeartHandshake, LifeBuoy, Pill, Stethoscope } from "lucide-react";
 
 const clinicPages = {
     clinic: "index.html",
     services: "services/index.html",
     team: "team/index.html",
     visit: "visit/index.html",
+    patientGuide: "patient-guide/index.html",
     search: "search/index.html",
 };
+
+const clinicIcons = Object.fromEntries(Object.entries({
+    bandage: Bandage,
+    checklist: ClipboardList,
+    results: FileText,
+    family: HeartHandshake,
+    help: LifeBuoy,
+    prescriptions: Pill,
+    stethoscope: Stethoscope,
+}).map(([name, Icon]) => [name, renderToStaticMarkup(createElement(Icon, {
+    className: "clinic-icon",
+    strokeWidth: 1.7,
+    "aria-hidden": true,
+    focusable: false,
+}))]));
 
 const clinicFonts = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +51,8 @@ export default defineConfig({
                 return html
                     .replace("<!-- clinic-styles -->", () => `${clinicFonts}\n<style>\n${clinicPart("styles.css")}</style>`)
                     .replace("<!-- clinic-header -->", () => header)
-                    .replace("<!-- clinic-footer -->", () => clinicPart("footer.html"));
+                    .replace("<!-- clinic-footer -->", () => clinicPart("footer.html"))
+                    .replace(/<!-- clinic-icon:([a-z-]+) -->/g, (placeholder, name: string) => clinicIcons[name] ?? placeholder);
             },
         },
     }],

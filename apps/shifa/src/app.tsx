@@ -117,8 +117,9 @@ export function App()
             if (!controller.signal.aborted) close(true); 
         }
     }
-    return <><div className="app-top"><div className="brand">Shifa<span> / {zh ? "患者报告" : "Patient reports"}</span></div></div>
-        {access.kind === "report" ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close()} expiresAt={access.expiresAt} /></Suspense> : <main className="entry"><section className="entry-card">
+    return access.kind === "report"
+        ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close()} expiresAt={access.expiresAt} /></Suspense>
+        : <main className="entry"><section className="entry-card">
             <img className="entry-logo" src={shifaLogo} width={153} height={100} alt="Shifa Medical Clinic" />
             <h1>{access.kind === "waiting" ? (zh ? "核对后即可查看" : "Ready for patient approval") : (zh ? "查看患者的就诊报告" : "A clearer picture of your patient's health")}</h1>
             {access.kind === "waiting" ? <><p>{zh ? "请让患者核对下面的短语，并在 Carmen 中点击“允许”。" : "Ask the patient to match this phrase and tap Allow in Carmen."}</p><div className="phrase">{access.phrase}</div><p className="muted">{zh ? "此请求约两分钟后过期。请确认患者手机收到相同短语；否则重新核对代码。" : "This request expires in about two minutes. If the phone does not show this phrase, check the code again."}</p><button className="text-button" onClick={() => close()}>{zh ? "重新输入" : "Enter another code"}</button></> : <>
@@ -145,6 +146,5 @@ export function App()
                 </form>
                 <p className="privacy-note">{demoOnly ? "All demo records are fictional. This site currently does not accept patient reports." : "Everyday records stay on the patient's phone. Only a selected snapshot is uploaded, with access ending and server deletion following expiry."}</p>
             </>}
-        </section></main>}
-    </>;
+        </section></main>;
 }

@@ -1,4 +1,14 @@
-:root {
+body.reports-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.report-app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
   font-family:
     Inter,
     -apple-system,
@@ -9,41 +19,30 @@
   background: #f3f5f9;
   font-synthesis: none;
   font-size: 14px;
+  line-height: normal;
 }
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  min-width: 320px;
-}
-button,
-input,
-select {
+:where(.report-app) :is(button, input, select) {
   font: inherit;
 }
-button {
+:where(.report-app) button {
   cursor: pointer;
 }
-button:disabled {
+:where(.report-app) button:disabled {
   cursor: default;
   opacity: 0.5;
 }
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
+:where(.report-app) :is(button, input, select):focus-visible {
   outline: 3px solid #67bcb9;
   outline-offset: 2px;
 }
-button {
+:where(.report-app) button {
   border: 1px solid #d8e2ea;
   border-radius: 5px;
   background: white;
   color: #173551;
   padding: 9px 12px;
 }
-input,
-select {
+:where(.report-app) :is(input, select) {
   border: 1px solid #cbd7e0;
   border-radius: 5px;
   background: white;
@@ -80,30 +79,6 @@ small,
 .muted {
   color: #687e90;
 }
-.app-top {
-  height: 54px;
-  border-bottom: 1px solid #dce6ed;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-.brand {
-  font-size: 27px;
-  font-weight: 760;
-  letter-spacing: -1px;
-  color: #0b2c51;
-}
-.brand span {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0;
-  margin-left: 18px;
-}
 .language {
   display: flex;
   gap: 5px;
@@ -123,8 +98,9 @@ small,
 .report-shell {
   display: grid;
   grid-template-columns: 202px minmax(0, 1fr);
+  width: 100%;
   max-width: 1920px;
-  margin: auto;
+  margin-inline: auto;
   background: #f3f5f9;
 }
 .measure-sidebar {
@@ -902,7 +878,7 @@ th button {
   border: 0;
 }
 .entry {
-  min-height: calc(100vh - 62px);
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
@@ -1127,17 +1103,6 @@ th button {
   }
 }
 @media (max-width: 700px) {
-  .app-top {
-    height: 50px;
-    padding: 0 16px;
-  }
-  .brand {
-    font-size: 23px;
-  }
-  .brand span {
-    font-size: 11px;
-    margin-left: 10px;
-  }
   .report-shell {
     display: flex;
     flex-direction: column;
@@ -1303,10 +1268,14 @@ th button {
   }
 }
 @media print {
-  body {
+  body.reports-page,
+  .report-app {
+    display: block;
+    min-height: 0;
     background: #fff;
   }
-  .app-top,
+  .reports-page > .skip,
+  .reports-page > .site-header,
   .measure-sidebar,
   .report-tabs,
   .analysis-controls,
@@ -1724,7 +1693,7 @@ th button {
 /* Keep the current date and aggregation scope available beside lower charts. */
 .analysis-controls {
   position: sticky;
-  top: 54px;
+  top: 0;
   z-index: 4;
   box-shadow: 0 5px 12px rgb(20 44 66 / 8%);
 }

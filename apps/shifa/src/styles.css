@@ -945,8 +945,8 @@ th button {
   align-items: center;
   min-height: 44px;
   padding-inline-end: 48px;
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 700;
 }
 .entry-code-help summary {
   position: absolute;

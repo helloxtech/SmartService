@@ -161,25 +161,6 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
   font-size: .75rem;
 }
 
-.report-wrap { margin-top: clamp(23px, 3vw, 40px); scroll-margin-top: 24px; }
-
-.report-band {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 12px 30px;
-  padding: 20px 25px;
-  border: 1px solid #e6d4ca;
-  border-radius: 12px;
-  background: var(--mist);
-}
-
-.report-band .eyebrow { margin-bottom: 4px; font-size: .88rem; }
-.report-band h2 { font: 600 1.33rem/1.25 var(--heading); letter-spacing: -.015em; margin-bottom: 4px; }
-.report-band p:last-child { margin: 0; color: var(--muted); }
-.report-band .button { border-color: #b89d90; background: #fffdf9; color: var(--accent); }
-.report-band .button:hover { background: #f0dfd4; border-color: var(--accent); }
-
 .section { padding-block: clamp(54px, 7vw, 100px); scroll-margin-top: 12px; }
 .section h2 { margin-bottom: 25px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -253,9 +234,6 @@ footer a:focus-visible { outline-color: #fff; }
   .hero-facts { gap: 12px 17px; margin-top: 21px; padding-top: 13px; font-size: .88rem; }
   .hero-media { height: clamp(207px, 58vw, 365px); border-radius: 14px; }
   .hero-media img { object-position: 59% 45%; }
-  .report-wrap { margin-top: 18px; }
-  .report-band { grid-template-columns: 1fr; padding: 17px; }
-  .report-band .button { justify-self: start; }
   .section { padding-block: 49px; }
   .cards, .team-grid, .visit-grid { grid-template-columns: 1fr; gap: 22px; }
   .providers { gap: 13px; }

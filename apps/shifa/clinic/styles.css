@@ -334,17 +334,17 @@ address { font-style: normal; }
 .visit-questions li:last-child details { border-bottom: 0; }
 .policy-links { display: grid; gap: 7px; margin-top: 13px; }
 .policy-links a { justify-self: start; padding-block: 4px; }
+.visit-policy :is(a, summary) { font-weight: 400; }
 
 .guide-intro { background: #edf3ee; padding-block: clamp(32px, 5vw, 68px); }
 .guide-intro-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(242px, .76fr); align-items: center; gap: 30px clamp(30px, 8vw, 125px); }
 .guide-intro p { max-width: 35rem; }
 .guide-nav { padding: 4px 16px; border: 1px solid #dce6dd; border-radius: 15px; background: #f9fbf8; }
-.guide-nav a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 48px; padding: 6px 3px; color: #2b5142; font-size: .94rem; font-weight: 700; }
+.guide-nav a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; min-height: 48px; padding: 6px 3px; color: #2b5142; font-size: .94rem; font-weight: 400; }
 .guide-nav a + a { border-top: 1px solid #e0e8df; }
 .guide-nav a:hover { color: var(--green-hover); background: #eef4ee; }
 .guide-nav .icon-tile { width: 34px; height: 34px; }
 .guide-nav .clinic-icon { width: 17px; height: 17px; }
-.guide-nav a > :last-child { padding-inline: 5px; }
 .guide-visit, .guide-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 25px); }
 .guide-visit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
 .guide-visit-notes { display: grid; gap: 12px; }

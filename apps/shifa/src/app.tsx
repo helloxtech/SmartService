@@ -120,10 +120,12 @@ export function App()
     return access.kind === "report"
         ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close()} expiresAt={access.expiresAt} /></Suspense>
         : <main className="entry"><section className="entry-card">
-            <img className="entry-logo" src={shifaLogo} width={153} height={100} alt="Shifa Medical Clinic" />
-            <h1>{access.kind === "waiting" ? (zh ? "核对后即可查看" : "Ready for patient approval") : (zh ? "查看患者的就诊报告" : "A clearer picture of your patient's health")}</h1>
+            <header className="entry-heading">
+                <img className="entry-logo" src={shifaLogo} width={153} height={100} alt="Shifa Medical Clinic" />
+                <h1>{access.kind === "waiting" ? (zh ? "核对后即可查看" : "Ready for patient approval") : (zh ? "查看共享报告" : "View a shared report")}</h1>
+            </header>
             {access.kind === "waiting" ? <><p>{zh ? "请让患者核对下面的短语，并在 Carmen 中点击“允许”。" : "Ask the patient to match this phrase and tap Allow in Carmen."}</p><div className="phrase">{access.phrase}</div><p className="muted">{zh ? "此请求约两分钟后过期。请确认患者手机收到相同短语；否则重新核对代码。" : "This request expires in about two minutes. If the phone does not show this phrase, check the code again."}</p><button className="text-button" onClick={() => close()}>{zh ? "重新输入" : "Enter another code"}</button></> : <>
-                <p>{demoOnly ? "Enter the demo code to open a sample report." : "Enter the patient's four-digit code. No account or sign-in required."}</p>
+                <p className="entry-intro">{demoOnly ? "Enter the demo code to open a sample report." : "Enter the four-digit code shared by the patient. No sign-in required."}</p>
                 {access.kind === "unavailable" && <p role="alert" className="error">{zh ? "访问已结束或暂时无法连接，请重新核对代码。" : "Access has ended or the connection is unavailable. Check the code and try again."}</p>}
                 <form onSubmit={(event) => 
                 {

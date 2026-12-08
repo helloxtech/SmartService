@@ -182,6 +182,16 @@ address { font-style: normal; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 600; }
 .text-link span { flex: none; }
 .text-link:hover { color: var(--green-hover); }
+.seasonal-care { background: #f7f4ee; border-bottom: 1px solid #e4ded3; }
+.seasonal-layout { display: grid; grid-template-columns: minmax(265px, .92fr) repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; padding-block: clamp(25px, 3vw, 40px); }
+.seasonal-layout h2 { align-self: center; border-inline-start: 3px solid var(--green); padding-inline-start: 13px; color: var(--ink); font-size: clamp(26px, 2.3vw, 31px); line-height: 1.14; }
+.seasonal-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 11px; min-height: 114px; padding: clamp(15px, 1.7vw, 21px); border: 1px solid #ded8cc; border-radius: 12px; background: var(--paper); box-shadow: 0 6px 20px rgb(30 45 35 / .045); }
+.seasonal-link .icon-tile { width: 40px; height: 40px; background: #e5efe8; }
+.seasonal-link .clinic-icon { width: 20px; height: 20px; }
+.seasonal-link strong, .seasonal-link small { display: block; }
+.seasonal-link strong { font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.seasonal-link small { margin-top: 5px; color: #46524c; font-size: .875rem; line-height: 1.45; }
+.seasonal-link:hover { background: #f7fbf7; border-color: #93ae9e; }
 .home-section-heading {
   display: flex;
   flex-wrap: wrap;
@@ -213,14 +223,20 @@ address { font-style: normal; }
 .home-team { background: #25463b; color: #fff; }
 .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 27px clamp(28px, 6vw, 90px); }
 .home-section-copy p { margin-block: 12px; max-width: 39ch; color: var(--muted); }
-.home-team-layout { grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); }
-.home-team .home-section-copy p { color: #dce9e1; }
-.home-team .text-link { color: #ecf7df; }
+.home-team-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.home-team .home-section-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 7px 20px; }
+.home-team .home-section-copy p { grid-column: 1; margin-block: 0; max-width: 58ch; color: #dce9e1; }
+.home-team .text-link { grid-column: 2; grid-row: 1 / span 2; color: #ecf7df; }
 .home-team .text-link:hover { color: #fff; }
 .home-team :focus-visible { outline-color: #ecf7df; }
 .home-team-roster, .home-guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.home-team-roster li { display: flex; align-items: center; gap: 11px; min-height: 82px; padding: 13px; border: 1px solid rgb(239 248 240 / .23); border-radius: 11px; background: rgb(255 255 255 / .07); }
-.provider-mark { display: grid; flex: none; width: 45px; height: 45px; place-items: center; border-radius: 50%; object-fit: cover; background: #dce9de; color: #285747; }
+.home-team-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-team-roster li { display: flex; align-items: flex-start; flex-direction: column; gap: 13px; padding: clamp(14px, 2vw, 23px); border: 1px solid rgb(239 248 240 / .23); border-radius: 13px; background: rgb(255 255 255 / .07); }
+.provider-mark { display: grid; flex: none; width: clamp(66px, 7vw, 88px); height: auto; aspect-ratio: 1; place-items: center; border-radius: 17px; object-fit: cover; background: #dce9de; color: #285747; }
+.provider-mark .clinic-icon { width: 32px; height: 32px; }
+.provider-mark--aguilar { overflow: hidden; }
+.provider-mark--aguilar img { width: 100%; height: auto; transform: scale(1.85); transform-origin: 41% top; }
+.home-team-roster strong { font-size: 1.05rem; }
 .home-team-roster li div span { display: block; margin-top: 2px; color: #dce9e1; font-size: .87rem; }
 .home-guide, .home-faq-layout { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: start; }
 .home-guide-links a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "icon arrow" "copy copy"; align-content: start; align-items: center; gap: 10px; height: 100%; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #f9fbf8; }
@@ -230,14 +246,16 @@ address { font-style: normal; }
 .home-guide-links a > .link-arrow { grid-area: arrow; }
 .home-guide-links small { display: block; margin-top: 2px; color: var(--muted); font-size: .91rem; }
 .home-visit { background: #f3eee6; }
-.home-visit-details { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; padding: clamp(15px, 2.25vw, 26px); border: 1px solid #e7dfd3; border-radius: 13px; background: var(--paper); }
-.visit-address { grid-row: span 2; padding: 15px; border-radius: 10px; background: #eaf2ec; }
+.home-visit-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.home-visit-address { display: flex; align-items: center; gap: 11px; margin-block: 18px; font-weight: 600; }
+.home-visit-address .icon-tile { background: var(--paper); }
+.home-visit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 24rem; margin-bottom: 20px; }
 .home-visit-details dt { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; color: var(--green); font-size: .89rem; font-weight: 700; }
-.home-visit-details .icon-tile { width: 30px; height: 30px; border-radius: 7px; }
+.home-visit-details .icon-tile { width: 30px; height: 30px; border-radius: 7px; background: var(--paper); }
 .home-visit-details .icon-tile svg { width: 17px; height: 17px; }
-.visit-address .icon-tile { background: var(--paper); }
-.home-visit-details dd + dd { margin-top: 10px; }
-.home-visit-details .text-link { font-size: .92rem; }
+.home-visit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.home-visit-links .text-link { font-size: .92rem; }
+.home-visit-map { display: block; width: 100%; height: clamp(240px, 30vw, 370px); border: 1px solid #d6dbce; border-radius: 14px; background: #e6ecdf; }
 .home-faq { background: var(--paper); }
 .home-faq-list details { border-bottom: 1px solid var(--line); }
 .home-faq-list details:first-child { border-top: 1px solid var(--line); }
@@ -281,6 +299,8 @@ address { font-style: normal; }
 .provider-photo figcaption span, .provider-list li span { color: var(--muted); font: 400 1rem/1.4 var(--body); }
 .provider-photo figcaption span { display: block; margin-top: 5px; }
 .provider-list li { display: grid; gap: 6px 14px; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: baseline; padding-block: 14px; }
+.provider-with-photo { display: flex; align-items: center; gap: 10px; }
+.provider-with-photo .provider-mark { width: 48px; border-radius: 8px; }
 .provider-bio { grid-column: 1 / -1; color: var(--muted); }
 .team-layout .text-link { margin-top: 17px; }
 .visit-layout { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1fr); gap: 26px clamp(25px, 4.4vw, 70px); }
@@ -334,6 +354,8 @@ address { font-style: normal; }
   .site-header nav { gap: 1px; }
   .team-layout { gap: 25px; }
   .provider-photo { grid-template-columns: 1fr; gap: 10px; }
+  .seasonal-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seasonal-layout h2 { grid-column: 1 / -1; }
 }
 @media (max-width: 830px) {
   .utility-inner { gap: 1px 14px; font-size: .76rem; min-height: 32px; }
@@ -343,6 +365,7 @@ address { font-style: normal; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: start; margin-left: -8px; gap: 4px; }
   .site-header nav a { padding: 8px; }
   .site-search { grid-column: 1 / -1; grid-row: 3; height: 39px; margin-top: 5px; }
+  .home-team-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 730px) {
   .hero-image { object-position: 54% 43%; }
@@ -353,13 +376,16 @@ address { font-style: normal; }
   .actions { margin-top: 18px; }
   .button { padding-inline: 13px; font-size: .9rem; min-height: 44px; }
   .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .guide-topic, .detail-row, .team-layout, .visit-layout { grid-template-columns: 1fr; }
-  .home-team-roster li { align-items: flex-start; flex-direction: column; justify-content: flex-start; gap: 8px; }
-  .home-visit-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .home-visit-details .visit-address { grid-column: 1 / -1; grid-row: auto; }
+  .home-team .home-section-copy { display: block; }
+  .home-team .home-section-copy p { margin-block: 9px; }
   .detail-row h2 br { display: none; }
   .provider-photo { grid-template-columns: auto 1fr; gap: 15px; }
   .provider-list li { grid-template-columns: 1fr; gap: 3px; }
   .visit-policy { padding-block: 6px 0; }
+}
+@media (max-width: 560px) {
+  .seasonal-layout { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .seasonal-link { min-height: 88px; }
 }
 
 @keyframes clinic-arrive {
@@ -371,7 +397,7 @@ address { font-style: normal; }
   html { scroll-behavior: smooth; }
   .hero-copy { animation: clinic-arrive .36s ease-out both; }
   .home-faq-list details[open] p { animation: clinic-arrive .18s ease-out both; }
-  .service-card-link, .home-guide-links a, .button, .guide-nav a { transition: background-color .18s ease-out, border-color .18s ease-out; }
+  .service-card-link, .seasonal-link, .home-guide-links a, .button, .guide-nav a { transition: background-color .18s ease-out, border-color .18s ease-out; }
   .icon-tile, .link-arrow, .text-link > span[aria-hidden], .home-faq-list summary::after { transition: transform .18s ease-out; }
   .service-card-link:is(:hover, :focus-visible) .icon-tile, .home-guide-links a:is(:hover, :focus-visible) .icon-tile { transform: translateY(-2px); }
   .service-card-link:is(:hover, :focus-visible) .link-arrow, .home-guide-links a:is(:hover, :focus-visible) .link-arrow, .text-link:is(:hover, :focus-visible) > span[aria-hidden] { transform: translateX(3px); }

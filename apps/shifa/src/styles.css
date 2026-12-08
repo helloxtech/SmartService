@@ -882,36 +882,48 @@ th button {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  background: #f5f9fc;
-  padding: 45px 20px;
+  background: #eef3ef;
+  padding: clamp(24px, 5vw, 58px) 20px;
 }
 .entry-card {
-  width: min(530px, 100%);
-  padding: 36px 40px;
+  width: min(500px, 100%);
+  padding: clamp(20px, 4vw, 34px);
   background: white;
-  border: 1px solid #dce6ed;
-  border-radius: 10px;
-  box-shadow: 0 12px 35px #12345608;
+  border: 1px solid #d8e3db;
+  border-radius: 16px;
+  box-shadow: 0 16px 42px rgb(35 67 50 / .08);
+}
+.entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2ebe4;
+  margin-bottom: 16px;
 }
 .entry-card h1 {
-  font-size: 28px;
-  line-height: 1.25;
+  margin: 0;
+  color: #204236;
+  font-size: clamp(22px, 3vw, 29px);
+  line-height: 1.14;
+  letter-spacing: -.025em;
 }
 .entry-card p {
-  color: #637d90;
+  color: #4d6258;
   font-size: 13px;
 }
+.entry-card .entry-intro { font-size: 14px; margin-bottom: 0; }
 .entry-logo {
   display: block;
-  width: 98px;
+  flex: none;
+  width: clamp(58px, 8vw, 78px);
   height: auto;
-  margin-bottom: 20px;
 }
 .entry-card form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  margin: 26px 0;
+  gap: 8px;
+  margin: 15px 0 18px;
 }
 .entry-code-heading {
   position: relative;
@@ -934,7 +946,7 @@ th button {
   place-items: center;
   list-style: none;
   border-radius: 6px;
-  color: #08646b;
+  color: #2f624f;
   cursor: pointer;
 }
 .entry-code-help summary::-webkit-details-marker {
@@ -942,17 +954,17 @@ th button {
 }
 .entry-code-help summary:hover,
 .entry-code-help[open] summary {
-  background: #edf9f8;
+  background: #edf5ee;
 }
 .entry-code-help summary:focus-visible {
-  outline: 2px solid #08646b;
+  outline: 2px solid #2f624f;
   outline-offset: 2px;
 }
 .entry-code-help-copy {
   padding: 12px;
-  border: 1px solid #dce6ed;
-  border-radius: 6px;
-  background: #f5f9fc;
+  border: 1px solid #d8e3db;
+  border-radius: 8px;
+  background: #f6f9f6;
 }
 .entry-code-help-copy p {
   margin: 0;
@@ -961,25 +973,32 @@ th button {
   margin-top: 8px;
 }
 .entry-card input {
+  border-color: #b6c8be;
+  border-radius: 9px;
+  background: #fbfcfa;
   font-size: 30px;
   letter-spacing: 0.42em;
   text-align: center;
   padding-left: 0.42em;
-  height: 58px;
+  height: 56px;
 }
 .entry-card form button {
-  background: #087f82;
+  background: #2f624f;
   color: white;
   border: 0;
-  height: 44px;
+  border-radius: 9px;
+  height: 48px;
   font-weight: 650;
 }
+.entry-card form button:not(:disabled):hover { background: #23513f; }
+.entry-card form button:disabled { background: #e2ece4; color: #50655a; opacity: 1; }
+.entry-card form :is(input, button):focus-visible { outline-color: #2f624f; }
 .entry-card .privacy-note {
-  font-size: 11px;
+  margin: 0;
+  font-size: 12px;
   line-height: 1.7;
-  border-top: 1px solid #e2eaf1;
-  margin-top: 22px;
-  padding-top: 18px;
+  border-top: 1px solid #e2ebe4;
+  padding-top: 14px;
 }
 .phrase {
   font-size: 25px;

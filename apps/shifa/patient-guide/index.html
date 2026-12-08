@@ -11,83 +11,102 @@
   <body>
     <!-- clinic-header -->
     <main id="main">
-      <section class="page-intro">
-        <div class="shell">
-          <h1>Patient guide</h1>
-          <p>Practical information for planning a visit, keeping track of next steps, and finding trusted health resources in B.C.</p>
-          <a class="button button-accent" href="https://shifamedical.cortico.ca/">Book an appointment <span aria-hidden="true">↗</span></a>
+      <section class="page-intro guide-intro">
+        <div class="shell guide-intro-layout">
+          <div>
+            <h1>Patient guide</h1>
+            <p>Practical information for planning a visit, keeping track of next steps, and finding trusted health resources in B.C.</p>
+            <a class="button button-accent" href="https://shifamedical.cortico.ca/" data-booking-preview>Book an appointment <span aria-hidden="true">↗</span></a>
+          </div>
+          <nav class="guide-nav" aria-label="On this page">
+            <a href="#appointments"><span class="icon-tile"><!-- clinic-icon:hours --></span><span>Plan your visit</span><span aria-hidden="true">↓</span></a>
+            <a href="#covid-19"><span class="icon-tile"><!-- clinic-icon:safety --></span><span>COVID-19 &amp; flu</span><span aria-hidden="true">↓</span></a>
+            <a href="#contact"><span class="icon-tile"><!-- clinic-icon:help --></span><span>Contact &amp; health resources</span><span aria-hidden="true">↓</span></a>
+          </nav>
         </div>
       </section>
 
-      <div class="shell section guide-topics">
-        <nav class="guide-nav" aria-label="On this page">
-          <a href="#appointments">Appointments</a>
-          <a href="#prepare">Prepare</a>
-          <a href="#results">Results</a>
-          <a href="#contact">Contact</a>
-          <a href="#covid-19">COVID-19 visit safety</a>
-          <a href="#flu-and-covid-vaccines">Flu &amp; COVID-19 vaccines</a>
-          <a href="#health-resources">Health resources</a>
-        </nav>
-
-        <section class="guide-topic" id="appointments">
+      <div class="shell section guide-visit">
+        <section class="guide-topic guide-appointments" id="appointments">
+          <span class="icon-tile"><!-- clinic-icon:hours --></span>
           <h2>Appointments</h2>
           <ul>
-            <li>Book online or call <a class="text-link" href="tel:+17783691420">778-369-1420</a>. The clinic offers in-person and phone appointments.</li>
+            <li><a class="text-link" href="https://shifamedical.cortico.ca/" data-booking-preview>Book online</a> or call <a class="text-link" href="tel:+17783691420">778-369-1420</a>. The clinic offers in-person and phone appointments.</li>
             <li>If you need to cancel or reschedule, give the clinic at least 24 hours’ notice.</li>
             <li>Walk-ins are welcome. The clinic encourages booking ahead whenever possible.</li>
           </ul>
         </section>
 
-        <section class="guide-topic" id="prepare">
-          <h2>Prepare for your visit</h2>
-          <ul>
-            <li>When you book, tell the clinic the reason for your appointment.</li>
-            <li>See the <a class="text-link" href="https://shifamedical.ca/office-policies/">clinic’s office policies</a> before your visit.</li>
-          </ul>
-        </section>
+        <div class="guide-visit-notes">
+          <section class="guide-topic guide-note" id="prepare">
+            <span class="icon-tile"><!-- clinic-icon:checklist --></span>
+            <div>
+              <h2>Prepare for your visit</h2>
+              <ul>
+                <li>When you book, tell the clinic the reason for your appointment.</li>
+                <li>See the <a class="text-link" href="https://shifamedical.ca/office-policies/">clinic’s office policies</a> before your visit.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="guide-topic guide-note" id="results">
+            <span class="icon-tile"><!-- clinic-icon:results --></span>
+            <div>
+              <h2>Test results</h2>
+              <ul>
+                <li>Book an appointment with your physician to review your test results.</li>
+                <li>Office staff do not share results by phone, email or text.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
 
-        <section class="guide-topic" id="results">
-          <h2>Test results</h2>
-          <ul>
-            <li>Book an appointment with your physician to review your test results.</li>
-            <li>Office staff do not share results by phone, email or text.</li>
-          </ul>
-        </section>
+      <section class="guide-season" aria-labelledby="guide-season-title">
+        <div class="shell section guide-pair">
+          <h2 id="guide-season-title" class="guide-group-title">COVID-19 &amp; flu</h2>
+          <section class="guide-topic guide-season-topic" id="covid-19">
+            <span class="icon-tile"><!-- clinic-icon:safety --></span>
+            <h3>COVID-19 visit safety</h3>
+            <ul>
+              <li>If you have COVID-19 symptoms, call Shifa at <a class="text-link" href="tel:+17783691420">778-369-1420</a> for screening before you enter the clinic.</li>
+              <li>Read <a class="text-link" href="https://shifamedical.ca/covid-ppe-and-safety/">Shifa’s published COVID-19 and mask guidance</a> or call the office if you have questions about your visit.</li>
+            </ul>
+          </section>
+          <section class="guide-topic guide-season-topic" id="flu-and-covid-vaccines">
+            <span class="icon-tile"><!-- clinic-icon:vaccine --></span>
+            <h3>Flu and COVID-19 vaccines</h3>
+            <ul>
+              <li>Visit <a class="text-link" href="https://www.healthlinkbc.ca/health-library/immunizations/schedules/where-get-immunized">HealthLink BC’s vaccine booking guide</a> to find provincial influenza (flu) and COVID-19 vaccination options.</li>
+              <li>For help with provincial vaccine booking, call <a class="text-link" href="tel:+18338382323">1-833-838-2323</a>.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
 
-        <section class="guide-topic" id="contact">
-          <h2>Contact the clinic</h2>
-          <ul>
-            <li>Call <a class="text-link" href="tel:+17783691420">778-369-1420</a> or email <a class="text-link" href="mailto:shifamedical.moa@gmail.com">shifamedical.moa@gmail.com</a> for clinic inquiries.</li>
-            <li>Allow up to two business days for a reply to voicemail or email.</li>
-          </ul>
+      <div class="shell section guide-pair guide-support">
+        <section class="guide-topic guide-note" id="contact">
+          <span class="icon-tile"><!-- clinic-icon:contact --></span>
+          <div>
+            <h2>Contact the clinic</h2>
+            <ul>
+              <li>Call <a class="text-link" href="tel:+17783691420">778-369-1420</a> or email <a class="text-link" href="mailto:shifamedical.moa@gmail.com">shifamedical.moa@gmail.com</a> for clinic inquiries.</li>
+              <li>Allow up to two business days for a reply to voicemail or email.</li>
+            </ul>
+          </div>
         </section>
-
-        <section class="guide-topic" id="covid-19">
-          <h2>COVID-19 visit safety</h2>
-          <ul>
-            <li>If you have COVID-19 symptoms, call Shifa at <a class="text-link" href="tel:+17783691420">778-369-1420</a> for screening before you enter the clinic.</li>
-            <li>Read <a class="text-link" href="https://shifamedical.ca/covid-ppe-and-safety/">Shifa’s published COVID-19 and mask guidance</a> or call the office if you have questions about your visit.</li>
-          </ul>
-        </section>
-
-        <section class="guide-topic" id="flu-and-covid-vaccines">
-          <h2>Flu and COVID-19 vaccines</h2>
-          <ul>
-            <li>Visit <a class="text-link" href="https://www.healthlinkbc.ca/health-library/immunizations/schedules/where-get-immunized">HealthLink BC’s vaccine booking guide</a> to find provincial influenza (flu) and COVID-19 vaccination options.</li>
-            <li>For help with provincial vaccine booking, call <a class="text-link" href="tel:+18338382323">1-833-838-2323</a>.</li>
-          </ul>
-        </section>
-
-        <section class="guide-topic" id="health-resources">
-          <h2>Health resources</h2>
-          <ul>
-            <li>For a medical emergency, call <a class="text-link" href="tel:911">9-1-1</a>.</li>
-            <li>Call <a class="text-link" href="tel:811">8-1-1</a> for non-emergency health information and help finding care. <a class="text-link" href="https://www.healthlinkbc.ca/find-care/healthlink-bc-8-1-1-services">HealthLink BC</a> is available around the clock.</li>
-          </ul>
+        <section class="guide-topic guide-note" id="health-resources">
+          <span class="icon-tile"><!-- clinic-icon:help --></span>
+          <div>
+            <h2>Health resources</h2>
+            <ul>
+              <li>For a medical emergency, call <a class="text-link" href="tel:911">9-1-1</a>.</li>
+              <li>Call <a class="text-link" href="tel:811">8-1-1</a> for non-emergency health information and help finding care. <a class="text-link" href="https://www.healthlinkbc.ca/find-care/healthlink-bc-8-1-1-services">HealthLink BC</a> is available around the clock.</li>
+            </ul>
+          </div>
         </section>
       </div>
     </main>
     <!-- clinic-footer -->
+    <script type="module" src="/src/booking-preview.ts"></script>
   </body>
 </html>

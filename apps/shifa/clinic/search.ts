@@ -30,7 +30,7 @@ function readableText(element: Element) {
 }
 
 function entryFromElement(element: Element, fallbackTitle: string, href: string): SearchEntry {
-  const heading = element.querySelector("h1, h2");
+  const heading = element.querySelector("h1, h2, h3");
   const title = heading ? readableText(heading) : fallbackTitle;
   const description = Array.from(element.querySelectorAll("li, address, .contact-details > div, figcaption"))
     .map(readableText)
@@ -41,7 +41,7 @@ function entryFromElement(element: Element, fallbackTitle: string, href: string)
 
 function buildSearchIndex(): SearchEntry[] {
   const services = documentFrom(servicesHtml);
-  const serviceEntries = Array.from(services.querySelectorAll<HTMLElement>(".detail-row[id]")).map((section) =>
+  const serviceEntries = Array.from(services.querySelectorAll<HTMLElement>(".service-catalog-card[id]")).map((section) =>
     entryFromElement(section, "Our services", `/services/#${section.id}`),
   );
 

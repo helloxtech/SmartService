@@ -280,20 +280,25 @@ address { font-style: normal; }
   letter-spacing: -.032em;
 }
 .page-intro p { margin-block: 13px 21px; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.16rem); }
-.detail-row {
-  display: grid;
-  grid-template-columns: minmax(0, .77fr) minmax(0, 1fr);
-  gap: 15px 40px;
-  padding-block: clamp(19px, 3.3vw, 39px);
-  border-top: 1px solid var(--line);
-  scroll-margin-block: 20px;
-}
-.detail-row:last-child { border-bottom: 1px solid var(--line); }
-.detail-copy p { margin-bottom: 8px; color: var(--muted); }
-.detail-copy .text-link { margin-top: 9px; }
-.detail-row ul, .visit-policy ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
-.detail-row li, .visit-policy li { margin-block: 3px 7px; }
-.detail-row li::marker, .visit-policy li::marker { color: var(--green); }
+.services-intro { background: #edf3ee; padding-block: clamp(30px, 4vw, 55px); }
+.services-intro-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 27px; }
+.services-intro p { max-width: 37rem; margin-block: 12px 0; }
+.services-catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(13px, 2.15vw, 28px); }
+.service-catalog-card { overflow: hidden; scroll-margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; background: #f2f6f0; }
+.service-catalog-card:nth-child(2) { background: #f7f1e8; }
+.service-catalog-card:nth-child(3) { background: #f0f4f5; }
+.service-catalog-card:target { outline: 2px solid #4c816b; outline-offset: 4px; }
+.service-catalog-card .service-card-photo img { height: clamp(140px, 15vw, 215px); }
+.service-catalog-card:nth-child(2) img { object-position: center 39%; }
+.service-catalog-card:nth-child(3) img { object-position: center 32%; }
+.service-catalog-card .service-card-photo .icon-tile { bottom: -14px; left: clamp(16px, 2vw, 25px); border: 1px solid #e1e8e0; }
+.service-catalog-copy { padding: 29px clamp(16px, 2vw, 25px) 24px; }
+.service-catalog-copy h2 { color: #264639; font-size: clamp(1.25rem, 2.05vw, 1.65rem); line-height: 1.23; text-wrap: balance; }
+.service-catalog-copy p { margin-top: 9px; color: var(--muted); font-size: .96rem; }
+.service-catalog-copy ul { margin: 13px 0 0; padding: 10px 0 0 1.1em; border-top: 1px solid #283b3229; color: var(--muted); font-size: .95rem; }
+.service-catalog-copy li + li { margin-top: 5px; }
+.service-catalog-copy li::marker { color: var(--green); }
+.service-catalog-copy .text-link { margin-top: 13px; }
 .team-layout { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1fr); gap: 28px clamp(26px, 6vw, 98px); }
 .provider-photo { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: end; align-self: start; }
 .provider-photo img { width: clamp(104px, 14vw, 200px); height: auto; border-radius: 9px; }
@@ -307,31 +312,68 @@ address { font-style: normal; }
 .provider-with-photo .provider-mark { width: 48px; border-radius: 8px; }
 .provider-bio { grid-column: 1 / -1; color: var(--muted); }
 .team-layout .text-link { margin-top: 17px; }
-.visit-layout { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1fr); gap: 26px clamp(25px, 4.4vw, 70px); }
-.location { background: var(--mist); padding: clamp(20px, 3vw, 37px); border-radius: 8px; }
-.location address, .visit-policy ul { margin-top: 14px; }
-.location .text-link { margin-top: 8px; }
-.contact-details { display: grid; gap: 11px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-.contact-details dt { color: var(--muted); font-size: .86rem; font-weight: 600; }
+.visit-intro { background: #edf3ee; }
+.visit-layout { display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); align-items: center; gap: clamp(22px, 5vw, 65px); }
+.location > .icon-tile { margin-bottom: 12px; }
+.location address { margin-top: 11px; }
+.location .button { margin-top: 14px; }
+.contact-details { display: grid; gap: 13px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.contact-details > div { display: grid; grid-template-columns: minmax(100px, .82fr) minmax(0, 2fr); gap: 3px 12px; }
+.contact-details dt { display: flex; align-items: center; gap: 6px; color: #2b5142; font-size: .84rem; font-weight: 700; }
+.contact-details dt .icon-tile { background: none; width: 16px; height: 16px; }
+.contact-details dt .clinic-icon { width: 16px; height: 16px; }
+.contact-details dd { grid-column: 2; font-size: .95rem; }
+.visit-hours-note { color: var(--muted); }
 .contact-details a { overflow-wrap: anywhere; }
 .contact-details a:hover { color: var(--green); }
-.visit-policy { padding-block: 13px; }
-.visit-questions li { margin-block: 0 13px; }
-.visit-questions h3 { color: var(--ink); font-size: 1.02rem; }
-.visit-questions p { margin-top: 3px; }
-.policy-links { display: flex; flex-wrap: wrap; gap: 9px 21px; margin-top: 16px; }
+.visit-map > a { background: #edf2ed; }
+.visit-policy { background: #f2eee6; }
+.visit-policy-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 5vw, 65px); }
+.visit-questions { margin: 0; padding: 8px 18px; border: 1px solid #e3ddd1; border-radius: 14px; background: #fcfbf8; list-style: none; }
+.visit-questions li:first-child details { border-top: 0; }
+.visit-questions li:last-child details { border-bottom: 0; }
+.policy-links { display: grid; gap: 7px; margin-top: 13px; }
+.policy-links a { justify-self: start; padding-block: 4px; }
 
-.guide-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-.guide-nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 100px; color: var(--green); font-size: .91rem; font-weight: 600; }
-.guide-nav a:hover { background: var(--mist); border-color: #8ba596; }
-.guide-topic { display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); gap: 10px 34px; padding: clamp(18px, 2.2vw, 27px) clamp(11px, 1.4vw, 20px); border-top: 1px solid var(--line); scroll-margin-top: 15px; }
-.guide-topic h2 { color: #25483b; font-size: clamp(21px, 1.55vw, 25px); line-height: 1.28; letter-spacing: -.015em; }
-.guide-topic:last-child { border-bottom: 1px solid var(--line); }
-.guide-topic:target { background: #f4f8f4; box-shadow: inset 3px 0 var(--green); }
-.guide-topic ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
-.guide-topic li + li { margin-top: 8px; }
+.guide-intro { background: #edf3ee; padding-block: clamp(32px, 5vw, 68px); }
+.guide-intro-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(242px, .76fr); align-items: center; gap: 30px clamp(30px, 8vw, 125px); }
+.guide-intro p { max-width: 35rem; }
+.guide-nav { padding: 4px 16px; border: 1px solid #dce6dd; border-radius: 15px; background: #f9fbf8; }
+.guide-nav a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 48px; padding: 6px 3px; color: #2b5142; font-size: .94rem; font-weight: 700; }
+.guide-nav a + a { border-top: 1px solid #e0e8df; }
+.guide-nav a:hover { color: var(--green-hover); background: #eef4ee; }
+.guide-nav .icon-tile { width: 34px; height: 34px; }
+.guide-nav .clinic-icon { width: 17px; height: 17px; }
+.guide-nav a > :last-child { padding-inline: 5px; }
+.guide-visit, .guide-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 25px); }
+.guide-visit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
+.guide-visit-notes { display: grid; gap: 12px; }
+.guide-topic { scroll-margin-top: 20px; border-radius: 17px; }
+.guide-topic :is(h2, h3) { color: #25483b; font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.22; letter-spacing: -.022em; }
+.guide-topic:target { outline: 2px solid #4c816b; outline-offset: 4px; }
+.guide-topic ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--muted); font-size: .96rem; }
+.guide-topic li + li { margin-top: 7px; }
 .guide-topic li::marker { color: var(--green); }
-.guide-topic li .text-link { display: inline; }
+.guide-topic li .text-link { display: inline; overflow-wrap: anywhere; font-weight: 700; }
+.guide-appointments {
+  padding: clamp(23px, 3.5vw, 43px);
+  background: linear-gradient(65deg, #24483b 30%, transparent 95%), repeating-radial-gradient(circle at 100% -20%, #ffffff15 0 1px, transparent 1px 27px), #24483b;
+  color: #f2f7f3;
+}
+.guide-appointments .icon-tile { width: 52px; height: 52px; border: 1px solid #ffffff3b; background: #ffffff1c; color: #f2f7f3; }
+.guide-appointments h2 { margin-top: 22px; color: inherit; font-size: clamp(1.65rem, 2.9vw, 2.55rem); font-weight: 600; }
+.guide-appointments ul { max-width: 35ch; margin-top: 14px; color: #e5efe8; }
+.guide-appointments li::marker, .guide-appointments .text-link { color: #d5ecd9; }
+.guide-appointments .text-link:hover { color: #fff; }
+.guide-appointments :focus-visible { outline-color: #ecf7d9; }
+.guide-note { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: start; gap: 14px; padding: clamp(16px, 2.4vw, 27px); border: 1px solid var(--line); background: #fafbf9; }
+.guide-note ul { margin-top: 7px; }
+.guide-season { background: #f2eee6; }
+.guide-season .section { padding-block: clamp(27px, 4vw, 54px); }
+.guide-group-title { grid-column: 1 / -1; color: #294838; }
+.guide-season-topic { padding: clamp(17px, 2.6vw, 30px); border: 1px solid #e3ddd1; background: #fcfbf8; }
+.guide-season-topic h3 { margin-top: 13px; }
+.guide-support .guide-note { border-color: transparent; background: #f1f5ef; }
 
 .search-page { min-height: 52vh; padding-block: clamp(36px, 5vw, 76px); overflow-wrap: anywhere; }
 .search-summary { margin-top: 16px; color: var(--muted); }
@@ -382,13 +424,14 @@ address { font-style: normal; }
   .hero-description { max-width: 25rem; }
   .actions { margin-top: 18px; }
   .button { padding-inline: 13px; font-size: .9rem; min-height: 44px; }
-  .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .guide-topic, .detail-row, .team-layout, .visit-layout { grid-template-columns: 1fr; }
+  .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .guide-intro-layout, .guide-visit, .guide-pair, .services-catalog, .team-layout, .visit-layout, .visit-policy-layout { grid-template-columns: 1fr; }
   .home-team .home-section-copy { display: block; }
   .home-team .home-section-copy p { margin-block: 9px; }
-  .detail-row h2 br { display: none; }
   .provider-photo { grid-template-columns: auto 1fr; gap: 15px; }
   .provider-list li { grid-template-columns: 1fr; gap: 3px; }
-  .visit-policy { padding-block: 6px 0; }
+  .guide-intro-layout { gap: 23px; }
+  .guide-topic .icon-tile { width: 38px; height: 38px; }
+  .guide-appointments h2 { margin-top: 15px; }
 }
 @media (max-width: 560px) {
   .seasonal-layout { grid-template-columns: minmax(0, 1fr); }

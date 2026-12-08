@@ -11,17 +11,23 @@
   <body>
     <!-- clinic-header -->
     <main id="main">
-      <section class="page-intro">
-        <div class="shell">
-          <h1>Our services</h1>
-          <p>Shifa provides family practice and walk-in care. Services are offered at the physician’s discretion.</p>
-          <a class="button button-accent" href="https://shifamedical.cortico.ca/">Book an appointment <span aria-hidden="true">↗</span></a>
+      <section class="page-intro services-intro">
+        <div class="shell services-intro-layout">
+          <div>
+            <h1>Our services</h1>
+            <p>Shifa provides family practice and walk-in care. Services are offered at the physician’s discretion.</p>
+          </div>
+          <a class="button button-accent" href="https://shifamedical.cortico.ca/" data-booking-preview>Book an appointment <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-      <div class="shell section detail-list">
-        <section class="detail-row" id="family-practice">
-          <h2>Family practice<br />&amp; walk-ins</h2>
-          <div class="detail-copy">
+      <div class="shell section services-catalog">
+        <section class="service-catalog-card" id="family-practice">
+          <div class="service-card-photo">
+            <img src="/assets/service-family-practice.jpg" width="800" height="705" alt="" />
+            <span class="icon-tile"><!-- clinic-icon:stethoscope --></span>
+          </div>
+          <div class="service-catalog-copy">
+            <h2>Family practice &amp; walk-ins</h2>
             <p>Family practice covers everyday health concerns, ongoing care and visits for medical exams.</p>
             <ul>
               <li>Chronic and complex care</li>
@@ -31,9 +37,13 @@
             </ul>
           </div>
         </section>
-        <section class="detail-row" id="women-and-children">
-          <h2>Women’s &amp;<br />children’s health</h2>
-          <div class="detail-copy">
+        <section class="service-catalog-card" id="women-and-children">
+          <div class="service-card-photo">
+            <img src="/assets/service-women-children.jpg" width="800" height="695" alt="" />
+            <span class="icon-tile"><!-- clinic-icon:family --></span>
+          </div>
+          <div class="service-catalog-copy">
+            <h2>Women’s &amp; children’s health</h2>
             <p>Tell the clinic what your visit is for when you book.</p>
             <ul>
               <li>Early pregnancy follow-up and referrals</li>
@@ -45,9 +55,13 @@
             <a class="text-link" href="/patient-guide/#prepare">Before your appointment <span aria-hidden="true">→</span></a>
           </div>
         </section>
-        <section class="detail-row" id="minor-procedures">
-          <h2>Medical &amp; cosmetic procedures</h2>
-          <div class="detail-copy">
+        <section class="service-catalog-card" id="minor-procedures">
+          <div class="service-card-photo">
+            <img src="/assets/service-procedures.jpg" width="800" height="704" alt="" />
+            <span class="icon-tile"><!-- clinic-icon:bandage --></span>
+          </div>
+          <div class="service-catalog-copy">
+            <h2>Medical &amp; cosmetic procedures</h2>
             <p>Ask your provider whether cryotherapy is suitable for you.</p>
             <ul>
               <li>Cryotherapy for warts</li>
@@ -58,5 +72,6 @@
       </div>
     </main>
     <!-- clinic-footer -->
+    <script type="module" src="/src/booking-preview.ts"></script>
   </body>
 </html>

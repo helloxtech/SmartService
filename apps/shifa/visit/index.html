@@ -11,41 +11,53 @@
   <body>
     <!-- clinic-header -->
     <main id="main">
-      <section class="page-intro">
+      <section class="page-intro visit-intro">
         <div class="shell">
           <h1>Plan your visit</h1>
           <p>Check the clinic’s hours, find directions and prepare for your appointment in South Surrey.</p>
-          <a class="button button-accent" href="https://shifamedical.cortico.ca/">Book an appointment <span aria-hidden="true">↗</span></a>
+          <a class="button button-accent" href="https://shifamedical.cortico.ca/" data-booking-preview>Book an appointment <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div class="shell section visit-layout">
         <section class="location">
+          <span class="icon-tile"><!-- clinic-icon:location --></span>
           <h2>Find the clinic</h2>
           <address>Unit 103, 2388 156 Street<br />Surrey, BC V4A 4V4</address>
-          <a class="text-link" href="https://goo.gl/maps/Jraufk9zTFugzigb8">Get directions <span aria-hidden="true">↗</span></a>
+          <a class="button button-accent" href="https://goo.gl/maps/Jraufk9zTFugzigb8">Get directions <span aria-hidden="true">↗</span></a>
           <dl class="contact-details">
-            <div><dt>Clinic hours</dt><dd>Monday to Friday, 9 am–3:30 pm</dd><dd>Call to confirm hours before visiting.</dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+17783691420">778-369-1420</a></dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:shifamedical.moa@gmail.com">shifamedical.moa@gmail.com</a></dd></div>
+            <div><dt><span class="icon-tile"><!-- clinic-icon:hours --></span>Clinic hours</dt><dd>Monday to Friday, 9 am–3:30 pm</dd><dd class="visit-hours-note">Call to confirm hours before visiting.</dd></div>
+            <div><dt><span class="icon-tile"><!-- clinic-icon:contact --></span>Phone</dt><dd><a class="text-link" href="tel:+17783691420">778-369-1420</a></dd></div>
+            <div><dt><span class="icon-tile"><!-- clinic-icon:results --></span>Email</dt><dd><a class="text-link" href="mailto:shifamedical.moa@gmail.com">shifamedical.moa@gmail.com</a></dd></div>
           </dl>
         </section>
-        <section class="visit-policy">
-          <h2>Before your appointment</h2>
-          <ul class="visit-questions">
-            <li><h3>How do I book?</h3><p>Book online or call the clinic. When possible, book ahead and mention the reason for your visit.</p></li>
-            <li><h3>How do I cancel or reschedule?</h3><p>Give the clinic at least 24 hours’ notice.</p></li>
-            <li><h3>How do I review my test results?</h3><p>Book an appointment with your physician. Office staff do not share results by phone, email or text.</p></li>
-            <li><h3>When will I hear back?</h3><p>Allow up to two business days for a reply to voicemail or email.</p></li>
-          </ul>
-          <div class="policy-links">
-            <a class="text-link" href="/patient-guide/#prepare">Before your appointment <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="https://shifamedical.ca/office-policies/">Office policies <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="/patient-guide/#covid-19">COVID-19 and visit safety <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="/patient-guide/#flu-and-covid-vaccines">Flu and COVID-19 vaccine booking <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
+        <figure class="home-visit-map visit-map">
+          <a href="https://goo.gl/maps/Jraufk9zTFugzigb8" aria-label="Open directions to Shifa Medical Clinic">
+            <img src="/assets/shifa-neighbourhood.png" width="1280" height="748" alt="Shifa Medical Clinic just south of 24 Avenue on 156 Street in Surrey" />
+          </a>
+          <figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></figcaption>
+        </figure>
       </div>
+      <section class="visit-policy" aria-labelledby="visit-policy-title">
+        <div class="shell section visit-policy-layout">
+          <div>
+            <h2 id="visit-policy-title">Before your appointment</h2>
+            <nav class="policy-links" aria-label="Visit resources">
+              <a class="text-link" href="/patient-guide/#prepare">Prepare for your visit <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="https://shifamedical.ca/office-policies/">Office policies <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/patient-guide/#covid-19">COVID-19 and visit safety <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="/patient-guide/#flu-and-covid-vaccines">Flu and COVID-19 vaccine booking <span aria-hidden="true">→</span></a>
+            </nav>
+          </div>
+          <ul class="home-faq-list visit-questions">
+            <li><details><summary>How do I book?</summary><p>Book online or call the clinic. When possible, book ahead and mention the reason for your visit.</p></details></li>
+            <li><details><summary>How do I cancel or reschedule?</summary><p>Give the clinic at least 24 hours’ notice.</p></details></li>
+            <li><details><summary>How do I review my test results?</summary><p>Book an appointment with your physician. Office staff do not share results by phone, email or text.</p></details></li>
+            <li><details><summary>When will I hear back?</summary><p>Allow up to two business days for a reply to voicemail or email.</p></details></li>
+          </ul>
+        </div>
+      </section>
     </main>
     <!-- clinic-footer -->
+    <script type="module" src="/src/booking-preview.ts"></script>
   </body>
 </html>

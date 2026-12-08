@@ -3,442 +3,48 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="Shifa Medical Clinic in South Surrey. Explore clinic services, book an appointment and open the Carmen Health report demo."
-    />
+    <meta name="description" content="Shifa Medical Clinic offers family practice and walk-in care in South Surrey, with appointments in person and by phone." />
     <meta name="robots" content="noindex" />
     <title>Shifa Medical Clinic | South Surrey</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --ink: #342921;
-        --muted: #665548;
-        --mist: #f4e7df;
-        --line: #e4d5c8;
-        --accent: #73503c;
-        --booking: #984a34;
-        --booking-hover: #7d3827;
-        --surface: #fffaf4;
-        --heading: "Instrument Sans", Inter, system-ui, sans-serif;
-        --text: Inter, system-ui, sans-serif;
-      }
-
-      *, *::before, *::after { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-
-      body {
-        margin: 0;
-        background: var(--surface);
-        color: var(--ink);
-        font: 400 1rem/1.6 var(--text);
-      }
-
-      a { color: inherit; text-decoration: none; }
-      :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-      h1, h2, h3, p { margin: 0 0 1rem; }
-      h1, h2, h3 { font-family: var(--heading); }
-      h2 { font-size: clamp(1.95rem, 3.15vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -.032em; }
-      h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.32; letter-spacing: -.015em; }
-
-      .shell { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
-
-      .skip {
-        position: absolute;
-        z-index: 2;
-        top: 10px;
-        left: 14px;
-        transform: translateY(-170%);
-        padding: 9px 14px;
-        background: #fff;
-      }
-
-      .skip:focus { transform: none; }
-      .header { background: var(--surface); border-bottom: 1px solid #ebe0d7; }
-
-      .header-inner {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        min-height: 90px;
-        gap: 20px;
-      }
-
-      .brand { display: block; justify-self: start; }
-      .brand img { display: block; width: 116px; height: auto; }
-      nav { display: flex; flex-wrap: wrap; gap: 7px 28px; }
-      nav a { padding-block: 5px; }
-      nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent); }
-      .header-report { justify-self: end; }
-
-      .button {
-        display: inline-flex;
-        min-height: 48px;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 18px;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        font-size: 1rem;
-        font-weight: 500;
-        line-height: 1.25;
-        text-align: center;
-        transition: background-color .16s, border-color .16s;
-      }
-
-      .button-accent { border-color: #b49783; background: #fffdf9; color: var(--accent); }
-      .button-accent:hover { border-color: var(--accent); background: var(--mist); }
-      .button-primary { background: var(--booking); color: #fff; }
-      .button-primary:hover { background: var(--booking-hover); }
-      .button-outline { border-color: #b69e8b; }
-      .button-outline:hover { background: #f3e5d9; border-color: #a18571; }
-
-      .hero { padding-top: clamp(25px, 3.1vw, 45px); }
-
-      .hero-grid {
-        display: grid;
-        width: min(1280px, calc(100% - 96px));
-        min-height: 422px;
-        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-        gap: clamp(32px, 5vw, 76px);
-        margin-inline: auto;
-      }
-
-      .hero-copy {
-        align-self: center;
-        padding-block: 24px;
-      }
-
-      .eyebrow { margin-bottom: 15px; color: var(--muted); font-size: .94rem; font-weight: 500; }
-      .hero-copy .eyebrow { color: #795334; font-weight: 600; }
-
-      .hero h1 {
-        margin-bottom: 18px;
-        font-size: clamp(2.85rem, 4.3vw, 3.85rem);
-        font-weight: 560;
-        line-height: 1.08;
-        letter-spacing: -.04em;
-      }
-
-      .hero-description {
-        max-width: 26rem;
-        margin-bottom: 23px;
-        color: var(--muted);
-        font-size: 1.125rem;
-        line-height: 1.6;
-      }
-
-      .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-      .hero .button-outline:hover { background: #f3e5d9; border-color: #9f826b; }
-
-      .hero-facts {
-        display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        gap: 16px 26px;
-        margin: 29px 0 0;
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-        font-size: .96rem;
-      }
-
-      .hero-facts dt { color: var(--muted); font-size: .82rem; }
-      .hero-facts dd { margin: 3px 0 0; font-weight: 500; }
-      .hero-facts a { color: var(--accent); font-weight: 600; }
-      .hero-facts a:hover { color: var(--booking-hover); }
-
-      .hero-media {
-        position: relative;
-        min-height: 0;
-        overflow: hidden;
-        margin: 0;
-        border-radius: 18px;
-        background: #e9ded1;
-      }
-
-      .hero-media img {
-        position: absolute;
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: 59% 44%;
-      }
-
-      .hero-media figcaption {
-        position: absolute;
-        right: 13px;
-        bottom: 13px;
-        padding: 4px 8px;
-        border-radius: 5px;
-        background: #fff;
-        font-size: .75rem;
-      }
-
-      .section { padding-block: clamp(54px, 7vw, 100px); scroll-margin-top: 12px; }
-      .section h2 { margin-bottom: 25px; }
-      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-
-      .card {
-        padding-top: 23px;
-        border-top: 1px solid var(--line);
-      }
-
-      .card h3 { margin-bottom: 11px; }
-      .card ul, .visit-policy ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
-      .card li, .visit-policy li { margin-bottom: 6px; }
-      .team-band { background: #f0e7db; }
-      .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center; }
-      .team-grid p { max-width: 330px; color: var(--muted); }
-
-      .providers {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-      }
-
-      .providers li { display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid var(--line); }
-      .providers span { color: var(--muted); }
-      .visit-grid { display: grid; grid-template-columns: 1fr 1.16fr; gap: 32px; }
-      .visit-card, .visit-policy { padding: 22px 0 0; border-top: 1px solid var(--line); }
-      address { font-style: normal; }
-      .visit-card address, .visit-card p { margin-bottom: 10px; }
-
-      .visit-card p a, .policy-links a {
-        color: var(--accent);
-        font-weight: 500;
-        overflow-wrap: anywhere;
-      }
-
-      .policy-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
-      footer { background: var(--ink); color: #fff; padding: 25px 0; font-size: .93rem; }
-      footer a { font-weight: 600; }
-      footer a:focus-visible { outline-color: #fff; }
-      .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-
-      @media (max-width: 1080px) {
-        .shell { width: calc(100% - 56px); }
-        .hero-grid { width: calc(100% - 56px); min-height: 382px; }
-        .hero h1 { font-size: clamp(2.55rem, 4.55vw, 3.3rem); }
-        .cards { gap: 21px; }
-      }
-
-      @media (max-width: 760px) {
-        .shell { width: calc(100% - 36px); }
-        .header-inner { grid-template-columns: 1fr auto; gap: 5px 12px; padding-block: 10px; }
-        .brand img { width: 91px; }
-        .header-report { min-height: 44px; padding: 8px 12px; font-size: .92rem; }
-        nav { grid-column: 1 / -1; grid-row: 2; gap: 6px 24px; font-size: .95rem; }
-        nav a { padding-block: 7px; }
-        .hero { padding-top: 20px; }
-        .hero-grid {
-          width: calc(100% - 36px);
-          min-height: 0;
-          grid-template-columns: 1fr;
-          gap: 23px;
-        }
-        .hero-copy { padding: 0; }
-        .hero h1 { font-size: clamp(2.1rem, 8.8vw, 3.1rem); margin-bottom: 13px; }
-        .hero .eyebrow { margin-bottom: 10px; }
-        .hero-description { margin-bottom: 18px; font-size: 1rem; }
-        .hero .button { min-height: 44px; padding: 9px 11px; font-size: .9rem; }
-        .hero-facts { gap: 12px 17px; margin-top: 21px; padding-top: 13px; font-size: .88rem; }
-        .hero-media { height: clamp(207px, 58vw, 365px); border-radius: 14px; }
-        .hero-media img { object-position: 59% 45%; }
-        .section { padding-block: 49px; }
-        .cards, .team-grid, .visit-grid { grid-template-columns: 1fr; gap: 22px; }
-        .providers { gap: 13px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .button { transition: none; }
-      }
-    </style>
+    <!-- clinic-styles -->
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="header">
-      <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Shifa Medical Clinic home">
-          <img
-            src="./assets/shifa-medical-logo.png"
-            width="153"
-            height="100"
-            alt=""
-          />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#services">Services</a><a href="#team">Our team</a
-          ><a href="#visit">Visit us</a>
-        </nav>
-        <a class="button button-accent header-report" href="/reports/"
-          >View shared report</a
-        >
-      </div>
-    </header>
+    <!-- clinic-header -->
     <main id="main">
       <section class="hero">
-        <div class="hero-grid">
+        <div class="shell hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">South Surrey, BC</p>
-            <h1>Primary care<br />close to home.</h1>
-            <p class="hero-description">
-              Family practice, walk-in care, and appointments in person or by phone.
-            </p>
+            <h1>Primary care<br />close to home</h1>
+            <p class="hero-description">Family practice and walk-in care, with appointments in person or by phone.</p>
             <div class="actions">
-              <a
-                class="button button-primary"
-                href="https://shifamedical.cortico.ca/"
-                >Book an appointment</a
-              ><a class="button button-outline" href="tel:+17783691420"
-                >Call the clinic</a
-              >
+              <a class="button button-accent" href="https://shifamedical.cortico.ca/">Book an appointment</a>
+              <a class="button button-quiet" href="tel:+17783691420">Call the clinic</a>
             </div>
-            <dl class="hero-facts">
-              <div>
-                <dt>Clinic hours</dt>
-                <dd>Mon–Fri, 9 am–3:30 pm</dd>
-              </div>
-              <div>
-                <dt>Find us</dt>
-                <dd>
-                  <a href="https://goo.gl/maps/Jraufk9zTFugzigb8"
-                    aria-label="Get directions to Unit 103, 2388 156 Street, Surrey"
-                    >103–2388 156 Street</a>
-                </dd>
-              </div>
-            </dl>
           </div>
-          <figure class="hero-media">
-            <img
-              src="/assets/shifa-consultation.jpg"
-              alt=""
-              width="1440"
-              height="960"
-              fetchpriority="high"
-            />
-            <figcaption>Illustrative photo</figcaption>
+          <figure class="hero-photo">
+            <img src="/assets/shifa-clinic-care.jpg" width="800" height="695" alt="" fetchpriority="high" />
+            <figcaption>Photo from Shifa’s website</figcaption>
           </figure>
         </div>
       </section>
-      <section class="shell section" id="services">
-        <h2>Our services</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Family practice &amp; walk-ins</h3>
-            <ul>
-              <li>Chronic and complex care</li>
-              <li>Specialist referrals</li>
-              <li>Prostate exams</li>
-              <li>Driver’s medical exams</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Women’s &amp; children’s health</h3>
-            <ul>
-              <li>Early pregnancy follow-up and referrals</li>
-              <li>Mother and baby wellness checks</li>
-              <li>Childhood immunizations</li>
-              <li>Breast exams, Pap tests and IUD insertion</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Minor procedures</h3>
-            <ul>
-              <li>Cryotherapy for warts and skin tags</li>
-            </ul>
-          </article>
-        </div>
+
+      <section id="services" class="shell section home-services">
+        <h2>Explore our services</h2>
+        <ul class="service-links">
+          <li><a href="/services/#family-practice">Family practice &amp; walk-ins <span aria-hidden="true">→</span></a></li>
+          <li><a href="/services/#women-and-children">Women’s &amp; children’s health <span aria-hidden="true">→</span></a></li>
+          <li><a href="/services/#minor-procedures">Minor procedures <span aria-hidden="true">→</span></a></li>
+        </ul>
       </section>
-      <section class="team-band" id="team">
-        <div class="shell team-grid section">
-          <div>
-            <h2>Meet your care team</h2>
-            <p>
-              Call the clinic to confirm which providers are accepting new
-              patients.
-            </p>
-            <a
-              class="button button-outline"
-              href="https://shifamedical.ca/our-staff/"
-              >Provider information</a
-            >
-          </div>
-          <ul class="providers">
-            <li>
-              <strong>Dr. Hamza Malik</strong><span>Family physician</span>
-            </li>
-            <li>
-              <strong>Dr. R. Aguilar</strong><span>Family physician</span>
-            </li>
-            <li>
-              <strong>Dr. Zaubaria Akbar</strong><span>Family physician</span>
-            </li>
-            <li>
-              <strong>Sunjiv Sahota</strong
-              ><span>Family nurse practitioner</span>
-            </li>
-          </ul>
+
+      <div class="home-links">
+        <div class="shell home-link-grid">
+          <a id="team" href="/team/">Meet your care team <span aria-hidden="true">→</span></a>
+          <a id="visit" href="/visit/">Plan your visit <span aria-hidden="true">→</span></a>
         </div>
-      </section>
-      <section class="shell section" id="visit">
-        <h2>Plan your visit</h2>
-        <div class="visit-grid">
-          <div class="visit-card">
-            <h3>Shifa Medical Clinic</h3>
-            <address>Unit 103, 2388 156 Street<br />Surrey, BC V4A 4V4</address>
-            <p>Monday to Friday, 9 am–3:30 pm</p>
-            <p>
-              <a href="tel:+17783691420">778-369-1420</a><br /><a
-                href="mailto:shifamedical.moa@gmail.com"
-                >shifamedical.moa@gmail.com</a
-              >
-            </p>
-            <a
-              class="button button-outline"
-              href="https://goo.gl/maps/Jraufk9zTFugzigb8"
-              >Get directions</a
-            >
-          </div>
-          <div class="visit-policy">
-            <h3>Before your appointment</h3>
-            <ul>
-              <li>
-                Book ahead when possible and tell the clinic the reason for your
-                visit.
-              </li>
-              <li>Give at least 24 hours’ notice to cancel or reschedule.</li>
-              <li>
-                Book an appointment with your provider to review test results.
-              </li>
-            </ul>
-            <div class="policy-links">
-              <a href="https://shifamedical.ca/office-policies/"
-                >Office policies</a
-              ><a href="https://shifamedical.ca/covid-ppe-and-safety/"
-                >COVID-19 and visit safety</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="shell footer-inner">
-        <span>Shifa Medical Clinic · South Surrey</span
-        ><span
-          >For a medical emergency, call <a href="tel:911">911</a>. For health
-          advice in BC, call <a href="tel:811">811</a>.</span
-        >
       </div>
-    </footer>
+    </main>
+    <!-- clinic-footer -->
   </body>
 </html>

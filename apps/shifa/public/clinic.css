@@ -95,7 +95,7 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
 
 .hero-copy {
   z-index: 1;
-  max-width: 41rem;
+  max-width: 46rem;
   padding: 62px clamp(38px, 5.4vw, 82px);
   color: #fff;
 }
@@ -121,6 +121,7 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero .button-outline { border-color: #d5e5ec; color: #fff; }
 .hero .button-outline:hover { border-color: #fff; background: #ffffff20; }
+.hero :focus-visible { outline-color: #fff; }
 
 .hero-media {
   position: absolute;
@@ -251,6 +252,7 @@ footer a:focus-visible { outline-color: #fff; }
   .hero .button-primary:hover { background: var(--accent-hover); }
   .hero .button-outline { border-color: #8fa2af; color: var(--ink); }
   .hero .button-outline:hover { background: #dfeef5; }
+  .hero :focus-visible { outline-color: var(--accent); }
   .hero-media { position: relative; height: clamp(217px, 61vw, 365px); }
   .hero-media::after { display: none; }
   .hero-media img { object-position: 50% 45%; }

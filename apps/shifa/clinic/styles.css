@@ -196,7 +196,7 @@ address { font-style: normal; }
 .service-card-link { display: block; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 9px; }
 .service-card-link:hover, .service-card-link:focus-visible { background: #f6f9f6; border-color: #8ba596; }
 .service-card-link .icon-tile { margin-bottom: 11px; }
-.home-service h3, .home-provider h3 { font-size: clamp(1.1rem, 1.54vw, 1.25rem); line-height: 1.45; }
+.home-service h3 { font-size: clamp(1.1rem, 1.54vw, 1.25rem); line-height: 1.45; }
 .home-service h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .link-arrow { color: var(--green); }
 .home-service ul, .home-service p { margin: 8px 0 0; color: var(--muted); }
@@ -206,9 +206,6 @@ address { font-style: normal; }
 .home-team { background: var(--mist); }
 .home-team-layout, .home-guide, .home-visit, .home-faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 27px clamp(28px, 6vw, 90px); }
 .home-section-copy p { margin-block: 12px; max-width: 39ch; color: var(--muted); }
-.home-provider { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 17px 24px; }
-.home-provider img { width: clamp(105px, 12vw, 156px); height: auto; border-radius: 8px; }
-.home-provider p { margin-top: 4px; color: var(--muted); }
 .home-guide, .home-faq-layout { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: start; }
 .home-guide-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .home-guide-links li { border-bottom: 1px solid var(--line); }

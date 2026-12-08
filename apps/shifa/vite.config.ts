@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Bandage, ClipboardList, FileText, HeartHandshake, LifeBuoy, Pill, Stethoscope } from "lucide-react";
+import { Bandage, ClipboardList, FileText, HeartHandshake, LifeBuoy, Phone, Stethoscope } from "lucide-react";
 
 const clinicPages = {
     clinic: "index.html",
@@ -21,7 +21,7 @@ const clinicIcons = Object.fromEntries(Object.entries({
     results: FileText,
     family: HeartHandshake,
     help: LifeBuoy,
-    prescriptions: Pill,
+    contact: Phone,
     stethoscope: Stethoscope,
 }).map(([name, Icon]) => [name, renderToStaticMarkup(createElement(Icon, {
     className: "clinic-icon",

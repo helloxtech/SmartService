@@ -56,6 +56,10 @@ h3,
 p {
   margin-top: 0;
 }
+.report-app :is(h1, h2, h3, h4) {
+  font-family: var(--body);
+  font-weight: 600;
+}
 h1 {
   font-size: 32px;
   letter-spacing: -1px;
@@ -201,8 +205,7 @@ small,
   line-height: 1.2;
 }
 .report-title h1 {
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 28px;
   letter-spacing: -0.8px;
   margin: 0 0 7px;
 }
@@ -537,7 +540,7 @@ small,
   flex-shrink: 0;
 }
 .visual-title h2 {
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: -0.1px;
   margin: 0 0 4px;
   line-height: 1.25;
@@ -620,7 +623,7 @@ small,
   border-bottom: 1px solid #edf1f5;
 }
 .day-context header h2 {
-  font-size: 13px;
+  font-size: 16px;
   margin: 0;
 }
 .day-context header > span:last-child {
@@ -736,7 +739,7 @@ small,
   border-bottom: 1px solid #edf1f5;
 }
 .section-heading h2 {
-  font-size: 15px;
+  font-size: 18px;
   margin: 0;
 }
 .section-heading > span {
@@ -1381,7 +1384,7 @@ th button {
 }
 .symptom-review-heading h2 {
   margin: 3px 0 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 .symptom-review-heading > span {
   font-size: 12px;
@@ -1448,7 +1451,7 @@ th button {
 }
 .symptom-focus-heading h3 {
   margin: 0 0 5px;
-  font-size: 18px;
+  font-size: 17px;
 }
 .symptom-focus-heading > span {
   font-size: 12px;
@@ -1515,7 +1518,7 @@ th button {
 }
 .symptom-records-heading h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .symptom-records-heading > span {
   color: #718292;
@@ -1812,6 +1815,8 @@ html {
 .selected-symptom-details h4,
 .selected-day-timeline h4 {
   margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.35;
 }
 .selected-symptom-details p,
 .selected-day-timeline p {

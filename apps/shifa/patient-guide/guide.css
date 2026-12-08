@@ -1,0 +1,199 @@
+/* Patient-guide-only editorial layout. Shared clinic styling remains in clinic/styles.css. */
+.guide-intro {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(48px, 7vw, 92px);
+  background:
+    radial-gradient(circle at 94% 4%, rgb(147 76 55 / .18) 0 6%, transparent 6.2%),
+    linear-gradient(118deg, #f5dfd6 0%, #faf7f1 47%, #e8e7f4 100%);
+}
+
+.guide-intro::after {
+  position: absolute;
+  right: max(5vw, 40px);
+  bottom: -78px;
+  width: min(30vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(38 54 80 / .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(38 54 80 / .045), 0 0 0 49px rgb(38 54 80 / .035);
+  content: "";
+}
+
+.guide-intro-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(270px, .72fr);
+  align-items: center;
+  gap: 36px clamp(48px, 9vw, 145px);
+}
+
+.guide-intro h1 {
+  color: #263650;
+}
+
+.guide-intro p {
+  max-width: 36rem;
+  margin: 20px 0 0;
+  color: #4a5060;
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+}
+
+.guide-intro .button {
+  margin-top: 27px;
+  border-color: #263650;
+  border-radius: 2px;
+  background: #263650;
+  color: #fffdf8;
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+
+.guide-intro .button:hover { background: #394d6c; }
+
+.guide-nav {
+  display: grid;
+  gap: 0;
+  border: 1px solid rgb(38 54 80 / .17);
+  border-radius: 2px;
+  background: rgb(255 253 248 / .72);
+  box-shadow: 0 18px 45px rgb(38 54 80 / .08);
+}
+
+.guide-nav a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  min-height: 65px;
+  padding: 10px 16px;
+  color: #263650;
+  font-size: .92rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.guide-nav a + a { border-top: 1px solid rgb(38 54 80 / .12); }
+.guide-nav a:hover { background: #eeeaf3; color: #263650; }
+.guide-nav a:focus-visible { outline-color: #934c37; outline-offset: -4px; }
+.guide-nav .icon-tile { width: 35px; height: 35px; border-color: #d9d6e5; background: #eeedf5; color: #5a6780; }
+.guide-nav .clinic-icon { width: 17px; height: 17px; }
+
+.guide-visit,
+.guide-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(15px, 2.2vw, 28px);
+}
+
+.guide-visit { grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); }
+.guide-visit-notes { display: grid; gap: clamp(15px, 2.2vw, 28px); }
+.guide-topic { scroll-margin-top: 28px; border-radius: 2px; }
+.guide-topic:target { outline: 2px solid #934c37; outline-offset: 5px; }
+
+.guide-topic :is(h2, h3) {
+  color: #263650;
+  font-size: var(--card-title-size);
+  line-height: 1.3;
+  letter-spacing: -.018em;
+}
+
+.guide-topic ul {
+  margin: 15px 0 0;
+  padding-left: 1.08em;
+  color: #535b69;
+  font-size: .96rem;
+}
+
+.guide-topic li + li { margin-top: 9px; }
+.guide-topic li::marker { color: #934c37; }
+.guide-topic .text-link { display: inline; overflow-wrap: anywhere; color: #77402f; font-weight: 600; text-decoration: none; }
+.guide-topic .text-link:is(:hover, :focus-visible) { color: #4f2630; text-decoration: none; }
+
+.guide-appointments {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  padding: clamp(28px, 4.3vw, 56px);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, transparent 0 45%, rgb(255 255 255 / .055) 45% 45.5%, transparent 45.5% 100%),
+    repeating-linear-gradient(90deg, transparent 0 44px, rgb(255 255 255 / .055) 44px 45px),
+    #263650;
+  color: #f6f0e8;
+}
+
+.guide-appointments::after {
+  position: absolute;
+  z-index: -1;
+  right: -15%;
+  bottom: -42%;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(247 238 226 / .25);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgb(247 238 226 / .055), 0 0 0 61px rgb(247 238 226 / .035);
+  content: "";
+}
+
+.guide-appointments .icon-tile { width: 52px; height: 52px; border-color: rgb(255 253 248 / .26); background: rgb(255 253 248 / .1); color: #f6f0e8; }
+.guide-appointments h2 { margin-top: 25px; color: inherit; font-size: var(--section-title-size); }
+.guide-appointments ul { max-width: 34ch; margin-top: 18px; color: #e7e5ec; }
+.guide-appointments li::marker, .guide-appointments .text-link { color: #f5c8ae; }
+.guide-appointments .text-link:is(:hover, :focus-visible) { color: #fffdf8; }
+.guide-appointments :focus-visible { outline-color: #f5c8ae; }
+
+.guide-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: 16px;
+  padding: clamp(21px, 3vw, 33px);
+  border: 1px solid #dedde8;
+  background: #fff;
+}
+
+.guide-note .icon-tile { border-color: #e2d0c8; background: #f7e9e3; color: #934c37; }
+.guide-note ul { margin-top: 10px; }
+
+.guide-season { background: #f2edeb; }
+.guide-season .section { padding-block: clamp(46px, 6vw, 82px); }
+.guide-group-title { grid-column: 1 / -1; margin-bottom: clamp(5px, 1.2vw, 13px); color: #263650; }
+
+.guide-season-topic {
+  min-height: 100%;
+  padding: clamp(24px, 3.2vw, 38px);
+  border: 1px solid #ddd4d1;
+  background: #fffaf6;
+}
+
+.guide-season-topic .icon-tile { border-color: #d8d9e7; background: #ececf5; color: #51607b; }
+.guide-season-topic h3 { margin-top: 17px; }
+.guide-season-topic + .guide-season-topic { background: #f6f1f6; }
+
+.guide-support { padding-bottom: clamp(55px, 8vw, 108px); }
+.guide-support .guide-note:first-child { border-color: #d9e0e9; background: #f2f5f8; }
+.guide-support .guide-note:last-child { border-color: #e8d4c8; background: #fbf3ea; }
+.guide-support .guide-note:last-child .icon-tile { border-color: #d9b8a6; background: #f4ded0; }
+
+.guide-intro :is(a, a:visited, a:hover, a:active, a:focus),
+.guide-topic :is(a, a:visited, a:hover, a:active, a:focus) { text-decoration: none; }
+
+@media (max-width: 760px) {
+  .guide-intro { padding-block: 43px 48px; }
+  .guide-intro::after { right: -74px; bottom: -64px; width: 230px; }
+  .guide-intro-layout, .guide-visit, .guide-pair { grid-template-columns: 1fr; }
+  .guide-intro-layout { gap: 30px; }
+  .guide-nav { width: min(100%, 420px); }
+  .guide-appointments { min-height: 0; }
+  .guide-group-title { margin-bottom: 0; }
+  .guide-support { padding-bottom: 58px; }
+}
+
+@media (max-width: 430px) {
+  .guide-intro .button { width: 100%; }
+  .guide-note { grid-template-columns: 1fr; gap: 14px; }
+  .guide-topic .icon-tile { width: 39px; height: 39px; }
+}

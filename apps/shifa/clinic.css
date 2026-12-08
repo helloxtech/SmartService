@@ -1,7 +1,6 @@
 :root {
   --ink: #342921;
   --muted: #665548;
-  --paper: #f2e3d1;
   --mist: #f4e7df;
   --line: #e4d5c8;
   --accent: #73503c;
@@ -42,7 +41,7 @@ h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.32; letter-spacing: -.
 }
 
 .skip:focus { transform: none; }
-.header { background: var(--surface); }
+.header { background: var(--surface); border-bottom: 1px solid #ebe0d7; }
 
 .header-inner {
   display: grid;
@@ -81,26 +80,24 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
 .button-outline { border-color: #b69e8b; }
 .button-outline:hover { background: #f3e5d9; border-color: #a18571; }
 
-.hero { padding-top: 14px; }
+.hero { padding-top: clamp(25px, 3.1vw, 45px); }
 
 .hero-grid {
   display: grid;
   width: min(1280px, calc(100% - 96px));
-  min-height: 486px;
-  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  min-height: 422px;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 76px);
   margin-inline: auto;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--paper);
 }
 
 .hero-copy {
   align-self: center;
-  padding: 48px clamp(31px, 4.4vw, 65px);
+  padding-block: 24px;
 }
 
 .eyebrow { margin-bottom: 15px; color: var(--muted); font-size: .94rem; font-weight: 500; }
-.hero-copy .eyebrow { color: #795334; }
+.hero-copy .eyebrow { color: #795334; font-weight: 600; }
 
 .hero h1 {
   margin-bottom: 18px;
@@ -111,7 +108,7 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
 }
 
 .hero-description {
-  max-width: 27rem;
+  max-width: 26rem;
   margin-bottom: 23px;
   color: var(--muted);
   font-size: 1.125rem;
@@ -119,12 +116,30 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero .button-outline:hover { background: #ebd9c5; border-color: #9f826b; }
+.hero .button-outline:hover { background: #f3e5d9; border-color: #9f826b; }
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 16px 26px;
+  margin: 29px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: .96rem;
+}
+
+.hero-facts dt { color: var(--muted); font-size: .82rem; }
+.hero-facts dd { margin: 3px 0 0; font-weight: 500; }
+.hero-facts a { color: var(--accent); font-weight: 600; }
+.hero-facts a:hover { color: var(--booking-hover); }
 
 .hero-media {
   position: relative;
   min-height: 0;
+  overflow: hidden;
   margin: 0;
+  border-radius: 18px;
+  background: #e9ded1;
 }
 
 .hero-media img {
@@ -146,7 +161,7 @@ nav a:hover, .policy-links a:hover, .visit-card p a:hover { color: var(--accent)
   font-size: .75rem;
 }
 
-.report-wrap { margin-top: 28px; scroll-margin-top: 24px; }
+.report-wrap { margin-top: clamp(23px, 3vw, 40px); scroll-margin-top: 24px; }
 
 .report-band {
   display: grid;
@@ -211,8 +226,7 @@ footer a:focus-visible { outline-color: #fff; }
 
 @media (max-width: 1080px) {
   .shell { width: calc(100% - 56px); }
-  .hero-grid { width: calc(100% - 56px); min-height: 455px; }
-  .hero-copy { padding-inline: 32px; }
+  .hero-grid { width: calc(100% - 56px); min-height: 382px; }
   .hero h1 { font-size: clamp(2.55rem, 4.55vw, 3.3rem); }
   .cards { gap: 21px; }
 }
@@ -224,19 +238,20 @@ footer a:focus-visible { outline-color: #fff; }
   .header-report { min-height: 44px; padding: 8px 12px; font-size: .92rem; }
   nav { grid-column: 1 / -1; grid-row: 2; gap: 6px 24px; font-size: .95rem; }
   nav a { padding-block: 7px; }
-  .hero { padding-top: 6px; }
+  .hero { padding-top: 20px; }
   .hero-grid {
     width: calc(100% - 36px);
     min-height: 0;
     grid-template-columns: 1fr;
-    border-radius: 14px;
+    gap: 23px;
   }
-  .hero-copy { padding: 25px 18px 24px; }
+  .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(2.1rem, 8.8vw, 3.1rem); margin-bottom: 13px; }
   .hero .eyebrow { margin-bottom: 10px; }
   .hero-description { margin-bottom: 18px; font-size: 1rem; }
   .hero .button { min-height: 44px; padding: 9px 11px; font-size: .9rem; }
-  .hero-media { height: clamp(217px, 61vw, 365px); }
+  .hero-facts { gap: 12px 17px; margin-top: 21px; padding-top: 13px; font-size: .88rem; }
+  .hero-media { height: clamp(207px, 58vw, 365px); border-radius: 14px; }
   .hero-media img { object-position: 59% 45%; }
   .report-wrap { margin-top: 18px; }
   .report-band { grid-template-columns: 1fr; padding: 17px; }

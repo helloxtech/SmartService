@@ -264,6 +264,7 @@ address { font-style: normal; }
 .home-faq-list details { border-bottom: 1px solid var(--line); }
 .home-faq-list details:first-child { border-top: 1px solid var(--line); }
 .home-faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 47px; padding: 10px 8px; font-weight: 600; cursor: pointer; list-style: none; }
+.home-faq summary { font-weight: 400; }
 .home-faq-list summary::-webkit-details-marker { display: none; }
 .home-faq-list summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; transform: rotate(45deg); border: solid var(--green); border-width: 0 2px 2px 0; }
 .home-faq-list details[open] summary::after { transform: rotate(225deg); }
@@ -391,14 +392,19 @@ address { font-style: normal; }
 }
 
 .site-footer { background: #283b32; color: #fff; padding-block: 20px; font-size: .88rem; }
-.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 26px; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 23px; }
 .footer-inner span { color: #dce8df; }
 .site-footer a { font-weight: 700; color: #e1f3e8; }
 .site-footer :focus-visible { outline-color: #e1f3e8; }
+.site-footer .footer-credit { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; font-size: .75rem; font-weight: 400; }
+.footer-credit img { width: 53px; height: auto; padding: 3px 5px; border-radius: 5px; background: #f6f8f5; }
+.footer-credit:hover img { background: #fff; }
 
-@media (max-width: 940px) {
+@media (max-width: 1080px) {
   .header-inner { gap: 16px; grid-template-columns: minmax(85px, 1fr) minmax(145px, 190px) auto auto; }
-  .site-header nav { gap: 1px; }
+  .site-header nav { gap: clamp(1px, calc((100vw - 940px) * .09), 12px); }
+}
+@media (max-width: 940px) {
   .team-layout { gap: 25px; }
   .provider-photo { grid-template-columns: 1fr; gap: 10px; }
   .seasonal-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -406,15 +412,20 @@ address { font-style: normal; }
   .seasonal-link { border-top: 1px solid #dce6dd; border-radius: 0; }
   .seasonal-link:first-of-type { border-inline-start: 0; }
 }
-@media (max-width: 830px) {
+@media (max-width: 920px) {
   .utility-inner { gap: 1px 14px; font-size: .76rem; min-height: 32px; }
   .header-inner { min-height: 0; grid-template-columns: 1fr auto; gap: 1px 12px; padding-bottom: 12px; }
   .brand img { width: 79px; }
   .report-link { min-height: 42px; padding: 8px 11px; font-size: .85rem; }
-  .site-header nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: start; margin-left: -8px; gap: 4px; }
-  .site-header nav a { padding: 8px; }
+  .site-header nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: start; margin-left: -4px; gap: 1px; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px; }
   .site-search { grid-column: 1 / -1; grid-row: 3; height: 39px; margin-top: 5px; }
+}
+@media (max-width: 830px) {
   .home-team-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 389px) {
+  .site-header nav { display: grid; grid-template-columns: repeat(3, max-content); justify-items: start; column-gap: 13px; }
 }
 @media (max-width: 730px) {
   .hero-image { object-position: 54% 43%; }

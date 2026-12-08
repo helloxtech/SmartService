@@ -52,7 +52,11 @@ export default defineConfig({
                 if (!html.includes("<!-- clinic-header -->")) return;
 
                 const currentPage = context.path.replace(/index\.html$/, "");
-                const header = clinicPart("header.html").replace(`href="${currentPage}"`, `href="${currentPage}" aria-current="page"`);
+                const navLink = `<a href="${currentPage}"`;
+                const reportLink = `<a class="report-link" href="${currentPage}"`;
+                const header = clinicPart("header.html")
+                    .replace(navLink, `${navLink} aria-current="page"`)
+                    .replace(reportLink, `${reportLink} aria-current="page"`);
                 return html
                     .replace("<!-- clinic-styles -->", () => `${clinicFonts}\n<style>\n${clinicPart("styles.css")}</style>`)
                     .replace("<!-- clinic-header -->", () => header)

@@ -904,6 +904,7 @@ th button {
 .entry {
   min-height: calc(100vh - 62px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   background: #f5f9fc;
   padding: 45px 20px;
@@ -932,6 +933,7 @@ th button {
 }
 .entry-card form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 26px 0;
 }

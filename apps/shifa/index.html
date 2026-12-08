@@ -1,13 +1,201 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Shifa · Patient reports</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Shifa Medical Clinic in South Surrey. Explore clinic services, book an appointment and open the Carmen Health report demo."
+    />
+    <meta name="robots" content="noindex" />
+    <title>Shifa Medical Clinic | South Surrey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/site.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Shifa Medical Clinic home"
+          ><span class="brand-mark" aria-hidden="true">✳</span
+          ><span>Shifa Medical<span class="brand-sub">CLINIC</span></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#services">Services</a><a href="#team">Our team</a
+          ><a href="#visit">Visit us</a>
+        </nav>
+        <a class="button button-outline header-report" href="/reports/"
+          >View shared report</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Family practice &amp; walk-in clinic</p>
+            <h1>Primary care<br />close to home.</h1>
+            <p class="hero-description">
+              In-person and phone appointments, walk-in visits and ongoing
+              family care in South Surrey.
+            </p>
+            <div class="actions">
+              <a
+                class="button button-primary"
+                href="https://shifamedical.cortico.ca/"
+                >Book an appointment</a
+              ><a class="button button-outline" href="tel:+17783691420"
+                >Call the clinic</a
+              >
+            </div>
+          </div>
+          <figure class="hero-media">
+            <img
+              src="/assets/clinic-care.png"
+              alt=""
+              width="800"
+              height="786"
+              fetchpriority="high"
+            />
+            <figcaption>South Surrey, BC</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section
+        class="shell report-wrap"
+        id="carmen-report"
+        aria-labelledby="report-title"
+      >
+        <div class="report-band">
+          <div class="report-icon" aria-hidden="true">▤</div>
+          <div class="report-copy">
+            <p class="eyebrow">For healthcare providers</p>
+            <h2 id="report-title">Carmen Health reports</h2>
+            <p>
+              Enter demo code 1234 to view a fictional Carmen Health report.
+            </p>
+          </div>
+          <a class="button button-light" href="/reports/">Enter report code</a>
+        </div>
+      </section>
+      <section class="shell section" id="services">
+        <p class="eyebrow">Our services</p>
+        <h2>How we can help</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Family practice &amp; walk-ins</h3>
+            <ul>
+              <li>Chronic and complex care</li>
+              <li>Specialist referrals</li>
+              <li>Prostate exams</li>
+              <li>Driver’s medical exams</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Women’s &amp; children’s health</h3>
+            <ul>
+              <li>Early pregnancy follow-up and referrals</li>
+              <li>Mother and baby wellness checks</li>
+              <li>Childhood immunizations</li>
+              <li>Breast exams, Pap tests and IUD insertion</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Minor procedures</h3>
+            <ul>
+              <li>Cryotherapy for warts and skin tags</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section class="team-band" id="team">
+        <div class="shell team-grid section">
+          <div>
+            <p class="eyebrow">Our team</p>
+            <h2>Meet your care team</h2>
+            <p>
+              Call the clinic to confirm which providers are accepting new
+              patients.
+            </p>
+            <a
+              class="button button-outline"
+              href="https://shifamedical.ca/our-staff/"
+              >Provider information</a
+            >
+          </div>
+          <ul class="providers">
+            <li>
+              <strong>Dr. Hamza Malik</strong><span>Family physician</span>
+            </li>
+            <li>
+              <strong>Dr. R. Aguilar</strong><span>Family physician</span>
+            </li>
+            <li>
+              <strong>Dr. Zaubaria Akbar</strong><span>Family physician</span>
+            </li>
+            <li>
+              <strong>Sunjiv Sahota</strong
+              ><span>Family nurse practitioner</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="shell section" id="visit">
+        <p class="eyebrow">Visit us</p>
+        <h2>Plan your visit</h2>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <h3>Shifa Medical Clinic</h3>
+            <address>Unit 103, 2388 156 Street<br />Surrey, BC V4A 4V4</address>
+            <p>Monday to Friday, 9 am–3:30 pm</p>
+            <p>
+              <a href="tel:+17783691420">778-369-1420</a><br /><a
+                href="mailto:shifamedical.moa@gmail.com"
+                >shifamedical.moa@gmail.com</a
+              >
+            </p>
+            <a
+              class="button button-outline"
+              href="https://goo.gl/maps/Jraufk9zTFugzigb8"
+              >Get directions</a
+            >
+          </div>
+          <div class="visit-policy">
+            <h3>Before your appointment</h3>
+            <ul>
+              <li>
+                Book ahead when possible and tell the clinic the reason for your
+                visit.
+              </li>
+              <li>Give at least 24 hours’ notice to cancel or reschedule.</li>
+              <li>
+                Book an appointment with your provider to review test results.
+              </li>
+            </ul>
+            <div class="policy-links">
+              <a href="https://shifamedical.ca/office-policies/"
+                >Office policies</a
+              ><a href="https://shifamedical.ca/covid-ppe-and-safety/"
+                >COVID-19 and visit safety</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <span>Shifa Medical Clinic · South Surrey</span
+        ><span
+          >For a medical emergency, call <a href="tel:911">911</a>. For health
+          advice in BC, call <a href="tel:811">811</a>.</span
+        >
+      </div>
+    </footer>
   </body>
 </html>

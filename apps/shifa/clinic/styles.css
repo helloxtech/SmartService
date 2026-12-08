@@ -230,13 +230,15 @@ address { font-style: normal; }
 .home-team .text-link:hover { color: #fff; }
 .home-team :focus-visible { outline-color: #ecf7df; }
 .home-team-roster, .home-guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.home-team-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.home-team-roster li { display: flex; align-items: flex-start; flex-direction: column; gap: 13px; padding: clamp(14px, 2vw, 23px); border: 1px solid rgb(239 248 240 / .23); border-radius: 13px; background: rgb(255 255 255 / .07); }
+.home-team-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px clamp(12px, 2vw, 25px); padding-top: clamp(17px, 2.4vw, 26px); border-top: 1px solid rgb(239 248 240 / .23); }
+.home-team-roster li { display: flex; align-items: flex-start; flex-direction: column; gap: 11px; }
 .provider-mark { display: grid; flex: none; width: clamp(66px, 7vw, 88px); height: auto; aspect-ratio: 1; place-items: center; border-radius: 17px; object-fit: cover; background: #dce9de; color: #285747; }
 .provider-mark .clinic-icon { width: 32px; height: 32px; }
+.home-team-roster .provider-mark { width: clamp(58px, 6.5vw, 76px); border-radius: 50%; background: #36594e; color: #def0e5; }
+.home-team-roster .provider-mark .clinic-icon { width: 26px; height: 26px; }
 .provider-mark--aguilar { overflow: hidden; }
 .provider-mark--aguilar img { width: 100%; height: auto; transform: scale(1.85); transform-origin: 41% top; }
-.home-team-roster strong { font-size: 1.05rem; }
+.home-team-roster strong { font-size: 1.05rem; font-weight: 600; }
 .home-team-roster li div span { display: block; margin-top: 2px; color: #dce9e1; font-size: .87rem; }
 .home-guide, .home-faq-layout { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); align-items: start; }
 .home-guide-links a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "icon arrow" "copy copy"; align-content: start; align-items: center; gap: 10px; height: 100%; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #f9fbf8; }
@@ -247,11 +249,13 @@ address { font-style: normal; }
 .home-guide-links small { display: block; margin-top: 2px; color: var(--muted); font-size: .91rem; }
 .home-visit { background: #f3eee6; }
 .home-visit-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
-.home-visit-address { display: flex; align-items: center; gap: 11px; margin-block: 18px; font-weight: 600; }
-.home-visit-address .icon-tile { background: var(--paper); }
+.home-visit :is(h2, .button, .text-link) { font-weight: 400; }
+.home-visit-address { display: flex; align-items: flex-start; gap: 9px; margin-block: 18px; }
+.home-visit .icon-tile { width: 22px; height: 22px; background: transparent; }
+.home-visit-address .icon-tile { margin-top: 2px; }
 .home-visit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 24rem; margin-bottom: 20px; }
-.home-visit-details dt { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; color: var(--green); font-size: .89rem; font-weight: 700; }
-.home-visit-details .icon-tile { width: 30px; height: 30px; border-radius: 7px; background: var(--paper); }
+.home-visit-details dt { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; color: var(--green); font-size: .89rem; }
+.home-visit-details .icon-tile { width: 17px; height: 17px; }
 .home-visit-details .icon-tile svg { width: 17px; height: 17px; }
 .home-visit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .home-visit-links .text-link { font-size: .92rem; }

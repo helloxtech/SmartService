@@ -2,6 +2,8 @@
 
 ## Shifa reports and clinic site
 
+- December 8, 2026 PST, simplified the homepage Visit and Care team sections after owner review. Visit uses regular type and colored outline icons without white tiles. The team uses round portraits and matching profile icons in an open grid with one separator. The build passed, and the local browser checks verified the layout on desktop and mobile, existing directions links, and navigation to the provider page. Local preview only.
+
 - December 8, 2026 PST, added Home before Services in the shared header and regular-weight questions in the homepage FAQ. The shared footer adds a small Built by credit with [HelloX’s official logo](https://hellox.ca/assets/brand/hellox-logo.png). The build passed, and browser checks verified Home navigation and active states, readable header spacing from 320px through desktop, keyboard FAQ expansion and the footer logo on mobile and desktop. Local preview only.
 
 - December 8, 2026 PST, refined local Visit and Patient Guide typography after owner review. Visit policy links and questions use regular weight, with the section heading emphasized. Patient Guide shortcuts retain icons and use regular text without arrows. The frontend build and 1049px browser checks passed, including FAQ expansion and guide navigation. Local preview only.

@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test:local": "vitest run test/sharing.test.ts",
     "dev:local": "tsx tooling/local-server.ts",
-    "deploy:demo": "pnpm --filter @shifa/web build:demo && wrangler deploy"
+    "deploy": "pnpm --filter @shifa/web build && wrangler deploy"
   },
   "dependencies": {
     "@shifa/contracts": "workspace:*",

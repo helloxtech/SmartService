@@ -69,6 +69,8 @@ Validation: 18 frontend tests, scoped ESLint, typecheck/build, and desktop/mobil
 
 Supersedes the earlier symbol-lane timeline: the chart now contains severity only, with descriptions in point tooltips. Selecting a point or recorded day shows symptom descriptions and a chronological text timeline of linked/unassigned events below. The full event records table remains available. Primary navigation contains Health trends and Symptoms & medication; measurement rows are secondary chart-level View data, with an explicit return preserving chart selections. Browser verified these flows and a 390px viewport; 19 frontend tests and build/typecheck/lint passed. Screenshot: `shifa-simple-symptoms.png` in local implementation artifacts. Not deployed.
 
-## Public demo deployment
+## Report pickup deployment
 
-Run `pnpm --filter @shifa/api deploy:demo` only for an authorized deployment. This builds the English demo-only entry and deploys the isolated Worker/custom domain. `SHIFA_DEMO_ONLY=true` explicitly rejects patient API requests; no database credentials or scheduled cleanup are configured in this demo release. Do not enable real sharing without configuring and verifying its database, encryption key, retention and cleanup schedule. Live version `03efc0ec-f7ff-4615-bc98-ec9848d0c13a` was verified with code 1234, equal charts, focus/restore and selected-day symptom details; source integration remains pending.
+Deploy the Shifa Worker from `shifa-live` with `pnpm --filter @shifa/api deploy`. The production configuration uses the dedicated Canada Central Supabase project and runs cleanup every five minutes. Cloudflare stores `SHIFA_SUPABASE_SERVICE_KEY` and `SHIFA_ENCRYPTION_KEY` as secrets. Preserve both on subsequent releases. Code `1234` still opens the sample report.
+
+Verify a newly generated code opens the real pickup flow, waits for patient approval, and stops returning the report after revocation. Use a synthetic report for the check. For local demo assets, run `pnpm --filter @shifa/web build:demo`.

@@ -36,31 +36,46 @@
         <div class="home-service-grid">
           <article class="home-service">
             <a class="service-card-link" href="/services/#family-practice" aria-labelledby="family-service-title">
-              <span class="icon-tile"><!-- clinic-icon:stethoscope --></span>
-              <h3 id="family-service-title">Family practice &amp; walk-ins <span class="link-arrow" aria-hidden="true">→</span></h3>
-              <ul>
-                <li>Care for chronic and complex conditions</li>
-                <li>Specialist referrals</li>
-                <li>Driver’s medical exams</li>
-              </ul>
+              <div class="service-card-photo">
+                <img src="/assets/service-family-practice.jpg" width="800" height="705" loading="lazy" alt="" />
+                <span class="icon-tile"><!-- clinic-icon:stethoscope --></span>
+              </div>
+              <div class="service-card-content">
+                <h3 id="family-service-title">Family practice &amp; walk-ins <span class="link-arrow" aria-hidden="true">→</span></h3>
+                <ul>
+                  <li>Care for chronic and complex conditions</li>
+                  <li>Specialist referrals</li>
+                  <li>Driver’s medical exams</li>
+                </ul>
+              </div>
             </a>
           </article>
           <article class="home-service">
             <a class="service-card-link" href="/services/#women-and-children" aria-labelledby="family-health-title">
-              <span class="icon-tile"><!-- clinic-icon:family --></span>
-              <h3 id="family-health-title">Women’s &amp; children’s health <span class="link-arrow" aria-hidden="true">→</span></h3>
-              <ul>
-                <li>Early pregnancy follow-up</li>
-                <li>Mother and baby wellness visits</li>
-                <li>Childhood immunizations</li>
-              </ul>
+              <div class="service-card-photo">
+                <img src="/assets/service-women-children.jpg" width="800" height="695" loading="lazy" alt="" />
+                <span class="icon-tile"><!-- clinic-icon:family --></span>
+              </div>
+              <div class="service-card-content">
+                <h3 id="family-health-title">Women’s &amp; children’s health <span class="link-arrow" aria-hidden="true">→</span></h3>
+                <ul>
+                  <li>Early pregnancy follow-up</li>
+                  <li>Mother and baby wellness visits</li>
+                  <li>Childhood immunizations</li>
+                </ul>
+              </div>
             </a>
           </article>
           <article class="home-service">
             <a class="service-card-link" href="/services/#minor-procedures" aria-labelledby="procedure-title">
-              <span class="icon-tile"><!-- clinic-icon:bandage --></span>
-              <h3 id="procedure-title">Medical &amp; cosmetic procedures <span class="link-arrow" aria-hidden="true">→</span></h3>
-              <p>Cryotherapy for warts and skin tags, at the physician’s discretion.</p>
+              <div class="service-card-photo">
+                <img src="/assets/service-procedures.jpg" width="800" height="705" loading="lazy" alt="" />
+                <span class="icon-tile"><!-- clinic-icon:bandage --></span>
+              </div>
+              <div class="service-card-content">
+                <h3 id="procedure-title">Medical &amp; cosmetic procedures <span class="link-arrow" aria-hidden="true">→</span></h3>
+                <p>Cryotherapy for warts and skin tags, at the physician’s discretion.</p>
+              </div>
             </a>
           </article>
         </div>
@@ -73,11 +88,11 @@
             <p>Family physicians and a nurse practitioner provide ongoing primary care at Shifa Medical Clinic in South Surrey.</p>
             <a class="text-link" href="/team/">See our providers <span aria-hidden="true">→</span></a>
           </div>
-          <ul class="provider-list">
-            <li><strong>Dr. Hamza Malik</strong><span>Family physician</span></li>
-            <li><strong>Dr. R. Aguilar</strong><span>Family physician</span></li>
-            <li><strong>Dr. Zaubaria Akbar</strong><span>Family physician</span></li>
-            <li><strong>Sunjiv Sahota</strong><span>Family nurse practitioner</span></li>
+          <ul class="home-team-roster">
+            <li><span class="provider-mark"><!-- clinic-icon:provider --></span><div><strong>Dr. Hamza Malik</strong><span>Family physician</span></div></li>
+            <li><span class="provider-mark"><!-- clinic-icon:provider --></span><div><strong>Dr. R. Aguilar</strong><span>Family physician</span></div></li>
+            <li><img class="provider-mark" src="/assets/dr-zaubaria-akbar.jpg" width="200" height="200" loading="lazy" alt="" /><div><strong>Dr. Zaubaria Akbar</strong><span>Family physician</span></div></li>
+            <li><span class="provider-mark"><!-- clinic-icon:provider --></span><div><strong>Sunjiv Sahota</strong><span>Family nurse practitioner</span></div></li>
           </ul>
         </div>
       </section>
@@ -96,27 +111,29 @@
         </ul>
       </section>
 
-      <section id="visit" class="shell section home-visit reveal-section" aria-labelledby="visit-heading">
-        <div class="home-section-copy">
-          <h2 id="visit-heading">Plan your visit</h2>
-          <p>Book ahead when possible and tell the clinic the reason for your visit. Appointments are available in person or by phone.</p>
-          <a class="text-link" href="/visit/">Visit information and office policies <span aria-hidden="true">→</span></a>
+      <section id="visit" class="home-visit" aria-labelledby="visit-heading">
+        <div class="shell section home-visit-layout reveal-section">
+          <div class="home-section-copy">
+            <h2 id="visit-heading">Plan your visit</h2>
+            <p>Book ahead when possible and tell the clinic the reason for your visit. Appointments are available in person or by phone.</p>
+            <a class="text-link" href="/visit/">Visit information and office policies <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="home-visit-details">
+            <div class="visit-address">
+              <dt><span class="icon-tile"><!-- clinic-icon:location --></span>Address</dt>
+              <dd>Unit 103, 2388 156 Street<br />Surrey, BC V4A 4V4</dd>
+              <dd><a class="text-link" href="https://goo.gl/maps/Jraufk9zTFugzigb8">Get directions <span aria-hidden="true">↗</span></a></dd>
+            </div>
+            <div>
+              <dt><span class="icon-tile"><!-- clinic-icon:hours --></span>Clinic hours</dt>
+              <dd>Monday to Friday<br />9 am–3:30 pm</dd>
+            </div>
+            <div>
+              <dt><span class="icon-tile"><!-- clinic-icon:contact --></span>Phone</dt>
+              <dd><a class="text-link" href="tel:+17783691420">778-369-1420</a></dd>
+            </div>
+          </dl>
         </div>
-        <dl class="home-visit-details">
-          <div>
-            <dt>Address</dt>
-            <dd>Unit 103, 2388 156 Street<br />Surrey, BC V4A 4V4</dd>
-            <dd><a class="text-link" href="https://goo.gl/maps/Jraufk9zTFugzigb8">Get directions <span aria-hidden="true">↗</span></a></dd>
-          </div>
-          <div>
-            <dt>Clinic hours</dt>
-            <dd>Monday to Friday<br />9 am–3:30 pm</dd>
-          </div>
-          <div>
-            <dt>Phone</dt>
-            <dd><a class="text-link" href="tel:+17783691420">778-369-1420</a></dd>
-          </div>
-        </dl>
       </section>
 
       <section class="home-faq" aria-labelledby="faq-heading">

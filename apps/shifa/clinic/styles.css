@@ -429,6 +429,29 @@ address { font-style: normal; }
 }
 .visit-contact-actions p { max-width: 46ch; margin: 0; color: var(--visit-ink); }
 
+.contact-page { min-height: 62vh; background: #f6f5ef; }
+.contact-intro { padding-block: clamp(48px, 7vw, 86px); background: #e9eee7; }
+.contact-intro h1 { font-family: Georgia, "Songti SC", serif; font-size: var(--page-title-size); font-weight: 400; letter-spacing: -.03em; line-height: 1.08; }
+.contact-intro p { max-width: 45rem; margin-top: 14px; color: #46524c; font-size: 1.05rem; }
+.contact-layout { display: grid; grid-template-columns: minmax(220px, .64fr) minmax(0, 1fr); gap: clamp(24px, 7vw, 92px); padding-block: clamp(38px, 6vw, 76px); }
+.contact-help { grid-column: 1; grid-row: 1; align-self: start; padding-top: 7px; }
+.contact-help h2, .contact-form h2 { font-size: clamp(1.5rem, 2.45vw, 2.125rem); font-weight: 400; letter-spacing: -.022em; }
+.contact-help p { max-width: 32ch; margin-top: 14px; color: #46524c; }
+.contact-form { grid-column: 2; grid-row: 1; padding: clamp(23px, 4.2vw, 38px); border: 1px solid #d6ded3; border-radius: 12px; background: #fff; box-shadow: 0 12px 28px rgb(30 55 43 / .07); }
+.contact-form-heading p { margin-top: 7px; color: #59675f; font-size: .92rem; }
+.contact-fields { display: grid; gap: 8px; margin-top: 27px; }
+.contact-fields label { color: #31463a; font-size: .82rem; font-weight: 700; }
+.contact-fields label span { color: #a14331; }
+.contact-fields :is(input, textarea) { width: 100%; border: 1px solid #b7c5bb; border-radius: 7px; padding: 11px 12px; background: #fff; color: #203b30; font: inherit; line-height: 1.45; }
+.contact-fields textarea { min-height: 146px; resize: vertical; }
+.contact-fields :is(input, textarea):focus { border-color: #2f624f; outline: 2px solid #2f624f; outline-offset: 2px; }
+.contact-count { margin: 0; color: #69766e; font-size: .78rem; text-align: end; }
+.contact-status { min-height: 1.65em; margin: 18px 0 0; color: #33473b; }
+.contact-status[data-kind="error"] { color: #8b3224; }
+.contact-status[data-kind="success"] { color: #246244; }
+.contact-submit { margin-top: 10px; cursor: pointer; }
+.contact-submit:disabled { cursor: progress; opacity: .72; }
+
 .search-page { min-height: 52vh; padding-block: clamp(36px, 5vw, 76px); overflow-wrap: anywhere; }
 .search-summary { margin-top: 16px; color: var(--muted); }
 .search-result-list { max-width: 47rem; margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -489,6 +512,10 @@ address { font-style: normal; }
   .actions { margin-top: 18px; }
   .button { padding-inline: 13px; font-size: .9rem; min-height: 44px; }
   .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .services-catalog, .team-layout, .visit-layout, .visit-policy-layout, .visit-contact { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-form, .contact-help { grid-column: 1; }
+  .contact-form { grid-row: 1; }
+  .contact-help { grid-row: 2; }
   .home-team .home-section-copy { display: block; }
   .home-team .home-section-copy p { margin-block: 9px; }
   .provider-photo { grid-template-columns: auto 1fr; gap: 15px; }

@@ -78,3 +78,9 @@ Verify a newly generated code opens the real pickup flow, waits for patient appr
 ## December 8, 2026 — Visit contact form
 
 The Visit page now gives the original clinic contact form a high-contrast open button and shows a phone alternative. The previous iframe loaded a different domain, so the Shifa stylesheet could not make its inputs easier to read. The link resolves to the existing clinic form and retains its submission and verification flow. No inquiry was sent during verification. Published to shifa.smartservice.ca as Worker version `9186d9f9-e29c-49da-a9dc-3ded7d58451a`. In the live 390 px viewport the button opened the original form and its Submit control was visible.
+
+## December 8, 2026 — Native clinic contact form
+
+Visit opens the clinic's `/contact/` page. Its name, email and message are sent to the Shifa Worker and written to `shifa_private.contact_submissions` in the dedicated Shifa Supabase project. Project operators can open Table Editor, select the `shifa_private` schema, and review the table. Website visitors have no access to stored rows. The ordered migration lives under `apps/shifa-api/supabase/migrations`; apply it before deploying the Worker. Roll back the Worker if necessary and keep the private table so received messages remain available.
+
+Local checks covered the 390 px form, validation, success after an actual synthetic database write, anonymous access denial, four focused Worker tests, and the Worker dry-run. The existing report test's 24-versus-18 demo measurement assertion also fails on the previous revision.

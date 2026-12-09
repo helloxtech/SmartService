@@ -17,6 +17,12 @@ export interface Bindings
 
 export type Command = (operation: string, payload: Record<string, unknown>, bindings: Bindings) => Promise<unknown>;
 
+const contactSubmissionSchema = z.object({
+    name: z.string().trim().min(1).max(120),
+    email: z.string().trim().email().max(254),
+    message: z.string().trim().min(1).max(2000),
+});
+
 /**
  * databaseCommand
  * ----------------
@@ -28,7 +34,10 @@ export async function databaseCommand(operation: string, payload: Record<string,
 {
     const client = createClient(bindings.SHIFA_SUPABASE_URL, bindings.SHIFA_SUPABASE_SERVICE_KEY,
         { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data, error } = await client.rpc("shifa_command", { operation, payload }).abortSignal(AbortSignal.timeout(10000));
+    const request = operation === "contact"
+        ? client.rpc("shifa_submit_contact", { payload })
+        : client.rpc("shifa_command", { operation, payload });
+    const { data, error } = await request.abortSignal(AbortSignal.timeout(10000));
     if (error)
     {
         throw new Error("Storage unavailable");
@@ -145,6 +154,23 @@ export function createApp(command: Command = databaseCommand)
             return context.json({ error: "Please wait before trying again" }, 429);
         }
         return context.json({ requestId, requestToken, phrase, expiresAt: result.data.expiresAt }, 201);
+    });
+    app.post("/api/shifa/contact", bodyLimit({
+        maxSize: 20_000,
+        onError: (context) => context.json({ error: "Check the form and try again" }, 400),
+    }), async (context) =>
+    {
+        const submission = contactSubmissionSchema.parse(await context.req.json());
+        const clientHash = await digest(`${context.env.SHIFA_ENCRYPTION_KEY}:${context.req.header("CF-Connecting-IP") ?? "local"}`);
+        const result = z.object({ status: z.enum(["received", "limited"]) }).parse(await command("contact", {
+            ...submission,
+            clientHash,
+        }, context.env));
+        if (result.status === "limited")
+        {
+            return context.json({ error: "Please wait before sending another message." }, 429);
+        }
+        return context.json({ status: "received" }, 201);
     });
     app.get("/api/shifa/requests/:id", async (context) =>
     {

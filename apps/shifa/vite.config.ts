@@ -11,6 +11,7 @@ const clinicPages = {
     services: "services/index.html",
     team: "team/index.html",
     visit: "visit/index.html",
+    contact: "contact/index.html",
     patientGuide: "patient-guide/index.html",
     search: "search/index.html",
 };

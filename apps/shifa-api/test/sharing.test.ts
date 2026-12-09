@@ -39,6 +39,19 @@ beforeEach(async () =>
 
 describe("temporary accountless sharing", () =>
 {
+    it("accepts the patient-selectable expiry windows", async () =>
+    {
+        for (const durationMinutes of [15, 30, 60, 120, 180, 240])
+        {
+            const startedAt = Date.now();
+            const created = await request("/shares", "POST", { report, consent: true, durationMinutes });
+            expect(created.status).toBe(201);
+            const share = await created.json() as { expiresAt: string };
+            expect(Date.parse(share.expiresAt)).toBeGreaterThanOrEqual(startedAt + durationMinutes * 60_000 - 5_000);
+        }
+        expect((await request("/shares", "POST", { report, consent: true, durationMinutes: 181 })).status).toBe(400);
+    });
+
     it("requires the right browser approval, returns exact snapshot, then revokes and deletes", async () =>
     {
         const created = await request("/shares", "POST", { report, consent: true });

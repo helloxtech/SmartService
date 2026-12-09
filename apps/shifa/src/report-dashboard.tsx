@@ -4,7 +4,7 @@ import { ClinicalChart } from "./clinical-chart";
 import { SymptomReview } from "./symptom-review";
 import { DateNavigator } from "./date-navigator";
 import { Activity, ArrowDown, ArrowUp, CalendarDays, ChevronRight, GripVertical, Maximize2, Minimize2, RotateCcw, Table2, X, Printer } from "lucide-react";
-import { filteredReport, localDay, shiftDay, dayBoundary, type Aggregate, type ChartReading } from "./report-model";
+import { filteredReport, localDay, dayBoundary, type Aggregate, type ChartReading } from "./report-model";
 type Language = "en" | "zh";
 
 /**
@@ -68,9 +68,11 @@ function meanPair(items: ReportReading[]): string
 export function ReportDashboard({ report, demo, language, close, expiresAt }: { report: HealthReport; demo: boolean; language: Language; close(): void; expiresAt: string | undefined })
 {
     const zh = language === "zh";
+    const firstDay = localDay(report.period.start, report.timezone);
+    const lastDay = localDay(report.period.end, report.timezone);
     const [tab, setTab] = useState("trends");
-    const [start, setStart] = useState([localDay(report.period.start, report.timezone), shiftDay(localDay(report.period.end, report.timezone), -29)].sort().at(-1) ?? localDay(report.period.start, report.timezone));
-    const [end, setEnd] = useState(localDay(report.period.end, report.timezone));
+    const [start, setStart] = useState(firstDay);
+    const [end, setEnd] = useState(lastDay);
     const [source, setSource] = useState("all");
     const [context, setContext] = useState("all");
     const [aggregation, setAggregation] = useState<Aggregate>("raw");
@@ -83,8 +85,6 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
     const [ascending, setAscending] = useState(false);
     const [expanded, setExpanded] = useState<string>();
     const [recordsMetric, setRecordsMetric] = useState<string>();
-    const firstDay = localDay(report.period.start, report.timezone);
-    const lastDay = localDay(report.period.end, report.timezone);
     const from = start;
     const to = end;
     const filtered = useMemo(() => filteredReport(report, from, to, source, context), [report, from, to, source, context]);
@@ -117,7 +117,7 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
      */
     function reset()
     {
-        setStart([firstDay, shiftDay(lastDay, -29)].sort().at(-1) ?? firstDay); setEnd(lastDay); setExpanded(undefined); setSource("all"); setContext("all"); setAggregation("raw"); setSelected(undefined); setFocusedConcern(report.concerns[0]?.id ?? ""); setChosen(report.metrics.slice(0, 4).map((item) => item.id)); setOrder(report.metrics.map((item) => item.id)); setSearch(""); setRecordsMetric(undefined);
+        setStart(firstDay); setEnd(lastDay); setExpanded(undefined); setSource("all"); setContext("all"); setAggregation("raw"); setSelected(undefined); setFocusedConcern(report.concerns[0]?.id ?? ""); setChosen(report.metrics.slice(0, 4).map((item) => item.id)); setOrder(report.metrics.map((item) => item.id)); setSearch(""); setRecordsMetric(undefined);
     }
     /**
      * move

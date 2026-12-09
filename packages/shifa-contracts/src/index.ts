@@ -90,7 +90,7 @@ export type HealthReport = z.infer<typeof reportSchema>;
 
 export const createShareSchema = z.object({
     report: reportSchema,
-    durationMinutes: z.union([z.literal(15), z.literal(60), z.literal(240)]).default(60),
+    durationMinutes: z.union([z.literal(15), z.literal(30), z.literal(60), z.literal(120), z.literal(180), z.literal(240)]).default(60),
     consent: z.literal(true),
 });
 

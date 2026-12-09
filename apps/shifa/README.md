@@ -1,6 +1,24 @@
 # Shifa visit reports
 
-The public synthetic demo is live at https://shifa.smartservice.ca as of October 29, 2026. Patient report sharing is disabled. The existing SmartService customer-service application is unchanged. Earlier entries below describe historical local validation.
+## December 8 Carmen Health sharing candidate
+
+The doctor dashboard opens and resets to the full date interval included in
+the patient-approved report. Doctors can narrow the range. Date inputs and
+the timeline stay within the bounds of the original snapshot in its timezone.
+
+The Carmen Health picker uses 30, 60, 120, and 180 minutes. The API and
+`20261209015818_shifa_share_expiry_options.sql` also accept the legacy
+15- and 240-minute values. Apply the migration and deploy the matching API
+before distributing the new Carmen picker, so each option works end to end.
+Existing approval, revocation, and expiration behavior remains in place.
+
+Local checks used synthetic data. The database and API expiry tests passed,
+including all six supported windows. A 390px browser check narrowed and reset
+the shared window and verified its date and timeline bounds. Production
+continues to use the current deployed version.
+
+
+The first October 29, 2026 release at https://shifa.smartservice.ca provided a synthetic demo. See Report pickup deployment below for the later patient-sharing release.
 
 From the repository root:
 

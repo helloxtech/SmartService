@@ -74,3 +74,7 @@ Supersedes the earlier symbol-lane timeline: the chart now contains severity onl
 Deploy the Shifa Worker from `shifa-live` with `pnpm --filter @shifa/api deploy`. The production configuration uses the dedicated Canada Central Supabase project and runs cleanup every five minutes. Cloudflare stores `SHIFA_SUPABASE_SERVICE_KEY` and `SHIFA_ENCRYPTION_KEY` as secrets. Preserve both on subsequent releases. Code `1234` still opens the sample report.
 
 Verify a newly generated code opens the real pickup flow, waits for patient approval, and stops returning the report after revocation. Use a synthetic report for the check. For local demo assets, run `pnpm --filter @shifa/web build:demo`.
+
+## December 8, 2026 — Visit contact form
+
+The Visit page now gives the original clinic contact form a high-contrast open button and shows a phone alternative. The previous iframe loaded a different domain, so the Shifa stylesheet could not make its inputs easier to read. The link resolves to the existing clinic form and retains its submission and verification flow. No inquiry was sent during verification. This update is local pending production authorization.

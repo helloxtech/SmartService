@@ -71,7 +71,7 @@ Supersedes the earlier symbol-lane timeline: the chart now contains severity onl
 
 ## Report pickup deployment
 
-Deploy the Shifa Worker from `shifa-live` with `pnpm --filter @shifa/api deploy`. The production configuration uses the dedicated Canada Central Supabase project and runs cleanup every five minutes. Cloudflare stores `SHIFA_SUPABASE_SERVICE_KEY` and `SHIFA_ENCRYPTION_KEY` as secrets. Preserve both on subsequent releases. Code `1234` still opens the sample report.
+Deploy the Shifa Worker from `shifa-live` with `pnpm --filter @shifa/api deploy`. Temporary patient reports use the Carmen Health Reports Supabase project in Canada Central. The Worker runs report cleanup every five minutes. Cloudflare stores `CARMEN_REPORTS_SUPABASE_SERVICE_KEY` for report storage and `SHIFA_ENCRYPTION_KEY` for snapshot encryption. Preserve those bindings and the separate `SHIFA_SUPABASE_SERVICE_KEY` for the clinic contact form on subsequent releases. Code `1234` still opens the sample report.
 
 Verify a newly generated code opens the real pickup flow, waits for patient approval, and stops returning the report after revocation. Use a synthetic report for the check. For local demo assets, run `pnpm --filter @shifa/web build:demo`.
 

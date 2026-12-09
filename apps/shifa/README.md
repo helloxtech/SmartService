@@ -140,3 +140,9 @@ Carmen's public doctor entry is [carmen.smartservice.ca/reports/](https://carmen
 Build 14 was signed with the temporary reviewed configuration, which was restored, and installed on the iPhone 12. The device owner confirmed scan-to-open without a four-digit code or a separate approval and saw the browser close the report after Stop sharing. The test was on the synthetic local server.
 
 The QR migration was applied on the Carmen production SQL console; its function fingerprint matched the isolated migration test and retained service-only execution. The QR migration also includes the preceding sharing-duration change. Worker `6cccd0de-3122-4a12-a960-06d68e6ce229` deployed source `bf89780`; rollback is `f80395ae-3811-4425-8598-f5c94e7e7433`. The production synthetic QR bind, report read, and revocation passed. The published DNS records resolve through public resolvers. Shifa's live iframe markup and framing policy were verified. At verification time, the Mac's configured DNS resolver still returned a cached negative answer for the new hostname.
+
+### Automatic QR renewal and report navigation
+
+The Carmen doctor page replaces an unscanned QR automatically when the server reports expiry. Once scanned, the report uses the patient-selected sharing deadline. Stop sharing revokes access on the server and the browser closes the report on its next status check. Shifa inherits the change through its existing Carmen embed.
+
+The report uses two prominent controls, Health trends and Concerns. The second matches the app terminology and retains the concern, symptom and medication details. Local browser checks covered automatic QR renewal, opening a synthetic report, revocation, both report views, and the 390 px layout. The Worker build and seven host-routing and contact checks passed. The previous production Worker version, available for rollback, is `6cccd0de-3122-4a12-a960-06d68e6ce229`.

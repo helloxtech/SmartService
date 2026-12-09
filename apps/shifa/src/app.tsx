@@ -8,8 +8,9 @@ const demoCode = "1234";
 
 type Access = { kind: "entry" | "unavailable" } | { kind: "waiting"; phrase: string } | { kind: "report"; report: HealthReport; demo: boolean; expiresAt?: string };
 type RequestCapability = { requestId: string; requestToken: string; expiresAt: string };
-type Pairing = { kind: "loading" | "expired" | "unavailable" } | { kind: "ready"; qrImage: string; expiresAt: string };
+type Pairing = { kind: "loading" | "unavailable" } | { kind: "ready"; qrImage: string; expiresAt: string };
 type TimerRef = { current: ReturnType<typeof setTimeout> | null };
+type RequestCloseReason = "expired" | "denied" | "unavailable";
 const createdSchema = z.object({ requestId: z.uuid(), requestToken: z.string().regex(/^[a-f0-9]{64}$/), phrase: z.string(), expiresAt: z.iso.datetime({ offset: true }) });
 const pairingSchema = z.object({ requestId: z.uuid(), requestToken: z.string().regex(/^[a-f0-9]{64}$/), challenge: z.string().regex(/^[a-f0-9]{64}$/), expiresAt: z.iso.datetime({ offset: true }) });
 const statusSchema = z.discriminatedUnion("status", [
@@ -94,7 +95,7 @@ export function App()
         controller: AbortController,
         request: RequestCapability,
         pollingTimer: TimerRef,
-        onClosed: () => void
+        onClosed: (reason: RequestCloseReason) => void
     )
     {
         let approved = false;
@@ -114,7 +115,7 @@ export function App()
                 if (result.status === "expired" || result.status === "denied")
                 {
                     if (approved) close(true, true);
-                    else onClosed();
+                    else onClosed(result.status);
                     return;
                 }
                 if (result.status === "approved" && !approved)
@@ -134,7 +135,7 @@ export function App()
                 if (!controller.signal.aborted)
                 {
                     if (approved) close(true, true);
-                    else onClosed();
+                    else onClosed("unavailable");
                 }
             }
         };
@@ -177,9 +178,14 @@ export function App()
             });
             if (controller.signal.aborted) return;
             setPairing({ kind: "ready", qrImage, expiresAt: created.expiresAt });
-            pollRequest(controller, created, pairingTimer, () =>
+            pollRequest(controller, created, pairingTimer, (reason) =>
             {
-                setPairing({ kind: "expired" });
+                if (reason === "expired" && pairingActive.current === controller && !controller.signal.aborted)
+                {
+                    void requestPairing();
+                    return;
+                }
+                if (!controller.signal.aborted) setPairing({ kind: "unavailable" });
             });
         }
         catch
@@ -258,11 +264,11 @@ export function App()
                             <h2 id="pairing-heading">Scan with Carmen Health</h2>
                             <img className="pairing-qr" src={pairing.qrImage} width="220" height="220" alt="QR code to open this report request in Carmen Health" />
                             <p>On the patient’s phone, open Report sharing and tap Scan doctor’s QR code.</p>
-                            <p className="muted">This code expires in about two minutes.</p>
+                            <p className="muted">The QR code refreshes automatically.</p>
                         </> : <>
                             <h2 id="pairing-heading">Scan with Carmen Health</h2>
-                            <p className={pairing.kind === "unavailable" ? "pairing-error" : "muted"}>{pairing.kind === "loading" ? "Preparing a secure scan code…" : pairing.kind === "expired" ? "This scan code has expired." : "Scan pairing is unavailable. Use a report code instead."}</p>
-                            <button type="button" className="pairing-refresh" disabled={busy || pairing.kind === "loading"} onClick={() => void requestPairing()}>{pairing.kind === "expired" ? "Refresh QR code" : "Try QR code again"}</button>
+                            <p className={pairing.kind === "unavailable" ? "pairing-error" : "muted"}>{pairing.kind === "loading" ? "Preparing a secure scan code…" : "Scan pairing is unavailable. Use a report code instead."}</p>
+                            {pairing.kind === "unavailable" && <button type="button" className="pairing-refresh" disabled={busy} onClick={() => void requestPairing()}>Try QR code again</button>}
                         </>}
                     </aside>}
                 </div>

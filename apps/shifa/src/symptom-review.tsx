@@ -38,10 +38,10 @@ export function SymptomReview({ concerns, events, start, end, timezone, language
     const dayEvents = details.filter((event) => event.type !== "symptom");
     const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en-CA", { timeZone: timezone, month: "short", day: "numeric" });
     const dateTime = new Intl.DateTimeFormat(zh ? "zh-CN" : "en-CA", { timeZone: timezone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-    return <section className={`symptom-review ${overview ? "symptom-review--overview" : ""}`} aria-label={zh ? "症状跟踪" : "Symptom follow-up"}>
-        <header className="symptom-review-heading"><div><p className="eyebrow">{zh ? "患者记录的变化" : "PATIENT-RECORDED CHANGES"}</p><h2>{zh ? "症状跟踪" : "Symptom follow-up"}</h2></div>{overview ? <button className="symptom-open" onClick={onOpen}>{zh ? "查看趋势与事件 →" : "Explore symptoms & events →"}</button> : <span>{date.format(dayBoundary(start, timezone))} – {date.format(dayBoundary(end, timezone))} · {source === "all" ? (zh ? "全部来源" : "All sources") : source}</span>}</header>
+    return <section className={`symptom-review ${overview ? "symptom-review--overview" : ""}`} aria-label={zh ? "健康问题" : "Concerns"}>
+        <header className="symptom-review-heading"><div><p className="eyebrow">{zh ? "患者记录的变化" : "PATIENT-RECORDED CHANGES"}</p><h2>{zh ? "健康问题" : "Concerns"}</h2></div>{overview ? <button className="symptom-open" onClick={onOpen}>{zh ? "查看健康问题 →" : "Explore concerns →"}</button> : <span>{date.format(dayBoundary(start, timezone))} – {date.format(dayBoundary(end, timezone))} · {source === "all" ? (zh ? "全部来源" : "All sources") : source}</span>}</header>
         <div className="symptom-workspace">
-            <div className="symptom-index" role="group" aria-label={zh ? "选择症状" : "Choose a symptom"}>
+            <div className="symptom-index" role="group" aria-label={zh ? "选择健康问题" : "Choose a concern"}>
                 {concerns.map((item) =>
                 {
                     const points = events.filter((event) => event.concernId === item.id && event.type === "symptom" && event.severity !== undefined);

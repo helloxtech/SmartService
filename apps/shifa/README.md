@@ -77,4 +77,4 @@ Verify a newly generated code opens the real pickup flow, waits for patient appr
 
 ## December 8, 2026 — Visit contact form
 
-The Visit page now gives the original clinic contact form a high-contrast open button and shows a phone alternative. The previous iframe loaded a different domain, so the Shifa stylesheet could not make its inputs easier to read. The link resolves to the existing clinic form and retains its submission and verification flow. No inquiry was sent during verification. This update is local pending production authorization.
+The Visit page now gives the original clinic contact form a high-contrast open button and shows a phone alternative. The previous iframe loaded a different domain, so the Shifa stylesheet could not make its inputs easier to read. The link resolves to the existing clinic form and retains its submission and verification flow. No inquiry was sent during verification. Published to shifa.smartservice.ca as Worker version `9186d9f9-e29c-49da-a9dc-3ded7d58451a`. In the live 390 px viewport the button opened the original form and its Submit control was visible.

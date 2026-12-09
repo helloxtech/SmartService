@@ -4,6 +4,8 @@ import { createApp, type Bindings, type Command } from "../src/index";
 const env: Bindings = {
     SHIFA_SUPABASE_URL: "http://127.0.0.1:54321",
     SHIFA_SUPABASE_SERVICE_KEY: "synthetic-local-only",
+    CARMEN_REPORTS_SUPABASE_URL: "http://127.0.0.1:54321",
+    CARMEN_REPORTS_SUPABASE_SERVICE_KEY: "synthetic-local-only",
     SHIFA_ENCRYPTION_KEY: btoa("12345678901234567890123456789012"),
     SHIFA_PUBLIC_ORIGIN: "http://localhost",
 };
@@ -84,5 +86,17 @@ describe("clinic contact submission", () =>
 
         expect(response.status).toBe(429);
         expect(await response.json()).toEqual({ error: "Please wait before sending another message." });
+    });
+
+    it("stays available when only the report database is unavailable", async () =>
+    {
+        const command: Command = async () => ({ status: "received" });
+        const response = await createApp(command).request("http://localhost/api/shifa/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: "Morgan Lee", email: "morgan@example.com", message: "Please call me back." }),
+        }, { ...env, CARMEN_REPORTS_SUPABASE_SERVICE_KEY: "" });
+
+        expect(response.status).toBe(201);
     });
 });

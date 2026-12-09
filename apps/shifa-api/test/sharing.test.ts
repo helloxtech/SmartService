@@ -5,6 +5,7 @@ import { localCommand, sql } from "./postgres";
 
 const env: Bindings = {
     SHIFA_SUPABASE_URL: "http://127.0.0.1:54321", SHIFA_SUPABASE_SERVICE_KEY: "synthetic-local-only",
+    CARMEN_REPORTS_SUPABASE_URL: "http://127.0.0.1:54321", CARMEN_REPORTS_SUPABASE_SERVICE_KEY: "synthetic-local-only",
     SHIFA_ENCRYPTION_KEY: btoa("12345678901234567890123456789012"), SHIFA_PUBLIC_ORIGIN: "http://localhost",
 };
 const report = {
@@ -115,5 +116,9 @@ describe("temporary accountless sharing", () =>
         await expect(unseal(encrypted, env.SHIFA_ENCRYPTION_KEY, "two")).rejects.toThrow();
         const unavailable = await app.request("http://localhost/api/shifa/shares", { method: "POST" }, { ...env, SHIFA_ENCRYPTION_KEY: "" });
         expect(unavailable.status).toBe(503);
+        const missingReportDatabase = await app.request("http://localhost/api/shifa/shares", { method: "POST" }, {
+            ...env, CARMEN_REPORTS_SUPABASE_SERVICE_KEY: "",
+        });
+        expect(missingReportDatabase.status).toBe(503);
     });
 });

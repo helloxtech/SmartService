@@ -10,6 +10,7 @@
     "SHIFA_PUBLIC_ORIGIN": "https://shifa.smartservice.ca",
     "SHIFA_DEMO_ONLY": "false",
     "SHIFA_SUPABASE_URL": "https://trbpqjmjxwynxkfmykfr.supabase.co",
+    "CARMEN_REPORTS_SUPABASE_URL": "https://iyhuksrwsgomtrkkkztu.supabase.co",
   },
   "preview_urls": false,
   "observability": { "enabled": false },

@@ -1,6 +1,9 @@
-# Supply a dedicated Shifa database; never use customer-service credentials.
+# Clinic contact submissions stay in the dedicated Shifa database.
 SHIFA_SUPABASE_URL=
 SHIFA_SUPABASE_SERVICE_KEY=
+# Temporary health reports use the dedicated Carmen Health database.
+CARMEN_REPORTS_SUPABASE_URL=
+CARMEN_REPORTS_SUPABASE_SERVICE_KEY=
 # Base64 encoding of 32 random bytes; server only. No real values in source.
 SHIFA_ENCRYPTION_KEY=
 SHIFA_PUBLIC_ORIGIN=https://shifa.smartservice.ca

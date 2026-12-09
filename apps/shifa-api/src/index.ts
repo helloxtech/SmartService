@@ -9,6 +9,8 @@ export interface Bindings
 {
     SHIFA_SUPABASE_URL: string;
     SHIFA_SUPABASE_SERVICE_KEY: string;
+    CARMEN_REPORTS_SUPABASE_URL: string;
+    CARMEN_REPORTS_SUPABASE_SERVICE_KEY: string;
     SHIFA_ENCRYPTION_KEY: string;
     SHIFA_PUBLIC_ORIGIN: string;
     SHIFA_DEMO_ONLY?: string;
@@ -32,7 +34,9 @@ const contactSubmissionSchema = z.object({
  */
 export async function databaseCommand(operation: string, payload: Record<string, unknown>, bindings: Bindings): Promise<unknown>
 {
-    const client = createClient(bindings.SHIFA_SUPABASE_URL, bindings.SHIFA_SUPABASE_SERVICE_KEY,
+    const databaseUrl = operation === "contact" ? bindings.SHIFA_SUPABASE_URL : bindings.CARMEN_REPORTS_SUPABASE_URL;
+    const serviceKey = operation === "contact" ? bindings.SHIFA_SUPABASE_SERVICE_KEY : bindings.CARMEN_REPORTS_SUPABASE_SERVICE_KEY;
+    const client = createClient(databaseUrl, serviceKey,
         { auth: { persistSession: false, autoRefreshToken: false } });
     const request = operation === "contact"
         ? client.rpc("shifa_submit_contact", { payload })
@@ -83,7 +87,11 @@ export function createApp(command: Command = databaseCommand)
         {
             return context.json({ error: "Demo only. Patient report sharing is not available yet." }, 503);
         }
-        if (!context.env.SHIFA_SUPABASE_URL || !context.env.SHIFA_SUPABASE_SERVICE_KEY || !context.env.SHIFA_ENCRYPTION_KEY)
+        const isContactRequest = context.req.path === "/api/shifa/contact";
+        const hasDatabase = isContactRequest
+            ? context.env.SHIFA_SUPABASE_URL && context.env.SHIFA_SUPABASE_SERVICE_KEY
+            : context.env.CARMEN_REPORTS_SUPABASE_URL && context.env.CARMEN_REPORTS_SUPABASE_SERVICE_KEY;
+        if (!hasDatabase || !context.env.SHIFA_ENCRYPTION_KEY)
         {
             return context.json({ error: "Sharing is temporarily unavailable. Your records remain on your phone." }, 503);
         }

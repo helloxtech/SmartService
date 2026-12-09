@@ -11,6 +11,7 @@ export interface Bindings
     SHIFA_SUPABASE_SERVICE_KEY: string;
     CARMEN_REPORTS_SUPABASE_URL: string;
     CARMEN_REPORTS_SUPABASE_SERVICE_KEY: string;
+    CARMEN_REPORTS_PUBLIC_ORIGIN: string;
     SHIFA_ENCRYPTION_KEY: string;
     SHIFA_PUBLIC_ORIGIN: string;
     SHIFA_DEMO_ONLY?: string;
@@ -78,8 +79,14 @@ export function createApp(command: Command = databaseCommand)
         context.header("Pragma", "no-cache");
         context.header("Referrer-Policy", "no-referrer");
         context.header("X-Content-Type-Options", "nosniff");
+        const requestURL = new URL(context.req.url);
+        const isCarmenReportHost = requestURL.origin === context.env.CARMEN_REPORTS_PUBLIC_ORIGIN;
+        if (isCarmenReportHost && context.req.path === "/api/shifa/contact")
+        {
+            return context.text("Not found", 404);
+        }
         const origin = context.req.header("Origin");
-        if (origin && origin !== context.env.SHIFA_PUBLIC_ORIGIN && origin !== new URL(context.req.url).origin)
+        if (origin && origin !== context.env.SHIFA_PUBLIC_ORIGIN && origin !== requestURL.origin)
         {
             return context.json({ error: "Request not allowed" }, 403);
         }
@@ -230,10 +237,36 @@ export function createApp(command: Command = databaseCommand)
         {
             return context.text("Shifa assets unavailable", 404);
         }
-        const asset = await context.env.ASSETS.fetch(context.req.raw);
+        const requestURL = new URL(context.req.url);
+        const isCarmenReportHost = requestURL.origin === context.env.CARMEN_REPORTS_PUBLIC_ORIGIN;
+        if (!isCarmenReportHost && requestURL.origin === context.env.SHIFA_PUBLIC_ORIGIN && requestURL.pathname === "/reports")
+        {
+            requestURL.pathname = "/reports/";
+            return context.redirect(requestURL.toString(), 308);
+        }
+        if (isCarmenReportHost)
+        {
+            if (requestURL.pathname === "/" || requestURL.pathname === "/reports" || requestURL.pathname === "/reports/")
+            {
+                requestURL.pathname = "/carmen/";
+            }
+            else if (!requestURL.pathname.startsWith("/assets/"))
+            {
+                return context.text("Not found", 404);
+            }
+        }
+        const asset = await context.env.ASSETS.fetch(new Request(requestURL, context.req.raw));
         const response = new Response(asset.body, asset);
         response.headers.set("Referrer-Policy", "no-referrer");
-        response.headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+        const isShifaReportEmbed = requestURL.origin === context.env.SHIFA_PUBLIC_ORIGIN && requestURL.pathname === "/reports/";
+        if (isCarmenReportHost)
+        {
+            response.headers.set("Content-Security-Policy", `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors ${context.env.SHIFA_PUBLIC_ORIGIN}; base-uri 'self'; form-action 'self'`);
+        }
+        else if (isShifaReportEmbed)
+        {
+            response.headers.set("Content-Security-Policy", `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; frame-src ${context.env.CARMEN_REPORTS_PUBLIC_ORIGIN}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`);
+        }
         return response;
     });
     return app;

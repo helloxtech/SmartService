@@ -4,6 +4,7 @@ SHIFA_SUPABASE_SERVICE_KEY=
 # Temporary health reports use the dedicated Carmen Health database.
 CARMEN_REPORTS_SUPABASE_URL=
 CARMEN_REPORTS_SUPABASE_SERVICE_KEY=
+CARMEN_REPORTS_PUBLIC_ORIGIN=https://carmen.smartservice.ca
 # Base64 encoding of 32 random bytes; server only. No real values in source.
 SHIFA_ENCRYPTION_KEY=
 SHIFA_PUBLIC_ORIGIN=https://shifa.smartservice.ca

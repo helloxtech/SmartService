@@ -919,11 +919,13 @@ th button {
   font-size: 13px;
 }
 .entry-card .entry-intro { font-size: 14px; margin-bottom: 0; }
-.entry-logo {
-  display: block;
+.carmen-brand {
   flex: none;
-  width: clamp(58px, 8vw, 78px);
-  height: auto;
+  color: #193e58;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.01em;
 }
 .entry-card form {
   display: grid;

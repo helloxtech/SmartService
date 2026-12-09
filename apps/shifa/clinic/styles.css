@@ -78,6 +78,9 @@ address { font-style: normal; }
 }
 .report-link:hover { background: #e4ede6; }
 
+.report-embed-page { display: grid; min-height: calc(100dvh - 129px); background: #f3f5f9; }
+.report-embed { width: 100%; min-height: calc(100dvh - 129px); border: 0; background: #f3f5f9; }
+
 .site-search {
   display: flex;
   align-items: stretch;

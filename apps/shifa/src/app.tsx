@@ -3,7 +3,6 @@ import { Info } from "lucide-react";
 import QRCode from "qrcode";
 import { z } from "zod";
 import { reportSchema, type HealthReport } from "@shifa/contracts";
-import shifaLogo from "../assets/shifa-medical-logo.png";
 const ReportDashboard = lazy(() => import("./report-dashboard").then((module) => ({ default: module.ReportDashboard })));
 const demoCode = "1234";
 
@@ -228,7 +227,7 @@ export function App()
         ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close(false, true)} expiresAt={access.expiresAt} /></Suspense>
         : <main className="entry"><section className={`entry-card${!demoOnly && access.kind !== "waiting" ? " entry-card--pairing" : ""}`}>
             <header className="entry-heading">
-                <img className="entry-logo" src={shifaLogo} width={153} height={100} alt="Shifa Medical Clinic" />
+                <span className="carmen-brand">Carmen Health</span>
                 <h1>{access.kind === "waiting" ? (zh ? "核对后即可查看" : "Ready for patient approval") : (zh ? "查看共享报告" : "View a shared report")}</h1>
             </header>
             {access.kind === "waiting" ? <><p>{zh ? "请让患者核对下面的短语，并在 Carmen 中点击“允许”。" : "Ask the patient to match this phrase and tap Allow in Carmen."}</p><div className="phrase">{access.phrase}</div><p className="muted">{zh ? "此请求约两分钟后过期。请确认患者手机收到相同短语；否则重新核对代码。" : "This request expires in about two minutes. If the phone does not show this phrase, check the code again."}</p><button className="text-button" onClick={() => close(false, true)}> {zh ? "重新输入" : "Enter another code"}</button></> : <>

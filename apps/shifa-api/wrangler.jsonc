@@ -5,12 +5,16 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-10-28",
   "workers_dev": false,
-  "routes": [{ "pattern": "shifa.smartservice.ca", "custom_domain": true }],
+  "routes": [
+    { "pattern": "shifa.smartservice.ca", "custom_domain": true },
+    { "pattern": "carmen.smartservice.ca", "custom_domain": true }
+  ],
   "vars": {
     "SHIFA_PUBLIC_ORIGIN": "https://shifa.smartservice.ca",
     "SHIFA_DEMO_ONLY": "false",
     "SHIFA_SUPABASE_URL": "https://trbpqjmjxwynxkfmykfr.supabase.co",
     "CARMEN_REPORTS_SUPABASE_URL": "https://iyhuksrwsgomtrkkkztu.supabase.co",
+    "CARMEN_REPORTS_PUBLIC_ORIGIN": "https://carmen.smartservice.ca",
   },
   "preview_urls": false,
   "observability": { "enabled": false },
@@ -19,6 +23,6 @@
     "directory": "../shifa/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": true,
   },
 }

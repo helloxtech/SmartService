@@ -68,7 +68,7 @@ export default defineConfig({
     }],
     build: {
         rollupOptions: {
-            input: Object.fromEntries(Object.entries({ ...clinicPages, reports: "reports/index.html" }).map(([key, file]) => [key, resolve(__dirname, file)])),
+            input: Object.fromEntries(Object.entries({ ...clinicPages, reports: "reports/index.html", carmenReports: "carmen/index.html" }).map(([key, file]) => [key, resolve(__dirname, file)])),
         },
     },
     server: {

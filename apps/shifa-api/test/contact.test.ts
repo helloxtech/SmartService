@@ -6,6 +6,7 @@ const env: Bindings = {
     SHIFA_SUPABASE_SERVICE_KEY: "synthetic-local-only",
     CARMEN_REPORTS_SUPABASE_URL: "http://127.0.0.1:54321",
     CARMEN_REPORTS_SUPABASE_SERVICE_KEY: "synthetic-local-only",
+    CARMEN_REPORTS_PUBLIC_ORIGIN: "http://carmen.localhost",
     SHIFA_ENCRYPTION_KEY: btoa("12345678901234567890123456789012"),
     SHIFA_PUBLIC_ORIGIN: "http://localhost",
 };

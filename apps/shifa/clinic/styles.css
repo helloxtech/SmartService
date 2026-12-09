@@ -175,6 +175,8 @@ address { font-style: normal; }
   font-weight: 600;
   line-height: 1.25;
 }
+[data-booking-preview] { cursor: pointer; font: inherit; }
+.booking-text-trigger { padding: 0; border: 0; background: transparent; text-align: left; }
 .button-accent { background: var(--green); color: var(--paper); }
 .button-accent:hover { background: var(--green-hover); }
 .hero-banner .button-accent { background: #376c56; }

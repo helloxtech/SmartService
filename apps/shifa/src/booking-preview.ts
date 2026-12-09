@@ -12,7 +12,7 @@ const physicians: Physician[] = [
 ];
 const state = { step: "provider" as Step, physicianId: "", date: "", time: "", month: monthStart(new Date()) };
 let dialog: HTMLDialogElement | null = null;
-let lastTrigger: HTMLAnchorElement | null = null;
+let lastTrigger: HTMLElement | null = null;
 
 /**
  * monthStart
@@ -364,7 +364,7 @@ function handleDialogClick(event: MouseEvent): void
 /**
  * restoreFocus
  * ----------------
- * Returns focus to whichever booking link opened the dialog.
+ * Returns focus to whichever booking control opened the dialog.
  *
  * December 08, 2026: Created by Forrest Zhang for Shifa booking preview
  */
@@ -374,32 +374,25 @@ function restoreFocus(): void
 }
 
 /**
- * handleBookingLink
+ * openBookingPreview
  * ----------------
- * Intercepts ordinary primary clicks on marked links only on loopback hosts.
+ * Opens the local, no-data appointment preview from any marked booking control.
  *
  * December 08, 2026: Created by Forrest Zhang for Shifa booking preview
  */
-function handleBookingLink(event: MouseEvent): void
+function openBookingPreview(event: MouseEvent): void
 {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.currentTarget;
-    if (!(link instanceof HTMLAnchorElement)) return;
-    event.preventDefault();
-    lastTrigger = link;
+    const trigger = event.currentTarget;
+    if (!(trigger instanceof HTMLElement)) return;
+    lastTrigger = trigger;
     reset();
     dialog ??= createDialog();
     dialog.showModal();
     render();
 }
 
-if (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+for (const trigger of document.querySelectorAll<HTMLElement>("[data-booking-preview]"))
 {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-booking-preview]"))
-    {
-        link.setAttribute("aria-haspopup", "dialog");
-        const arrow = link.querySelector("[aria-hidden='true']");
-        if (arrow) arrow.textContent = "→";
-        link.addEventListener("click", handleBookingLink);
-    }
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", openBookingPreview);
 }

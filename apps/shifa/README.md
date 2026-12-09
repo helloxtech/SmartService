@@ -86,3 +86,7 @@ Visit opens the clinic's `/contact/` page. Its name, email and message are sent 
 Local checks covered the 390 px form, validation, success after an actual synthetic database write, anonymous access denial, four focused Worker tests, and the Worker dry-run. The existing report test's 24-versus-18 demo measurement assertion also fails on the previous revision.
 
 Production: Supabase migration `20261209040259` was applied to the dedicated Shifa database and verified to deny browser roles access to saved rows. The existing report RPC fingerprint matched before and after. Cloudflare Worker `a24b3a30-fbbd-4d4c-81b3-82c4cf5b7501` deployed runtime source `003b1ab`; rollback Worker `9186d9f9-e29c-49da-a9dc-3ded7d58451a`. A 390 px live browser submission showed the confirmation and its single synthetic test row was verified in the private table. The test row is marked TEST ONLY for operator review.
+
+## December 8, 2026 — Appointment booking demo entry
+
+The site’s booking demo uses the shared dialog in `src/booking-preview.ts`. Its entry points are marked as a demo and open in place. It walks through sample physician, date, and time selections before showing a demo confirmation. It collects no patient information and makes no booking request. Visitors who want an appointment can call the clinic.

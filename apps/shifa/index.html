@@ -20,7 +20,7 @@
               <h1 id="clinic-heading">Family practice<br />&amp; walk-in clinic</h1>
               <p class="hero-description">Shifa Medical Clinic offers in-person and phone appointments. Walk-ins are welcome.</p>
               <div class="actions">
-                <a class="button button-accent" href="https://shifamedical.cortico.ca/">Book an appointment</a>
+                <button class="button button-accent" type="button" data-booking-preview>Try booking demo <span aria-hidden="true">→</span></button>
                 <a class="button button-quiet" href="tel:+17783691420">Call the clinic</a>
               </div>
             </div>
@@ -166,7 +166,7 @@
           <div class="home-faq-list">
             <details>
               <summary>Can I make a phone appointment?</summary>
-              <p>Yes. Shifa offers appointments in person and by phone. Call the clinic or use <a href="https://shifamedical.cortico.ca/">online booking</a> to check availability.</p>
+              <p>Yes. Shifa offers appointments in person and by phone. Call the clinic to book, or <button class="text-link booking-text-trigger" type="button" data-booking-preview>try the booking demo</button>.</p>
             </details>
             <details>
               <summary>How do I cancel or reschedule?</summary>
@@ -181,5 +181,6 @@
       </section>
     </main>
     <!-- clinic-footer -->
+    <script type="module" src="/src/booking-preview.ts"></script>
   </body>
 </html>

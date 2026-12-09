@@ -1,5 +1,27 @@
 # Shifa visit reports
 
+## December 8 scan-to-open candidate
+
+The report entry shows a two-minute QR code beside the four-digit form.
+Patients tap Scan doctor’s QR code in the active Carmen share and scan the
+doctor’s screen. The doctor browser opens that selected report automatically.
+Four-digit codes still use phrase approval.
+
+The QR contains a one-time challenge. The browser's separate read token
+stays in that tab. Carmen uses the current share owner's token to approve
+the scan. The browser inherits the same report expiry and loses access when
+the patient stops sharing. Apply `20261209021828_shifa_qr_report_pairing.sql`
+on the dedicated Shifa database before releasing the matching API.
+
+The isolated API suite covers single use, expired codes, wrong browser and
+owner credentials, original share expiry, and revocation. Native iPhone
+simulator checks cover the Scan button, camera-unavailable fallback and
+Stop sharing. The browser opened an approved synthetic QR report and
+returned to entry after that share was revoked. Desktop and 390px checks
+covered the QR layout and the demo path. Physical camera capture requires
+a device check.
+
+
 ## December 8 Carmen Health sharing candidate
 
 The doctor dashboard opens and resets to the full date interval included in

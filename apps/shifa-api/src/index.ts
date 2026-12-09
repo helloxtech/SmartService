@@ -180,6 +180,32 @@ export function createApp(command: Command = databaseCommand)
         }
         return context.json({ status: "received" }, 201);
     });
+    app.post("/api/shifa/pairings", async (context) =>
+    {
+        z.object({}).strict().parse(await context.req.json());
+        const requestId = crypto.randomUUID();
+        const requestToken = token();
+        const challenge = token();
+        const clientHash = await digest(`${context.env.SHIFA_ENCRYPTION_KEY}:${context.req.header("CF-Connecting-IP") ?? "local"}`);
+        const result = z.object({ expiresAt: z.string() }).safeParse(await command("pair", {
+            requestId, requestHash: await digest(requestToken), challengeHash: await digest(challenge), clientHash,
+        }, context.env));
+        if (!result.success)
+        {
+            return context.json({ error: "Please wait before trying again" }, 429);
+        }
+        return context.json({ requestId, requestToken, challenge, expiresAt: result.data.expiresAt }, 201);
+    });
+    app.post("/api/shifa/shares/:id/pairings/:requestId", async (context) =>
+    {
+        const shareId = z.uuid().parse(context.req.param("id"));
+        const requestId = z.uuid().parse(context.req.param("requestId"));
+        const { challenge } = z.object({ challenge: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await context.req.json());
+        const result = z.object({ status: z.enum(["ok", "expired"]) }).parse(await command("pairbind", {
+            shareId, requestId, ownerHash: await bearerHash(context.req.header("Authorization")), challengeHash: await digest(challenge),
+        }, context.env));
+        return context.json(result);
+    });
     app.get("/api/shifa/requests/:id", async (context) =>
     {
         const requestId = z.uuid().parse(context.req.param("id"));

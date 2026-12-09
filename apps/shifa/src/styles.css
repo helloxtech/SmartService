@@ -896,6 +896,9 @@ th button {
   border-radius: 16px;
   box-shadow: 0 16px 42px rgb(35 67 50 / .08);
 }
+.entry-card--pairing {
+  width: min(790px, 100%);
+}
 .entry-heading {
   display: flex;
   align-items: center;
@@ -927,6 +930,53 @@ th button {
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 15px 0 18px;
+}
+.entry-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .72fr);
+  gap: 16px 26px;
+  align-items: center;
+  margin-top: 16px;
+}
+.entry-pairing {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-inline-start: 1px solid #e2ebe4;
+  padding-inline-start: 26px;
+  text-align: center;
+}
+.entry-pairing h2 {
+  color: #204236;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.entry-pairing p {
+  max-width: 250px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pairing-qr {
+  display: block;
+  width: min(220px, 100%);
+  height: auto;
+  padding: 9px;
+  background: white;
+  border: 1px solid #d8e3db;
+  border-radius: 10px;
+}
+.pairing-refresh {
+  margin-top: 14px;
+  color: #245a48;
+  background: #edf5ee;
+  border-color: #c9dbcc;
+  font-size: 12px;
+}
+.pairing-error {
+  color: #92524c !important;
 }
 .entry-code-heading {
   position: relative;
@@ -1018,6 +1068,24 @@ th button {
   background: #fff4f2;
   padding: 12px;
   border-radius: 4px;
+}
+
+@media (max-width: 650px) {
+  .entry-card--pairing {
+    width: min(500px, 100%);
+  }
+  .entry-options {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .entry-pairing {
+    border-inline-start: 0;
+    border-top: 1px solid #e2ebe4;
+    padding: 18px 0 0;
+  }
+  .entry-pairing h2 {
+    margin-bottom: 8px;
+  }
 }
 
 @media (min-width: 1700px) {

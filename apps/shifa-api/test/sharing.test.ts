@@ -39,6 +39,57 @@ beforeEach(async () =>
 
 describe("temporary accountless sharing", () =>
 {
+    it("pairs one QR-scanned provider browser to the active snapshot", async () =>
+    {
+        const share = await (await request("/shares", "POST", { report, consent: true, durationMinutes: 120 })).json() as { shareId: string; ownerToken: string; expiresAt: string };
+        const pairing = await (await request("/pairings", "POST", {})).json() as { requestId: string; requestToken: string; challenge: string; expiresAt: string };
+        expect(pairing.requestId).toMatch(/^[0-9a-f-]{36}$/);
+        expect(pairing.requestToken).toMatch(/^[a-f0-9]{64}$/);
+        expect(pairing.challenge).toMatch(/^[a-f0-9]{64}$/);
+        expect(pairing.requestToken).not.toBe(pairing.challenge);
+        expect(await (await request(`/requests/${pairing.requestId}`, "GET", undefined, pairing.challenge)).json()).toEqual({ status: "expired" });
+        expect(await (await request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: pairing.challenge }, token())).json()).toEqual({ status: "expired" });
+        expect(await (await request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: token() }, share.ownerToken)).json()).toEqual({ status: "expired" });
+        expect(await (await request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: pairing.challenge }, share.ownerToken)).json()).toEqual({ status: "ok" });
+        expect(await (await request(`/requests/${pairing.requestId}`, "GET", undefined, pairing.requestToken)).json()).toMatchObject({ status: "approved", expiresAt: share.expiresAt, report });
+        expect(await (await request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: pairing.challenge }, share.ownerToken)).json()).toEqual({ status: "expired" });
+        await request(`/shares/${share.shareId}`, "DELETE", undefined, share.ownerToken);
+        expect(await (await request(`/requests/${pairing.requestId}`, "GET", undefined, pairing.requestToken)).json()).toEqual({ status: "expired" });
+    });
+
+    it("expires an unscanned QR pairing without waiting for its two-minute lifetime", async () =>
+    {
+        const share = await (await request("/shares", "POST", { report, consent: true })).json() as { shareId: string; ownerToken: string };
+        const pairing = await (await request("/pairings", "POST", {})).json() as { requestId: string; requestToken: string; challenge: string };
+        await sql(`update shifa_private.requests set expires_at = clock_timestamp() - interval '1 second' where id='${pairing.requestId}';`);
+        expect(await (await request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: pairing.challenge }, share.ownerToken)).json()).toEqual({ status: "expired" });
+        expect(await (await request(`/requests/${pairing.requestId}`, "GET", undefined, pairing.requestToken)).json()).toEqual({ status: "expired" });
+    });
+
+    it("rate-limits QR pairing creation separately from numeric requests", async () =>
+    {
+        for (let index = 0; index < 30; index++)
+        {
+            expect((await request("/pairings", "POST", {})).status).toBe(201);
+        }
+        expect((await request("/pairings", "POST", {})).status).toBe(429);
+        expect((await request("/requests", "POST", { code: "0000" })).status).toBe(201);
+    });
+
+    it("leaves no readable report when scanning and stopping sharing race", async () =>
+    {
+        const share = await (await request("/shares", "POST", { report, consent: true })).json() as { shareId: string; ownerToken: string };
+        const pairing = await (await request("/pairings", "POST", {})).json() as { requestId: string; requestToken: string; challenge: string };
+        const [bound, revoked] = await Promise.all([
+            request(`/shares/${share.shareId}/pairings/${pairing.requestId}`, "POST", { challenge: pairing.challenge }, share.ownerToken),
+            request(`/shares/${share.shareId}`, "DELETE", undefined, share.ownerToken),
+        ]);
+        expect((await bound.json() as { status: string }).status).toMatch(/^(ok|expired)$/);
+        expect(await revoked.json()).toEqual({ status: "revoked" });
+        expect(await (await request(`/requests/${pairing.requestId}`, "GET", undefined, pairing.requestToken)).json()).toEqual({ status: "expired" });
+        expect(await sql("select count(*) from shifa_private.shares;")).toBe("0");
+    });
+
     it("accepts the patient-selectable expiry windows", async () =>
     {
         for (const durationMinutes of [15, 30, 60, 120, 180, 240])

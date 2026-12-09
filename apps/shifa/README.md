@@ -90,3 +90,5 @@ Production: Supabase migration `20261209040259` was applied to the dedicated Shi
 ## December 8, 2026 — Appointment booking demo entry
 
 The site’s booking demo uses the shared dialog in `src/booking-preview.ts`. Its entry points are marked as a demo and open in place. It walks through sample physician, date, and time selections before showing a demo confirmation. It collects no patient information and makes no booking request. Visitors who want an appointment can call the clinic.
+
+Production: runtime source `e57b4c9` is live as Cloudflare Worker version `f9041378-87d8-44be-9baf-eb76502c8256` (rollback `a24b3a30-fbbd-4d4c-81b3-82c4cf5b7501`). The full Visit demo passed on the live site at 390 px, including provider, day, sample time, review, confirmation, and keyboard focus return. Home, Services and Patient Guide opened the same dialog in local browser checks. The Worker dry-run passed.

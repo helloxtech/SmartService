@@ -344,7 +344,9 @@ address { font-style: normal; }
 .provider-with-photo { display: flex; align-items: center; gap: 10px; }
 .provider-with-photo .provider-mark { width: 48px; border-radius: 8px; }
 .provider-bio { grid-column: 1 / -1; color: var(--muted); }
+.provider-photo .provider-bio { margin-top: 8px; font: 400 .94rem/1.6 var(--body); }
 .team-layout .text-link { margin-top: 17px; color: #644474; }
+.team-layout .provider-source { grid-column: 1 / -1; justify-self: start; margin-top: 2px; font-size: .88rem; }
 .team-layout .text-link:hover { color: #483253; }
 .team-intro :focus-visible, .team-layout :focus-visible { outline-color: #644474; }
 .visit-page { --visit-ink: #253550; --visit-blue: #2b4874; --visit-clay: #934b36; background: #fcfaf7; }
@@ -406,6 +408,17 @@ address { font-style: normal; }
 .policy-links { display: grid; gap: 7px; margin-top: 13px; }
 .policy-links a { justify-self: start; padding-block: 4px; }
 .visit-policy :is(a, summary) { font-weight: 400; }
+.visit-contact {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(18px, 5vw, 65px);
+  scroll-margin-top: 18px;
+}
+.visit-contact h2 { color: var(--visit-ink); font-weight: 400; }
+.visit-contact p { max-width: 32ch; margin-block: 10px 15px; color: var(--muted); }
+.visit-contact-link { margin-top: 15px; }
+.visit-contact-form { display: block; width: 100%; height: 385px; border: 1px solid #dcddeb; border-radius: 14px; background: #f1f2fa; }
 
 .search-page { min-height: 52vh; padding-block: clamp(36px, 5vw, 76px); overflow-wrap: anywhere; }
 .search-summary { margin-top: 16px; color: var(--muted); }
@@ -466,7 +479,8 @@ address { font-style: normal; }
   .hero-description { max-width: 25rem; }
   .actions { margin-top: 18px; }
   .button { padding-inline: 13px; font-size: .9rem; min-height: 44px; }
-  .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .services-catalog, .team-layout, .visit-layout, .visit-policy-layout { grid-template-columns: 1fr; }
+  .home-service-grid, .home-team-layout, .home-guide, .home-visit-layout, .home-faq-layout, .services-catalog, .team-layout, .visit-layout, .visit-policy-layout, .visit-contact { grid-template-columns: 1fr; }
+  .visit-contact-form { height: 425px; }
   .home-team .home-section-copy { display: block; }
   .home-team .home-section-copy p { margin-block: 9px; }
   .provider-photo { grid-template-columns: auto 1fr; gap: 15px; }

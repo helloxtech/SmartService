@@ -158,6 +158,13 @@
 .guide-note .icon-tile { border-color: #e2d0c8; background: #f7e9e3; color: #934c37; }
 .guide-note ul { margin-top: 10px; }
 
+.guide-policies { border-radius: 0; background: #f1edf6; }
+.guide-policy-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(16px, 4vw, 58px); }
+.guide-policy-layout .icon-tile { margin-bottom: 12px; background: #e5daed; color: #604470; }
+.guide-policy-layout h2 { font-size: var(--section-title-size); }
+.guide-policy-layout .text-link { margin-top: 9px; }
+.guide-policy-layout ul { margin-top: 0; }
+
 .guide-season { background: #f2edeb; }
 .guide-season .section { padding-block: clamp(46px, 6vw, 82px); }
 .guide-group-title { grid-column: 1 / -1; margin-bottom: clamp(5px, 1.2vw, 13px); color: #263650; }
@@ -172,6 +179,11 @@
 .guide-season-topic .icon-tile { border-color: #d8d9e7; background: #ececf5; color: #51607b; }
 .guide-season-topic h3 { margin-top: 17px; }
 .guide-season-topic + .guide-season-topic { background: #f6f1f6; }
+.guide-season-topic p { margin-top: 12px; color: #535b69; font-size: .96rem; }
+.guide-season-topic h4 { margin: 15px 0 0; color: #263650; font-size: 1rem; font-weight: 600; }
+.guide-season-topic .guide-symptoms { columns: 2; column-gap: 26px; margin-top: 5px; }
+.guide-season-topic .guide-symptoms li { break-inside: avoid; margin: 0 0 4px; }
+.guide-source-links { font-size: .9rem; }
 
 .guide-support { padding-bottom: clamp(55px, 8vw, 108px); }
 .guide-support .guide-note:first-child { border-color: #d9e0e9; background: #f2f5f8; }
@@ -184,7 +196,7 @@
 @media (max-width: 760px) {
   .guide-intro { padding-block: 43px 48px; }
   .guide-intro::after { right: -74px; bottom: -64px; width: 230px; }
-  .guide-intro-layout, .guide-visit, .guide-pair { grid-template-columns: 1fr; }
+  .guide-intro-layout, .guide-visit, .guide-pair, .guide-policy-layout { grid-template-columns: 1fr; }
   .guide-intro-layout { gap: 30px; }
   .guide-nav { width: min(100%, 420px); }
   .guide-appointments { min-height: 0; }

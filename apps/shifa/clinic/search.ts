@@ -50,8 +50,8 @@ function buildSearchIndex(): SearchEntry[] {
   const teamEntry = teamContent ? [entryFromElement(teamContent, "Meet your care team", "/team/")] : [];
 
   const visit = documentFrom(visitHtml);
-  const visitEntries = Array.from(visit.querySelectorAll(".location, .visit-policy")).map((section) =>
-    entryFromElement(section, "Plan your visit", "/visit/"),
+  const visitEntries = Array.from(visit.querySelectorAll(".location, .visit-policy, .visit-contact")).map((section) =>
+    entryFromElement(section, "Plan your visit", section.id ? `/visit/#${section.id}` : "/visit/"),
   );
 
   const patientGuide = documentFrom(patientGuideHtml);

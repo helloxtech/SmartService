@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { HealthReport, ReportMetric, ReportReading } from "@shifa/contracts";
 import { ClinicalChart } from "./clinical-chart";
 import { SymptomReview } from "./symptom-review";
 import { DateNavigator } from "./date-navigator";
-import { Activity, ArrowDown, ArrowUp, CalendarDays, ChevronRight, GripVertical, Maximize2, Minimize2, RotateCcw, Table2, X, Printer } from "lucide-react";
+import { Activity, ArrowDown, ArrowUp, CalendarDays, ClipboardList, GripVertical, Maximize2, Minimize2, RotateCcw, Table2, X, Printer } from "lucide-react";
 import { filteredReport, localDay, dayBoundary, type Aggregate, type ChartReading } from "./report-model";
 type Language = "en" | "zh";
 
@@ -70,7 +70,6 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
     const zh = language === "zh";
     const firstDay = localDay(report.period.start, report.timezone);
     const lastDay = localDay(report.period.end, report.timezone);
-    const [tab, setTab] = useState("trends");
     const [start, setStart] = useState(firstDay);
     const [end, setEnd] = useState(lastDay);
     const [source, setSource] = useState("all");
@@ -88,6 +87,12 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
     const from = start;
     const to = end;
     const filtered = useMemo(() => filteredReport(report, from, to, source, context), [report, from, to, source, context]);
+    const concernSection = useRef<HTMLElement>(null);
+    const concernIds = filtered.concerns.map((concern) => concern.id);
+    const hasOtherSymptoms = filtered.events.some((event) => event.type === "symptom" && (!event.concernId || !concernIds.includes(event.concernId)));
+    const activeConcern = focusedConcern === "" && hasOtherSymptoms
+        ? undefined
+        : filtered.concerns.find((concern) => concern.id === focusedConcern) ?? filtered.concerns[0];
     const selectedDay = selected ? localDay(selected.timestamp, report.timezone) : undefined;
     const selectedEnd = selectedDay ? [selected?.periodEnd ?? selectedDay, to].sort()[0] : undefined;
     const selectedStart = selectedDay ? [selected?.periodStart ?? selectedDay, from].sort().at(-1) : undefined;
@@ -137,7 +142,14 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
         updated[a] = other; updated[b] = id; setOrder(updated);
     }
     const focusReadings = filtered.readings.filter((item) => chosen.includes(item.metricId) && (!selectedStart || (localDay(item.timestamp, report.timezone) >= selectedStart && localDay(item.timestamp, report.timezone) <= (selectedEnd ?? selectedStart))));
-    const scopeDays = new Set((tab === "symptoms" ? filtered.events : focusReadings).map((item) => localDay(item.timestamp, report.timezone))).size;
+    function selectConcern(id: string)
+    {
+        setFocusedConcern(id);
+        setSelected(undefined);
+        concernSection.current?.focus({ preventScroll: true });
+        concernSection.current?.scrollIntoView({ block: "start" });
+    }
+    const scopeDays = new Set([...focusReadings, ...filtered.events].map((item) => localDay(item.timestamp, report.timezone))).size;
     const selection = selectedStart && selectedEnd ? { start: selectedStart, end: selectedEnd } : undefined;
     /**
      * renderChart
@@ -158,11 +170,11 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
             updated.splice(updated.indexOf(metric.id), 0, dragged); setOrder(updated); setDragged(undefined);
         }}>
             <header className="measure-heading">
-                <div className="visual-title"><span className="chart-grip" draggable onDragStart={() => setDragged(metric.id)} title={zh ? "拖动排列图表" : "Drag to reorder charts"}><GripVertical size={17} /></span><div><h2>{metric.name}</h2><p>{metric.unit} · {points.length} {zh ? "次测量" : "readings"}{aggregation !== "raw" ? ` · ${aggregation === "week" ? (zh ? "按周" : "Weekly") : (zh ? "按日" : "Daily")} ${metric.aggregation === "sum" ? (zh ? "合计" : "total") : metric.aggregation === "latest" ? (zh ? "末次值" : "last value") : (zh ? "均值" : "mean")}` : ""}</p></div></div>
+                <div className="visual-title"><span className="chart-grip" draggable onDragStart={() => setDragged(metric.id)} title={zh ? "拖动排列图表" : "Drag to reorder charts"}><GripVertical size={17} /></span><div><h3>{metric.name}</h3><p>{metric.unit} · {points.length} {zh ? "次测量" : "readings"}{aggregation !== "raw" ? ` · ${aggregation === "week" ? (zh ? "按周" : "Weekly") : (zh ? "按日" : "Daily")} ${metric.aggregation === "sum" ? (zh ? "合计" : "total") : metric.aggregation === "latest" ? (zh ? "末次值" : "last value") : (zh ? "均值" : "mean")}` : ""}</p></div></div>
                 <div className="visual-actions">
                     <button aria-label={`${metric.name}: ${zh ? "查看数据" : "View data"}`} title={zh ? "查看原始记录" : "View underlying records"} onClick={() =>
                     {
-                        setRecordsMetric(metric.id); setExpanded(undefined); setTab("records");
+                        setRecordsMetric(metric.id); setExpanded(undefined);
                     }}><Table2 size={15} /></button>
                     <button aria-label={`${metric.name}: ${zh ? "上移" : "Move earlier"}`} disabled={selectedMetrics[0]?.id === metric.id} onClick={() => move(metric.id, -1)}><ArrowUp size={14} /></button>
                     <button aria-label={`${metric.name}: ${zh ? "下移" : "Move later"}`} disabled={selectedMetrics.at(-1)?.id === metric.id} onClick={() => move(metric.id, 1)}><ArrowDown size={14} /></button>
@@ -182,30 +194,34 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
      */
     function renderContext()
     {
-        return <aside className="day-context"><header><span className="eyebrow">{selected ? (zh ? "已选时间" : "SELECTED PERIOD") : (zh ? "同一时间范围" : "IN THIS PERIOD")}</span><h2>{selected ? (zh ? "记录详情" : "Record context") : (zh ? "健康问题" : "Concerns")}</h2><span>{selected ? selectedStart : `${relatedEvents.length} ${zh ? "条事件" : "recorded events"}`}</span></header><div className="context-events">{relatedEvents.slice().reverse().slice(0, 4).map((item) => <article key={item.id}><span className={`event-dot ${item.type}`} /><div><time>{formattedDate(item.timestamp, language, report.timezone)}</time><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}{!relatedEvents.length && <p className="empty-context">{zh ? "此范围没有相关事件" : "No related events recorded in this range"}</p>}</div><button className="context-link" onClick={() => setTab("symptoms")}>{zh ? "查看健康问题" : "Explore concerns"}<ChevronRight size={15} /></button></aside>;
+        return <aside className="day-context"><header><span className="eyebrow">{zh ? "已选时间" : "SELECTED PERIOD"}</span><h2>{zh ? "记录详情" : "Record context"}</h2><span>{selectedStart}</span></header><div className="context-events">{relatedEvents.slice().reverse().slice(0, 4).map((item) => <article key={item.id}><span className={`event-dot ${item.type}`} /><div><time>{formattedDate(item.timestamp, language, report.timezone)}</time><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}{!relatedEvents.length && <p className="empty-context">{zh ? "此范围没有相关事件" : "No related events recorded in this range"}</p>}</div></aside>;
     }
-    return <div className={`report-shell ${tab === "symptoms" ? "report-shell--symptoms" : ""}`}>
-        <aside id="measure-selection" className="measure-sidebar">
-            <div className="sidebar-heading"><Activity size={17} /><strong>{zh ? "指标" : "Measurements"}</strong><span>{chosen.length}</span></div>
-            <label className="search-label"><span className="sr-only">{zh ? "查找指标" : "Find a measure"}</span><input type="search" placeholder={zh ? "查找指标…" : "Find a measurement…"} value={search} onChange={(event) => setSearch(event.target.value)} /></label>
-            {categories.map(([category, label]) =>
-            {
-                const items = report.metrics.filter((metric) => metric.category === category && metric.name.toLowerCase().includes(search.toLowerCase()));
-                return items.length ? <fieldset key={category}><legend>{label}</legend>{items.map((metric) => <label key={metric.id} className={chosen.includes(metric.id) ? "chosen" : ""}><input type="checkbox" checked={chosen.includes(metric.id)} onChange={(event) =>
+    return <div className="report-shell">
+        <aside id="report-navigation" className="measure-sidebar">
+            <div className="report-sidebar-content">
+                <nav id="concern-navigation" className="concern-navigation" aria-label={zh ? "健康问题" : "Concerns"}>
+                    <a className="sidebar-heading" href="#report-concerns"><ClipboardList size={17} /><strong>{zh ? "健康问题" : "Concerns"}</strong><span>{filtered.concerns.length}</span></a>
+                    {filtered.concerns.map((concern) => <button key={concern.id} type="button" aria-pressed={concern.id === activeConcern?.id} onClick={() => selectConcern(concern.id)}>{concern.title}</button>)}
+                    {hasOtherSymptoms && <button type="button" aria-pressed={!activeConcern} onClick={() => selectConcern("")}>{zh ? "其他症状记录" : "Other symptom records"}</button>}
+                </nav>
+                <a className="sidebar-heading" href="#report-measurements"><Activity size={17} /><strong>{zh ? "指标" : "Measurements"}</strong><span>{chosen.length}</span></a>
+                <label className="search-label"><span className="sr-only">{zh ? "查找指标" : "Find a measure"}</span><input type="search" placeholder={zh ? "查找指标…" : "Find a measurement…"} value={search} onChange={(event) => setSearch(event.target.value)} /></label>
+                {categories.map(([category, label]) =>
                 {
-                    setChosen(event.target.checked ? [...chosen, metric.id] : chosen.filter((id) => id !== metric.id)); setSelected(undefined); setExpanded(undefined);
-                }} /><span>{metric.name}</span></label>)}</fieldset> : null;
-            })}
-            <a className="mobile-measures" href="#report-content">{zh ? "返回报告" : "Back to report"}</a>
-            <p className="sidebar-note">{zh ? "只含患者主动分享的记录" : "Patient-selected data only"}</p>
+                    const items = report.metrics.filter((metric) => metric.category === category && metric.name.toLowerCase().includes(search.toLowerCase()));
+                    return items.length ? <fieldset key={category}><legend>{label}</legend>{items.map((metric) => <label key={metric.id} className={chosen.includes(metric.id) ? "chosen" : ""}><input type="checkbox" checked={chosen.includes(metric.id)} onChange={(event) =>
+                    {
+                        setChosen(event.target.checked ? [...chosen, metric.id] : chosen.filter((id) => id !== metric.id)); setSelected(undefined); setExpanded(undefined);
+                    }} /><span>{metric.name}</span></label>)}</fieldset> : null;
+                })}
+                <a className="mobile-measures" href="#report-content">{zh ? "返回报告" : "Back to report"}</a>
+                <p className="sidebar-note">{zh ? "只含患者主动分享的记录" : "Patient-selected data only"}</p>
+            </div>
         </aside>
         <main id="report-content" className="report-main">
             <div className="report-title"><div><p className="eyebrow">{zh ? "健康数据 · 就诊回顾" : "HEALTH DATA · VISIT REVIEW"}</p><h1>{zh ? "健康报告" : "Health report"}</h1><p className="patient-line"><strong>{report.patientLabel}</strong><span>{formattedDate(report.period.start, language, report.timezone)} – {formattedDate(report.period.end, language, report.timezone)}</span></p></div><div className="report-tools"><span className={demo ? "demo-badge" : "snapshot-badge"}>{demo ? (zh ? "1234 · 虚构演示" : "1234 · DEMO DATA") : (zh ? "患者分享快照" : "PATIENT SNAPSHOT")}</span><div className="tool-buttons"><button onClick={() => window.print()}><Printer size={15} />{zh ? "打印" : "Print view"}</button><button onClick={reset}><RotateCcw size={15} />{zh ? "重置" : "Reset"}</button><button onClick={close} aria-label={zh ? "关闭报告" : "Close report"}><X size={17} /></button></div></div></div>
             {!demo && <p className="access-note">{zh ? "请与患者确认身份 · 访问截止 " : "Confirm identity with the patient · Access ends "}{expiresAt ? formattedDate(expiresAt, language, report.timezone, true) : "—"}</p>}
-            <nav className="report-tabs" aria-label={zh ? "报告内容" : "Report sections"}>{[["trends", zh ? "健康趋势" : "Health trends"], ["symptoms", zh ? "健康问题" : "Concerns"]].map(([id, label]) => <button key={id} aria-current={tab === id || (tab === "records" && id === "trends") ? "page" : undefined} onClick={() =>
-            {
-                setTab(id ?? "trends"); setExpanded(undefined); setRecordsMetric(undefined);
-            }}>{label}</button>)}{tab !== "symptoms" && <a className="mobile-measures" href="#measure-selection">{zh ? "选择指标" : "Measurements"}</a>}</nav>
+            <a className="mobile-measures" href="#report-navigation">{zh ? "选择指标和健康问题" : "Measurements and concerns"}</a>
             <div className="analysis-controls"><DateNavigator firstDay={firstDay} lastDay={lastDay} start={from} end={to} language={language} onChange={zoom} />
                 <div className="filter-row"><div className="date-caption"><CalendarDays size={14} /><span>{from} — {to}</span><small>{zh ? "拖动两端调整日期，拖动中间平移" : "Drag either end to change dates, or the middle to move the range"}</small></div><div className="report-filters"><label>{zh ? "来源" : "Source"}<select value={source} onChange={(event) =>
                 {
@@ -218,17 +234,27 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
                     setAggregation(event.target.value as Aggregate); setSelected(undefined);
                 }}><option value="raw">{zh ? "每次测量" : "Individual readings"}</option><option value="day">{zh ? "按日汇总" : "Daily summary"}</option><option value="week">{zh ? "按周汇总" : "Weekly summary"}</option></select></label></div></div>
             </div>
-            <div className="scope-bar"><span><strong>{tab === "symptoms" ? filtered.events.length : focusReadings.length}</strong> {tab === "symptoms" ? (zh ? "条事件记录" : "recorded events") : (zh ? "次所选指标测量" : "selected measurements")}</span><span><strong>{scopeDays}</strong> {zh ? "天有记录" : "days with records"}</span><span>{zh ? "缺测保留为空" : "Missing days stay empty"}</span><span className="scope-timezone">{report.timezone}</span></div>
-            {selected && <div className="selection-strip" role="status"><span className="selection-dot" /><strong>{selectedStart}{selectedEnd !== selectedStart ? ` — ${selectedEnd}` : ""}</strong><span>{tab === "symptoms" ? (zh ? "查看当天详情 · 健康问题摘要仍按整个日期范围计算" : "Day details selected · concern summaries retain the full date range") : (zh ? "已联动图表及原始记录" : "Highlighted across charts · records filtered")}</span><button onClick={() => setSelected(undefined)}><X size={14} />{zh ? "清除选择" : "Clear selection"}</button></div>}
-            {tab === "trends" && <>
-                {expanded ? <div className="focus-surface">{selectedMetrics.filter((metric) => metric.id === expanded).map((metric) => renderChart(metric))}</div> : selectedMetrics.length ? <><section className="measurement-grid">{selectedMetrics.map((metric) => renderChart(metric))}</section>{renderContext()}</> : <div className="no-measures">{zh ? "从指标列表选择要分析的数据，或查看下方健康问题记录。" : "Select measurements to explore, or review concerns below."}</div>}
-            </>}
-            {(tab === "trends" || tab === "symptoms") && (!!report.concerns.length || filtered.events.length > 0) && <SymptomReview concerns={filtered.concerns} events={filtered.events} start={from} end={to} timezone={report.timezone} language={language} source={source} selection={selection} focused={focusedConcern} onFocus={setFocusedConcern} overview={tab === "trends"} onOpen={() => setTab("symptoms")} onSelectDay={(day) => setSelected({ timestamp: new Date(dayBoundary(day, report.timezone)).toISOString() })} onClear={() => setSelected(undefined)} />}
-            {tab === "symptoms" && !report.concerns.length && !filtered.events.length && <section className="symptom-review"><p className="symptom-empty">{zh ? "此报告在所选范围内没有健康问题或相关事件。" : "This report has no concerns or related events in the selected range."}</p></section>}
-            {tab === "records" && <section className="original-records"><button className="symptom-open" onClick={() =>
-            {
-                setTab("trends"); setRecordsMetric(undefined);
-            }}>← Back to health trends</button><div className="section-heading"><h2>{zh ? "原始测量记录" : "Underlying measurements"}</h2><span>{rows.length} {zh ? "条记录" : "records"}</span></div><div className="table-scroll"><table><thead><tr><th><button onClick={() => setAscending(!ascending)}>{zh ? "日期与时间" : "Date & time"} {ascending ? "↑" : "↓"}</button></th><th>{zh ? "指标" : "Measure"}</th><th>{zh ? "原始值" : "Recorded value"}</th><th>{zh ? "来源" : "Source"}</th><th>{zh ? "背景与备注" : "Context & notes"}</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><button onClick={() => setSelected(item)}>{formattedDate(item.timestamp, language, report.timezone, true)}</button></td><td>{report.metrics.find((metric) => metric.id === item.metricId)?.name}</td><td><strong>{pair(item)}</strong> {report.metrics.find((metric) => metric.id === item.metricId)?.unit}</td><td>{item.source}</td><td>{[item.context, item.note, item.referenceRange].filter(Boolean).join(" · ") || "—"}</td></tr>)}</tbody></table></div>{!rows.length && <p>{zh ? "没有符合筛选的测量，健康问题相关记录可在健康问题中查看" : "No measurements match. Concern-related records are in Concerns."}</p>}</section>}
+            <div className="scope-bar"><span><strong>{focusReadings.length}</strong> {zh ? "次所选指标测量" : "selected measurements"}</span><span><strong>{filtered.events.length}</strong> {zh ? "条事件记录" : "recorded events"}</span><span><strong>{scopeDays}</strong> {zh ? "天有记录" : "days with records"}</span><span className="scope-timezone">{report.timezone}</span></div>
+            {selected && <div className="selection-strip" role="status"><span className="selection-dot" /><strong>{selectedStart}{selectedEnd !== selectedStart ? ` — ${selectedEnd}` : ""}</strong><span>{zh ? "已联动图表及记录" : "Highlighted across charts and records"}</span><button onClick={() => setSelected(undefined)}><X size={14} />{zh ? "清除选择" : "Clear selection"}</button></div>}
+            <section id="report-measurements" className="report-measurements" aria-labelledby="report-measurements-heading">
+                <h2 id="report-measurements-heading">{zh ? "健康趋势" : "Health trends"}</h2>
+                {!recordsMetric && (expanded ? <div className="focus-surface">{selectedMetrics.filter((metric) => metric.id === expanded).map((metric) => renderChart(metric))}</div> : selectedMetrics.length ? <div className="measurement-grid">{selectedMetrics.map((metric) => renderChart(metric))}</div> : <div className="no-measures">{zh ? "从指标列表选择要分析的数据。" : "Choose measurements to see their trends."}</div>)}
+                {recordsMetric && <section className="original-records"><button className="symptom-open" onClick={() => setRecordsMetric(undefined)}>← Back to health trends</button><div className="section-heading"><h3>{zh ? "原始测量记录" : "Underlying measurements"}</h3><span>{rows.length} {zh ? "条记录" : "records"}</span></div><div className="table-scroll"><table><thead><tr><th><button onClick={() => setAscending(!ascending)}>{zh ? "日期与时间" : "Date & time"} {ascending ? "↑" : "↓"}</button></th><th>{zh ? "指标" : "Measure"}</th><th>{zh ? "原始值" : "Recorded value"}</th><th>{zh ? "来源" : "Source"}</th><th>{zh ? "背景与备注" : "Context & notes"}</th></tr></thead><tbody>{rows.map((item) => <tr key={item.id}><td><button onClick={() => setSelected(item)}>{formattedDate(item.timestamp, language, report.timezone, true)}</button></td><td>{report.metrics.find((metric) => metric.id === item.metricId)?.name}</td><td><strong>{pair(item)}</strong> {report.metrics.find((metric) => metric.id === item.metricId)?.unit}</td><td>{item.source}</td><td>{[item.context, item.note, item.referenceRange].filter(Boolean).join(" · ") || "—"}</td></tr>)}</tbody></table></div>{!rows.length && <p>{zh ? "没有符合筛选的测量，健康问题相关记录可在健康问题中查看" : "No measurements match. Concern-related records are in Concerns."}</p>}</section>}
+            </section>
+            {selected && renderContext()}
+            <section id="report-concerns" className="report-concerns" ref={concernSection} tabIndex={-1} aria-labelledby="report-concerns-heading">
+                <div className="report-concern-heading">
+                    <h2 id="report-concerns-heading">{zh ? "健康问题" : "Concerns"}</h2>
+                    {(filtered.concerns.length > 0 || hasOtherSymptoms) && <a className="mobile-measures" href="#concern-navigation">{zh ? "切换健康问题" : "Change concern"}</a>}
+                </div>
+                {(filtered.concerns.length > 0 || filtered.events.length > 0) ? <SymptomReview
+                    concern={activeConcern} concernIds={concernIds} events={filtered.events}
+                    start={from} end={to} timezone={report.timezone} language={language}
+                    selection={selection} onFocus={setFocusedConcern}
+                    onSelectDay={(day) => setSelected({ timestamp: new Date(dayBoundary(day, report.timezone)).toISOString() })}
+                    onClear={() => setSelected(undefined)}
+                /> : <p className="symptom-empty">{zh ? "此报告在所选范围内没有健康问题或相关事件。" : "No concerns or related events in this date range."}</p>}
+            </section>
             <footer>{zh ? "生成于" : "Generated"} {formattedDate(report.generatedAt, language, report.timezone, true)} · {zh ? "患者选择的快照。新记录不会自动加入；已查看或打印的内容无法收回。" : "Patient-selected snapshot. New entries are not added automatically; viewed or printed copies cannot be recalled."}</footer>
         </main>
     </div>;

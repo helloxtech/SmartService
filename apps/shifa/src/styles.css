@@ -110,8 +110,51 @@ small,
 .measure-sidebar {
   background: #132b46;
   color: #dbe6f3;
-  padding: 22px 14px;
   min-width: 0;
+}
+.report-sidebar-content {
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 22px 14px;
+}
+.concern-navigation {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #34506c;
+  margin-bottom: 18px;
+}
+.report-sidebar-content a.sidebar-heading {
+  color: #dbe6f3;
+  text-decoration: none;
+}
+.concern-navigation .sidebar-heading {
+  margin-bottom: 8px;
+}
+.concern-navigation button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: #c5d6e7;
+  padding: 8px 10px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.concern-navigation button:hover,
+.concern-navigation button[aria-pressed="true"] {
+  background: #254463;
+  color: #fff;
+}
+.concern-navigation button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 #51b8c5;
+  font-weight: 650;
+}
+.report-sidebar-content :is(button, a):focus-visible {
+  outline: 2px solid #78d2dc;
+  outline-offset: 2px;
 }
 .sidebar-heading {
   display: flex;
@@ -253,48 +296,6 @@ small,
   align-items: center;
   gap: 6px;
   min-height: 30px;
-}
-.report-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  align-items: stretch;
-  padding: 5px;
-  background: #eef5f7;
-  border: 1px solid #c9dce3;
-  border-radius: 9px;
-  margin: 0 0 14px;
-}
-.report-tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 16px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  color: #426174;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: .01em;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
-}
-.report-tabs button:hover {
-  background: #dcecf1;
-  color: #0e526f;
-}
-.report-tabs button:focus-visible {
-  outline: 3px solid #1594b0;
-  outline-offset: 2px;
-}
-.report-tabs button[aria-current] {
-  color: #fff;
-  font-weight: 700;
-  background: #126986;
-  border-color: #126986;
-  box-shadow: 0 2px 5px rgb(18 105 134 / 22%);
 }
 .analysis-controls {
   background: white;
@@ -558,7 +559,7 @@ small,
   cursor: grab;
   flex-shrink: 0;
 }
-.visual-title h2 {
+.visual-title h3 {
   font-size: 15px;
   letter-spacing: -0.1px;
   margin: 0 0 4px;
@@ -692,20 +693,6 @@ small,
   margin: 3px 0 0;
   line-height: 1.5;
 }
-.context-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #2a7c90;
-  font-weight: 600;
-  background: white;
-  border: 0;
-  border-top: 1px solid #edf1f5;
-  font-size: 10px;
-  padding: 11px 0;
-  margin-top: 5px;
-  border-radius: 0;
-}
 .empty-context {
   font-size: 11px;
   color: #8695a4;
@@ -757,7 +744,7 @@ small,
   padding-bottom: 13px;
   border-bottom: 1px solid #edf1f5;
 }
-.section-heading h2 {
+.section-heading :is(h2, h3) {
   font-size: 18px;
   margin: 0;
 }
@@ -1222,6 +1209,10 @@ th button {
   }
   .measure-sidebar {
     order: 1;
+  }
+  .report-sidebar-content {
+    position: static;
+    max-height: none;
     padding: 22px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1229,8 +1220,12 @@ th button {
   }
   .sidebar-heading,
   .search-label,
+  .concern-navigation,
   .sidebar-note {
     grid-column: 1/-1;
+  }
+  .concern-navigation button {
+    min-height: 44px;
   }
   .measure-sidebar label:not(.search-label) {
     padding: 10px 7px;
@@ -1254,11 +1249,6 @@ th button {
   }
   .tool-buttons button {
     min-height: 34px;
-  }
-  .report-tabs button {
-    min-height: 44px;
-    padding: 10px 8px;
-    font-size: 12px;
   }
   .analysis-controls {
     padding: 12px;
@@ -1358,15 +1348,17 @@ th button {
     white-space: nowrap;
     padding: 12px 0;
   }
-  .report-tabs .mobile-measures {
-    grid-column: 1 / -1;
-    justify-self: end;
-    padding: 6px 10px;
-    color: #126986;
-  }
   .mobile-measures:focus-visible {
     outline: 2px solid #1594b0;
     outline-offset: 2px;
+  }
+  .report-main .mobile-measures {
+    width: fit-content;
+    margin: 0 0 12px;
+    padding: 9px 11px;
+    color: #126986;
+    background: #e6eff4;
+    border-radius: 5px;
   }
   .measure-sidebar .mobile-measures {
     color: #b6dce8;
@@ -1394,12 +1386,10 @@ th button {
   .reports-page > .skip,
   .reports-page > .site-header,
   .measure-sidebar,
-  .report-tabs,
   .analysis-controls,
   .report-tools button,
   .visual-actions,
   .chart-grip,
-  .context-link,
   .mobile-measures,
   .selection-strip button {
     display: none !important;
@@ -1452,93 +1442,38 @@ th button {
   }
 }
 
-/* The visit review keeps one symptom and its event context in focus. */
-.report-shell--symptoms {
-  grid-template-columns: minmax(0, 1fr);
+.report-measurements > h2,
+.report-concerns h2 {
+  font-size: 19px;
+  margin: 0 0 12px;
 }
-.report-shell--symptoms > .measure-sidebar {
-  display: none;
+.report-concerns {
+  margin: 20px 0 12px;
 }
-.report-shell--symptoms .report-filters label:not(:first-child) {
-  display: none;
+:is(#report-measurements, #report-concerns, #concern-navigation) {
+  scroll-margin-block-start: 16px;
 }
+.report-concerns:focus-visible,
+.selected-symptom-details:focus-visible {
+  outline: 2px solid #2374a0;
+  outline-offset: 4px;
+}
+.concern-records {
+  padding: 0 22px 18px;
+}
+.report-concern-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* The visit review keeps one concern and its event context in focus. */
 .symptom-review {
-  margin-top: 18px;
   background: #fff;
   border: 1px solid #dde5ed;
   border-radius: 8px;
   overflow: hidden;
-}
-.symptom-review-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-bottom: 1px solid #e7edf2;
-}
-.symptom-review-heading h2 {
-  margin: 3px 0 0;
-  font-size: 20px;
-}
-.symptom-review-heading > span {
-  font-size: 12px;
-  color: #617185;
-}
-.symptom-workspace {
-  display: grid;
-  grid-template-columns: 245px minmax(0, 1fr);
-}
-.symptom-index {
-  padding: 12px;
-  background: #f6f8fb;
-  border-right: 1px solid #e1e7ee;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.symptom-choice {
-  text-align: left;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 10px;
-  padding: 13px 12px;
-  background: white;
-  border: 1px solid #dde5ed;
-  border-radius: 5px;
-  color: #20364e;
-  cursor: pointer;
-}
-.symptom-choice.active {
-  border-color: #487f91;
-  box-shadow: inset 3px 0 #487f91;
-  background: #eff7f9;
-}
-.symptom-choice:focus-visible {
-  outline: 2px solid #2374a0;
-  outline-offset: 2px;
-}
-.symptom-choice-title {
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.45;
-}
-.symptom-choice-value {
-  font-size: 24px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-.symptom-choice-value small {
-  font-size: 11px;
-  font-weight: 400;
-  color: #6d7e8d;
-}
-.symptom-choice-meta,
-.symptom-choice-history {
-  grid-column: 1 / -1;
-  color: #607284;
-  font-size: 11px;
-  line-height: 1.5;
 }
 .symptom-focus {
   min-width: 0;
@@ -1552,6 +1487,9 @@ th button {
   font-size: 12px;
   color: #617185;
 }
+.symptom-focus-heading {
+  margin-bottom: 18px;
+}
 .symptom-focus-heading p {
   margin: 12px 0;
   padding: 10px 12px;
@@ -1559,31 +1497,6 @@ th button {
   background: #f5f8fb;
   font-size: 13px;
   line-height: 1.55;
-}
-.symptom-view-tabs {
-  display: flex;
-  border-bottom: 1px solid #dde5ed;
-  gap: 18px;
-  margin: 16px 0;
-}
-.symptom-view-tabs button {
-  background: transparent;
-  border: 0;
-  padding: 11px 0;
-  border-bottom: 2px solid transparent;
-  color: #63768a;
-  font-size: 12px;
-  cursor: pointer;
-}
-.symptom-view-tabs button[aria-current="page"] {
-  border-color: #3f8393;
-  font-weight: 650;
-  color: #285367;
-}
-.symptom-view-tabs button span {
-  padding: 2px 5px;
-  background: #edf1f5;
-  border-radius: 3px;
 }
 .symptom-chart-heading {
   display: flex;
@@ -1611,7 +1524,7 @@ th button {
   border-top: 1px solid #e1e7ee;
   padding: 16px 0 10px;
 }
-.symptom-records-heading h3 {
+.symptom-records-heading :is(h3, h4) {
   margin: 0;
   font-size: 16px;
 }
@@ -1693,57 +1606,17 @@ th button {
   font-size: 12px;
   color: #687b8b;
 }
-.symptom-review--overview .symptom-workspace {
-  display: block;
-}
-.symptom-review--overview .symptom-index {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 0;
-}
 @media (max-width: 900px) {
-  .symptom-workspace {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
   .symptom-focus {
     padding: 15px;
   }
 }
 @media (max-width: 700px) {
-  .symptom-review-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 14px;
-  }
-  .symptom-workspace {
-    display: block;
-  }
-  .symptom-index,
-  .symptom-review--overview .symptom-index {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-right: 0;
-    border-bottom: 1px solid #e1e7ee;
-    padding: 9px;
-  }
-  .symptom-choice {
-    padding: 10px;
-    gap: 5px;
-  }
-  .symptom-choice-title {
-    font-size: 11px;
-  }
-  .symptom-choice-value {
-    font-size: 20px;
-  }
   .symptom-focus {
     padding: 13px;
   }
-  .symptom-view-tabs {
-    gap: 14px;
-  }
-  .symptom-view-tabs button {
-    min-height: 44px;
+  .concern-records {
+    padding: 0 13px 13px;
   }
   .symptom-event-grid table {
     min-width: 600px;
@@ -1753,9 +1626,6 @@ th button {
   }
 }
 @media print {
-  .symptom-index {
-    break-inside: avoid;
-  }
   .symptom-event-grid {
     max-height: none;
     overflow: visible;
@@ -1763,18 +1633,6 @@ th button {
   .symptom-chart {
     break-inside: avoid;
   }
-}
-
-.symptom-choice-question {
-  grid-column: 1 / -1;
-  font-size: 10px;
-  color: #5a7083;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.report-shell--symptoms .report-title {
-  margin-bottom: 12px;
 }
 
 .visual-actions .restore-chart {

@@ -148,3 +148,9 @@ The Carmen doctor page replaces an unscanned QR automatically when the server re
 The report uses two prominent controls, Health trends and Concerns. The second matches the app terminology and retains the concern, symptom and medication details. Local browser checks covered automatic QR renewal, opening a synthetic report, revocation, both report views, and the 390 px layout. The Worker build and seven host-routing and contact checks passed. The previous production Worker version, available for rollback, is `6cccd0de-3122-4a12-a960-06d68e6ce229`.
 
 Production Worker `88f36731-8c3a-4f2f-b422-2ea2c36b1f72` serves report source `e0bc5fe` on both domains. From Shifa’s View shared report link, the embedded page replaced the original QR after its live two-minute lifetime without interaction, then opened the sample report and switched to Concerns. The direct Carmen page showed both controls at 390 px without horizontal overflow. A synthetic live share confirmed the selected access expiry and was revoked after verification. A short local share also closed at its configured deadline.
+
+### Single-page report preview
+
+The preview groups Concerns and Measurements in one left navigation rail. Trends, the selected concern's timeline, and related records appear as sections of the same report. Selecting a concern moves focus to its details within the report. The phone layout exposes the same sidebar through compact navigation links. QR pairing and report access are outside this UI change.
+
+Verified the sample report at 1280 and 390 px, including mouse and keyboard concern selection, measurement toggling, underlying records, and no horizontal page overflow on mobile. The frontend build and eight focused date and symptom checks passed. This revision is prepared locally. The production version above is still current for this work.

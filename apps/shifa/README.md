@@ -132,3 +132,11 @@ Production: Supabase migration `20261209040259` was applied to the dedicated Shi
 The site’s booking demo uses the shared dialog in `src/booking-preview.ts`. Its entry points are marked as a demo and open in place. It walks through sample physician, date, and time selections before showing a demo confirmation. It collects no patient information and makes no booking request. Visitors who want an appointment can call the clinic.
 
 Production: runtime source `e57b4c9` is live as Cloudflare Worker version `f9041378-87d8-44be-9baf-eb76502c8256` (rollback `a24b3a30-fbbd-4d4c-81b3-82c4cf5b7501`). The full Visit demo passed on the live site at 390 px, including provider, day, sample time, review, confirmation, and keyboard focus return. Home, Services and Patient Guide opened the same dialog in local browser checks. The Worker dry-run passed.
+
+## December 8, 2026 — Carmen report portal and Shifa embed
+
+Carmen's public doctor entry is [carmen.smartservice.ca/reports/](https://carmen.smartservice.ca/reports/). Shifa's report route keeps the Shifa header and embeds that entry. The Carmen report document permits only the Shifa origin as an embedding parent. Both hostnames use the same Worker, and report uploads and requests use the dedicated Carmen database. The Shifa contact form continues to use the Shifa database.
+
+Build 14 was signed with the temporary reviewed configuration, which was restored, and installed on the iPhone 12. The device owner confirmed scan-to-open without a four-digit code or a separate approval and saw the browser close the report after Stop sharing. The test was on the synthetic local server.
+
+The QR migration was applied on the Carmen production SQL console; its function fingerprint matched the isolated migration test and retained service-only execution. The QR migration also includes the preceding sharing-duration change. Worker `6cccd0de-3122-4a12-a960-06d68e6ce229` deployed source `bf89780`; rollback is `f80395ae-3811-4425-8598-f5c94e7e7433`. The production synthetic QR bind, report read, and revocation passed. The published DNS records resolve through public resolvers. Shifa's live iframe markup and framing policy were verified. At verification time, the Mac's configured DNS resolver still returned a cached negative answer for the new hostname.

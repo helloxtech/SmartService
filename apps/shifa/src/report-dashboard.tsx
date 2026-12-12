@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { HealthReport, ReportMetric, ReportReading } from "@shifa/contracts";
 import { ClinicalChart } from "./clinical-chart";
 import { SymptomReview } from "./symptom-review";
@@ -68,6 +68,8 @@ function meanPair(items: ReportReading[]): string
 export function ReportDashboard({ report, demo, language, close, expiresAt }: { report: HealthReport; demo: boolean; language: Language; close(): void; expiresAt: string | undefined })
 {
     const zh = language === "zh";
+    const title = useRef<HTMLHeadingElement>(null);
+    useEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
     const firstDay = localDay(report.period.start, report.timezone);
     const lastDay = localDay(report.period.end, report.timezone);
     const [start, setStart] = useState(firstDay);
@@ -196,7 +198,7 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
     {
         return <aside className="day-context"><header><span className="eyebrow">{zh ? "已选时间" : "SELECTED PERIOD"}</span><h2>{zh ? "记录详情" : "Record context"}</h2><span>{selectedStart}</span></header><div className="context-events">{relatedEvents.slice().reverse().slice(0, 4).map((item) => <article key={item.id}><span className={`event-dot ${item.type}`} /><div><time>{formattedDate(item.timestamp, language, report.timezone)}</time><strong>{item.title}</strong><p>{item.detail}</p></div></article>)}{!relatedEvents.length && <p className="empty-context">{zh ? "此范围没有相关事件" : "No related events recorded in this range"}</p>}</div></aside>;
     }
-    return <div className="report-shell">
+    return <div className="report-shell carmen-clinical-report">
         <aside id="report-navigation" className="measure-sidebar">
             <div className="report-sidebar-content">
                 <nav id="concern-navigation" className="concern-navigation" aria-label={zh ? "健康问题" : "Concerns"}>
@@ -219,7 +221,7 @@ export function ReportDashboard({ report, demo, language, close, expiresAt }: { 
             </div>
         </aside>
         <main id="report-content" className="report-main">
-            <div className="report-title"><div><p className="eyebrow">{zh ? "健康数据 · 就诊回顾" : "HEALTH DATA · VISIT REVIEW"}</p><h1>{zh ? "健康报告" : "Health report"}</h1><p className="patient-line"><strong>{report.patientLabel}</strong><span>{formattedDate(report.period.start, language, report.timezone)} – {formattedDate(report.period.end, language, report.timezone)}</span></p></div><div className="report-tools"><span className={demo ? "demo-badge" : "snapshot-badge"}>{demo ? (zh ? "1234 · 虚构演示" : "1234 · DEMO DATA") : (zh ? "患者分享快照" : "PATIENT SNAPSHOT")}</span><div className="tool-buttons"><button onClick={() => window.print()}><Printer size={15} />{zh ? "打印" : "Print view"}</button><button onClick={reset}><RotateCcw size={15} />{zh ? "重置" : "Reset"}</button><button onClick={close} aria-label={zh ? "关闭报告" : "Close report"}><X size={17} /></button></div></div></div>
+            <div className="report-title"><div><p className="eyebrow">{zh ? "健康数据 · 就诊回顾" : "CARMEN HEALTH · SHARED VISIT REVIEW"}</p><h1 tabIndex={-1} ref={title}>{zh ? "健康报告" : "Clinical review"}</h1><p className="patient-line"><strong>{report.patientLabel}</strong><span>{formattedDate(report.period.start, language, report.timezone)} – {formattedDate(report.period.end, language, report.timezone)}</span></p></div><div className="report-tools"><span className={demo ? "demo-badge" : "snapshot-badge"}>{demo ? (zh ? "1234 · 虚构演示" : "1234 · FICTIONAL SAMPLE") : (zh ? "患者分享快照" : "PATIENT-SHARED SNAPSHOT")}</span><div className="tool-buttons"><button onClick={() => window.print()}><Printer size={15} />{zh ? "打印" : "Print view"}</button><button onClick={reset}><RotateCcw size={15} />{zh ? "重置" : "Reset"}</button><button onClick={close} aria-label={zh ? "关闭报告" : "Close report"}><X size={17} /></button></div></div></div>
             {!demo && <p className="access-note">{zh ? "请与患者确认身份 · 访问截止 " : "Confirm identity with the patient · Access ends "}{expiresAt ? formattedDate(expiresAt, language, report.timezone, true) : "—"}</p>}
             <a className="mobile-measures" href="#report-navigation">{zh ? "选择指标和健康问题" : "Measurements and concerns"}</a>
             <div className="analysis-controls"><DateNavigator firstDay={firstDay} lastDay={lastDay} start={from} end={to} language={language} onChange={zoom} />

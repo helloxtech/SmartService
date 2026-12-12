@@ -3,6 +3,7 @@ const status = document.querySelector<HTMLParagraphElement>("#contact-status")!;
 const message = document.querySelector<HTMLTextAreaElement>("#contact-message")!;
 const count = document.querySelector<HTMLParagraphElement>("#contact-count")!;
 let isSubmitting = false;
+const demoOnly = import.meta.env.VITE_SHIFA_DEMO_ONLY === "true";
 
 if (!form || !status || !message || !count)
 {
@@ -36,6 +37,9 @@ function updateCount()
 
 message.addEventListener("input", updateCount);
 
+const disclosure = document.querySelector<HTMLElement>("[data-contact-demo]");
+if (disclosure) disclosure.hidden = !demoOnly;
+
 form.addEventListener("submit", async (event) =>
 {
     event.preventDefault();
@@ -66,6 +70,17 @@ form.addEventListener("submit", async (event) =>
     submit.disabled = true;
     submit.textContent = "Sending…";
     setStatus("", "");
+
+    if (demoOnly)
+    {
+        form.reset();
+        updateCount();
+        setStatus("Demo message received. Nothing was sent to the clinic.", "success");
+        isSubmitting = false;
+        submit.disabled = false;
+        submit.textContent = "Send message";
+        return;
+    }
 
     let timeout: number | undefined;
     try

@@ -11,43 +11,31 @@
   <body>
     <!-- clinic-header -->
     <main id="main">
-      <section class="page-intro team-intro">
-        <div class="shell">
-          <h1>Meet your care team</h1>
-          <p>The clinic lists Dr. Hamza Malik and nurse practitioner Sunjiv Sahota as accepting new patients. Call to confirm availability.</p>
-          <a class="button button-accent" href="tel:+17783691420">Call the clinic <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      <section class="shell section team-layout" aria-label="Providers">
-        <figure class="provider-photo">
-          <img src="/assets/dr-zaubaria-akbar.jpg" width="200" height="200" alt="" />
-          <figcaption>
-            Dr. Zaubaria Akbar
-            <span>MBBS, CCFP · Family physician</span>
-            <span>Speaks English, Urdu, Hindi and Punjabi.</span>
-            <p class="provider-bio">Dr. Akbar provides comprehensive, ongoing primary care as well as walk-in care.</p>
-          </figcaption>
-        </figure>
-        <div>
-          <ul class="provider-list">
-            <li>
-              <strong>Dr. Hamza Malik</strong><span>Family physician</span>
-              <p class="provider-bio">Dr. Malik provides primary care at Shifa. The clinic lists Dr. Malik as accepting new patients. Call the clinic to confirm availability.</p>
-              <a class="text-link provider-source" href="https://pathwaysmedicalcare.ca/clinic/shifa-medical-clinic-malik-hamza/">Dr. Malik’s Pathways profile <span aria-hidden="true">↗</span></a>
-            </li>
-            <li>
-              <strong class="provider-with-photo"><span class="provider-mark provider-mark--aguilar"><img src="/assets/dr-rodolfo-aguilar.jpg" width="400" height="400" loading="lazy" alt="" /></span>Dr. Rodolfo Aguilar</strong><span>BSc, MD, CCFP · Family physician</span>
-              <a class="text-link provider-source" href="https://www.linkedin.com/in/rod-aguilar-bsc-md-ccfp-513b128a/">Dr. Aguilar’s professional profile <span aria-hidden="true">↗</span></a>
-            </li>
-            <li>
-              <strong>Sunjiv Sahota</strong><span>BSc, BScN, MN-NP(F) · Family nurse practitioner</span>
-              <p class="provider-bio">Sunjiv’s published profile describes joining Fraser Health’s Indigenous Primary Health and Wellness Clinics as a family nurse practitioner in January 2020, following work as a critical care registered nurse in the intensive care unit at Vancouver General Hospital.</p>
-              <p class="provider-bio">Nurse practitioners are advanced-practice nurses licensed by the BC College of Nurses and Midwives. They provide independent care, including diagnosing and managing illness, prescribing medication, ordering and interpreting tests, and making specialist referrals.</p>
-              <p class="provider-bio">Sunjiv acknowledges the traditional, ancestral and unceded shared territories of the q̓ic̓əy̓ (Katzie), q̓ʷɑ:n̓ƛ’ən̓ (Kwantlen), kʷikʷəƛ̓əm (Kwikwetlem), Semiahmoo and sc̓əwaθən məsteyəxʷ (Tsawwassen) First Nations, and the home of the Surrey-Delta Métis Association.</p>
-            </li>
-          </ul>
-          <a class="text-link" href="https://shifamedical.ca/our-staff/">Provider information <span aria-hidden="true">↗</span></a>
-        </div>
+      <section class="inner-intro"><div class="shell">
+        <p class="kicker">Shifa Medical Clinic</p>
+        <h1>Our care team</h1>
+        <p class="lead">The clinic lists Dr. Hamza Malik and nurse practitioner Sunjiv Sahota as accepting new patients. Call to confirm availability.</p>
+        <div class="actions"><a class="button" href="tel:+17783691420"><!-- clinic-icon:contact -->Call 778-369-1420</a></div>
+      </div></section>
+      <section class="shell team-layout" aria-label="Providers">
+        <article class="provider" id="malik">
+          <span class="initials" aria-hidden="true">HM</span><div><h2>Dr. Hamza Malik</h2><p class="credentials">Family physician</p>
+          <p class="provider-bio">Dr. Malik provides primary care at Shifa. The clinic lists Dr. Malik as accepting new patients. Call the clinic to confirm availability.</p><a class="text-link provider-source" href="https://pathwaysmedicalcare.ca/clinic/shifa-medical-clinic-malik-hamza/">Dr. Malik’s Pathways profile <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="provider" id="aguilar">
+          <img loading="lazy" src="/assets/dr-rodolfo-aguilar.jpg" alt="" /><div><h2>Dr. Rodolfo Aguilar</h2><p class="credentials">BSc, MD, CCFP · Family physician</p>
+          <a class="text-link provider-source" href="https://www.linkedin.com/in/rod-aguilar-bsc-md-ccfp-513b128a/">Dr. Aguilar’s professional profile <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="provider" id="akbar">
+          <img loading="lazy" src="/assets/dr-zaubaria-akbar.jpg" alt="" /><div><h2>Dr. Zaubaria Akbar</h2><p class="credentials">MBBS, CCFP · Family physician</p>
+          <p class="provider-bio">Dr. Akbar provides comprehensive, ongoing primary care as well as walk-in care.</p><p>Speaks English, Urdu, Hindi and Punjabi.</p></div>
+        </article>
+        <article class="provider" id="sahota">
+          <span class="initials" aria-hidden="true">SS</span><div><h2>Sunjiv Sahota</h2><p class="credentials">BSc, BScN, MN-NP(F) · Family nurse practitioner</p>
+          <p class="provider-bio">Sunjiv’s published profile describes joining Fraser Health’s Indigenous Primary Health and Wellness Clinics as a family nurse practitioner in January 2020, following work as a critical care registered nurse in the intensive care unit at Vancouver General Hospital.</p><p class="provider-bio">Nurse practitioners are advanced-practice nurses licensed by the BC College of Nurses and Midwives. They provide independent care, including diagnosing and managing illness, prescribing medication, ordering and interpreting tests, and making specialist referrals.</p><p class="provider-bio">Sunjiv acknowledges the traditional, ancestral and unceded shared territories of the q̓ic̓əy̓ (Katzie), q̓ʷɑ:n̓ƛ’ən̓ (Kwantlen), kʷikʷəƛ̓əm (Kwikwetlem), Semiahmoo and sc̓əwaθən məsteyəxʷ (Tsawwassen) First Nations, and the home of the Surrey-Delta Métis Association.</p></div>
+        </article>
+
+        <a class="text-link" href="https://shifamedical.ca/our-staff/">Provider information <!-- clinic-icon:external --></a>
       </section>
     </main>
     <!-- clinic-footer -->

@@ -1,26 +1,25 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="utility-bar">
-    <div class="shell utility-inner">
-      <span>Mon–Fri, 9 am–3:30 pm</span>
-      <a href="https://goo.gl/maps/Jraufk9zTFugzigb8" aria-label="Get directions to Unit 103, 2388 156 Street, Surrey">103–2388 156 Street, Surrey</a>
-    </div>
-  </div>
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Shifa Medical Clinic home">
-      <img src="/assets/shifa-medical-logo.png" width="153" height="100" alt="" />
-    </a>
-    <form class="site-search" role="search" action="/search/" method="get">
-      <input type="search" name="q" aria-label="Search the clinic site" placeholder="Search site" required />
-      <button type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
-    </form>
-    <nav aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Shifa Medical Clinic home"><img src="/assets/shifa-medical-logo.png" width="153" height="100" alt="Shifa Medical Clinic" /></a>
+    <nav id="site-nav" aria-label="Main navigation">
       <a href="/">Home</a>
       <a href="/services/">Services</a>
       <a href="/team/">Our team</a>
       <a href="/patient-guide/">Patient guide</a>
       <a href="/visit/">Visit us</a>
+      <a href="/contact/">Contact</a>
     </nav>
-    <a class="report-link" href="/reports/">View shared report</a>
+    <button class="nav-icon search-open" aria-label="Search site" popovertarget="site-search"><!-- clinic-icon:search --></button>
+    <a class="report-link" href="/reports/"><!-- clinic-icon:results -->View shared report</a>
+    <button class="nav-icon nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><!-- clinic-icon:menu --><!-- clinic-icon:close --></button>
+    <div id="site-search" popover>
+      <form class="site-search" role="search" action="/search/" method="get">
+        <label for="clinic-query">Search Shifa Medical Clinic</label>
+        <div><input id="clinic-query" name="q" type="search" placeholder="Services, providers, hours…" required autofocus /><button class="button" type="submit">Search</button></div>
+      </form>
+      <button class="nav-icon" aria-label="Close search" popovertarget="site-search" popovertargetaction="hide"><!-- clinic-icon:close --></button>
+    </div>
   </div>
 </header>
+<script type="module" src="/clinic/navigation.ts"></script>

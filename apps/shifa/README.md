@@ -1,5 +1,41 @@
 # Shifa visit reports
 
+## December 11, 2026 — Independent Shifa V2 review
+
+The active clinic stays on `shifa-live` at `eec22cf` for this review. The
+`codex/shifa-independent-v2` branch is an alternative, with no production
+deployment, migration or mobile build. Do not run the deploy command below
+for a preview. Run `pnpm --filter @shifa/web build:demo` from the repository
+root and serve `apps/shifa/dist` on loopback. The clinic route is `/`,
+the clinician route is `/reports/` and sample code `1234` uses fictional data.
+The preview renders its local Carmen build, simulates the general inquiry,
+and never books appointments. The explicitly labelled live Carmen link leaves
+the preview. Standard builds retain the separate Carmen embed and the existing
+Shifa API. The report permission, expiry and revocation contracts are unchanged.
+
+Patient and mobile reviews found that the booking simulation overshadowed the
+real phone path, Contact was indirect, and navigation crowded small screens.
+The new clinic layout uses a single mobile header, direct phone and contact
+actions, a separate scheduling demo and searchable providers, guide and reports.
+See `clinic/`, page HTML, `src/booking-preview.css` and `src/contact-form.ts`.
+The existing clinic homepage and older contact page disagree about hours.
+Keep the weekday schedule with call-to-confirm guidance pending clinic confirmation.
+The desktop report review identified lost focus on close. The Carmen view now
+returns focus to the code field and separates concerns visually from measurements.
+See `src/app.tsx`, `src/report-dashboard.tsx` and `src/styles.css`.
+
+Both web builds passed. Local browser checks covered clinic navigation, eight
+guide topics, search, demo scheduling and contact validation without sending.
+The embedded sample passed at 320, 390, 768, 1024 and 1440 px in Chromium and
+390 px in WebKit, including dates, concern selection, measurements, record view
+and return focus. Mock responses exercised QR renewal, approval, revocation,
+four-digit phrase approval and expiry. The demo assets passed 209 internal path
+and fragment checks across nine pages. The existing model suite has 18 passes
+and one fixture discrepancy in `src/report-model.test.ts` (24 expected vs 18
+in `src/demo.ts`). Reconcile the intended sample coverage before release.
+Before replacing V1, recheck real device pairing and revocation with an
+authorized synthetic share, and verify clinic delivery in an approved test target.
+
 ## December 8 scan-to-open candidate
 
 The report entry shows a two-minute QR code beside the four-digit form.

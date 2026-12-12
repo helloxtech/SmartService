@@ -1,3 +1,4 @@
+body.reports-page *,body.reports-page *::before,body.reports-page *::after {box-sizing:border-box}
 body.reports-page {
   display: flex;
   flex-direction: column;
@@ -1689,11 +1690,11 @@ html {
     margin-top: 7px;
   }
   .analysis-controls .report-filters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .analysis-controls .report-filters label:last-child {
-    grid-column: auto;
+    grid-column: 1/-1;
   }
   .analysis-controls .report-filters select {
     min-width: 0;
@@ -1703,7 +1704,7 @@ html {
     gap: 6px;
   }
   .analysis-controls .date-navigator-inputs input {
-    width: 120px;
+    width: 100%;
   }
   html {
     scroll-padding-top: 330px;
@@ -1801,4 +1802,285 @@ html {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
+
+/* Carmen clinical review: one calm reading surface for a time-limited shared snapshot. */
+.report-app {
+  color: #142c4c;
+  background: #f5f7fb;
+}
+.report-app :is(a, a:visited, a:hover, a:active) {
+  text-decoration: none;
+}
+.carmen-clinical-report {
+  grid-template-columns: 248px minmax(0, 1fr);
+  max-width: 1680px;
+  background: #f5f7fb;
+}
+.measure-sidebar {
+  background: #142c4c;
+  border-right: 1px solid #294667;
+}
+.report-sidebar-content {
+  padding: 28px 16px;
+}
+.concern-navigation {
+  border-color: #355775;
+  margin-bottom: 22px;
+}
+.sidebar-heading {
+  margin: 0 6px 14px;
+  color: #ffffff;
+  font-size: 16px;
+  letter-spacing: .01em;
+}
+.sidebar-heading > span {
+  background: #294c70;
+  border-radius: 999px;
+}
+.concern-navigation button {
+  border-radius: 7px;
+  color: #dce8f4;
+  font-size: 14px;
+  margin: 2px 0;
+}
+.concern-navigation button:hover,
+.concern-navigation button[aria-pressed="true"] {
+  background: #234467;
+}
+.concern-navigation button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 #2ab5aa;
+}
+.measure-sidebar label.chosen {
+  background: #234467;
+  box-shadow: inset 3px 0 #3f83e8;
+}
+.measure-sidebar input[type="checkbox"] {
+  accent-color: #3f83e8;
+}
+.search-label input {
+  background: #1e3b5c;
+  border-color: #42617e;
+}
+.report-main {
+  max-width: 1370px;
+  padding: 34px clamp(22px, 4vw, 58px) 42px;
+}
+.report-title {
+  align-items: flex-start;
+  margin-bottom: 23px;
+}
+.eyebrow {
+  color: #2055bc;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+.report-title h1 {
+  color: #142c4c;
+  font-size: clamp(30px, 3vw, 38px);
+  letter-spacing: -.045em;
+}
+.patient-line {
+  color: #51667e;
+  font-size: 13px;
+}
+.patient-line strong {
+  color: #142c4c;
+  font-size: 14px;
+}
+.demo-badge,
+.snapshot-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #2055bc;
+  background: #eaf1ff;
+  border-color: #c7d9fd;
+}
+.snapshot-badge {
+  color: #087d78;
+  background: #e7f7f5;
+  border-color: #bce6e1;
+}
+.tool-buttons button {
+  border-radius: 7px;
+  color: #284661;
+}
+.tool-buttons button:hover {
+  color: #ffffff;
+  background: #2055bc;
+  border-color: #2055bc;
+}
+.analysis-controls {
+  border: 1px solid #d9e2ee;
+  border-radius: 12px;
+  padding: 16px 18px 13px;
+  box-shadow: 0 10px 30px rgb(20 44 76 / .05);
+}
+.date-navigator-presets button[aria-pressed="true"] {
+  background: #2055bc;
+  border-color: #2055bc;
+}
+.date-navigator-selected-window {
+  background: #2055bc24;
+  border-color: #2055bc;
+}
+.date-navigator-handle {
+  border-color: #2055bc;
+}
+.date-navigator-handle:after {
+  border-color: #2055bc;
+}
+.report-filters select:focus,
+.date-navigator-inputs input:focus {
+  border-color: #2055bc;
+}
+.scope-bar {
+  border-bottom: 1px solid #dde5ef;
+  padding: 12px 2px 14px;
+  margin-bottom: 22px;
+  font-size: 11px;
+}
+.scope-bar strong { color: #142c4c; }
+.measure-panel,
+.symptom-review,
+.original-records,
+.day-context {
+  border-color: #d9e2ee;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(20 44 76 / .04);
+}
+.measure-panel:hover {
+  border-color: #aec5eb;
+}
+.measure-heading {
+  padding: 17px 18px 8px;
+}
+.visual-title h3 { color: #142c4c; }
+.chart-facts {
+  padding-inline: 21px;
+}
+.chart-facts strong { color: #2055bc; }
+.report-measurements > h2,
+.report-concerns h2 {
+  color: #142c4c;
+  font-size: 21px;
+  letter-spacing: -.02em;
+}
+.report-concerns {
+  margin-top: 32px;
+}
+.symptom-review {
+  border-top: 3px solid #2ab5aa;
+}
+.symptom-focus-heading h3,
+.section-heading :is(h2, h3) {
+  color: #142c4c;
+}
+.symptom-focus-heading p {
+  border-left-color: #2ab5aa;
+  background: #f0fbfa;
+}
+.selection-strip {
+  border-color: #b9d7f7;
+  background: #edf5ff;
+  border-radius: 9px;
+  color: #244c73;
+}
+.selection-dot { background: #2055bc; }
+.entry {
+  background: radial-gradient(circle at 12% 12%, #e5efff 0, transparent 33%), #f5f7fb;
+}
+.entry-card {
+  border-color: #d7e1ed;
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgb(20 44 76 / .11);
+}
+.entry-heading {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+  border-color: #e1e8f1;
+}
+.carmen-brand {
+  color: #2055bc;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.entry-card h1 { color: #142c4c; }
+.entry-card p { color: #51667e; }
+.entry-card form button {
+  background: #2055bc;
+  border-color: #2055bc;
+  border-radius: 9px;
+}
+.entry-card form button:not(:disabled):hover {
+  background: #183f8d;
+}
+.entry-card .privacy-note,
+.entry-pairing { border-color: #e1e8f1; }
+.entry-card input:focus,
+.entry-card form :is(input, button):focus-visible { outline-color: #2055bc; }
+
+
+.report-sidebar-content .concern-navigation .sidebar-heading {color:#8ce7dc}
+.concern-navigation .sidebar-heading > span {background:#146b65}
+.concern-navigation button[aria-pressed="true"] {background:#155a60}
+.measure-sidebar label:not(.search-label),.search-label input {font-size:14px}
+.measure-sidebar legend,.sidebar-note {font-size:12px}
+.report-sidebar-content {box-sizing:border-box}
+.entry-card:not(.entry-card--pairing) .entry-options {grid-template-columns:1fr;gap:0}
+.entry-card:not(.entry-card--pairing) form {margin:2px 0 12px}
+
+.entry-card form button:disabled {background:#e4ebf6;color:#405674}
+.entry-card input {border-color:#95a9c4}
+.entry-code-help summary {color:#2055bc}
+.entry-card p.privacy-note {margin-top:4px;padding-top:15px}
+.report-title h1:focus {outline:none}
+@media(max-width:1200px){
+ .carmen-clinical-report {grid-template-columns:212px minmax(0,1fr)}
+ .report-main {padding:20px 16px}
+ .report-sidebar-content {padding:20px 10px}
+ .date-navigator {grid-template-columns:1fr}
+ .date-navigator-track {grid-row:3}
+ .date-navigator-presets {flex-wrap:wrap}
+}
+@media(max-width:760px) {
+ .report-tools,.date-navigator-inputs {flex-wrap:wrap}
+ .report-main {padding:18px 12px}
+ .analysis-controls {padding:12px 10px}
+ .report-title h1 {font-size:27px}
+ .entry {padding:20px 14px}
+ .entry-card {padding:20px}
+ .report-sidebar-content {padding:24px 16px}
+ .mobile-measures {font-size:14px}
+ .date-navigator-inputs label {flex:1;min-width:0;flex-direction:column;align-items:flex-start}
+ .date-navigator-inputs input {width:100%;min-width:0}
+ .report-filters label,.report-filters select {min-width:0}
+ .measure-sidebar label:not(.search-label) {overflow-wrap:anywhere}
+}
+@media print {
+ .carmen-clinical-report {display:block}
+ .report-main {max-width:none;padding:0}
+}
+
+.report-filters label,.date-navigator-inputs label,.scope-bar,.date-caption,.chart-facts {font-size:12px;color:#50657a}
+.report-filters select,.date-navigator-inputs input,.date-navigator-presets button {font-size:12px;min-height:34px}
+.report-filters select {max-width:190px}
+.report-filters {flex-wrap:wrap}
+.date-caption small {font-size:11px;color:#536b82}
+.entry-live {color:#2055bc;font-weight:600;display:inline-block;margin-top:6px}
+@media (max-width: 700px) {
+ .analysis-controls {position:static}
+ .analysis-controls .report-filters select {max-width:none;min-height:38px}
+ .date-navigator-presets button {padding:4px;font-size:11px}
+ html {scroll-padding-top:16px}
+}
+@media (max-width: 380px) {
+ .date-navigator-presets {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .date-navigator-presets button {padding:4px 1px;line-height:1.15}
+ .date-navigator-presets button:nth-last-child(-n+2) {grid-column:span 2}
+ .measure-heading {padding:12px 10px 6px}
 }

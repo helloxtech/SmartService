@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Bandage, ClipboardList, Clock, FileText, HeartHandshake, LifeBuoy, MapPin, Phone, ShieldCheck, Stethoscope, Syringe, UserRound } from "lucide-react";
+import { Search, Menu, X, ArrowRight, ArrowUpRight, CalendarDays, ChevronRight, Bandage, ClipboardList, Clock, FileText, HeartHandshake, LifeBuoy, MapPin, Phone, ShieldCheck, Stethoscope, Syringe, UserRound } from "lucide-react";
 
 const clinicPages = {
     clinic: "index.html",
@@ -17,6 +17,7 @@ const clinicPages = {
 };
 
 const clinicIcons = Object.fromEntries(Object.entries({
+    search: Search, menu: Menu, close: X, arrow: ArrowRight, external: ArrowUpRight, calendar: CalendarDays, next: ChevronRight,
     bandage: Bandage,
     checklist: ClipboardList,
     results: FileText,
@@ -38,7 +39,7 @@ const clinicIcons = Object.fromEntries(Object.entries({
 
 const clinicFonts = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" />`;
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;1,400&amp;display=swap" />`;
 
 function clinicPart(name: string) {
     return readFileSync(resolve(__dirname, "clinic", name), "utf8");
@@ -58,6 +59,9 @@ export default defineConfig({
                 const header = clinicPart("header.html")
                     .replace(navLink, `${navLink} aria-current="page"`)
                     .replace(reportLink, `${reportLink} aria-current="page"`);
+                if (process.env.VITE_SHIFA_DEMO_ONLY === "true") {
+                    html = html.replace('src="https://carmen.smartservice.ca/reports/"', 'src="/carmen/"');
+                }
                 return html
                     .replace("<!-- clinic-styles -->", () => `${clinicFonts}\n<style>\n${clinicPart("styles.css")}</style>`)
                     .replace("<!-- clinic-header -->", () => header)

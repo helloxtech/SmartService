@@ -7,16 +7,26 @@
     <meta name="robots" content="noindex" />
     <title>Search | Shifa Medical Clinic</title>
     <!-- clinic-styles -->
+    <link rel="stylesheet" href="/clinic/forms.css" />
   </head>
   <body>
     <!-- clinic-header -->
-    <main id="main">
-      <section class="search-page">
+    <main id="main" class="patient-utility-page">
+      <section class="patient-utility-hero">
         <div class="shell">
-          <h1>Search the clinic</h1>
-          <p class="search-summary" id="search-summary" aria-live="polite"></p>
-          <div class="search-results" id="search-results"></div>
+          <p class="patient-eyebrow">Clinic information</p>
+          <h1>Find what you need</h1>
+          <p>Search services, your care team, visit preparation, shared reports, and ways to contact the clinic.</p>
+          <form class="patient-search-form" role="search" action="/search/" method="get">
+            <label for="clinic-search-input">Search Shifa Medical Clinic</label>
+            <div><input id="clinic-search-input" name="q" type="search" autocomplete="off" placeholder="Try “Dr. Malik”, “hours”, or “vaccines”" /><button class="button button-accent" type="submit">Search <span aria-hidden="true">→</span></button></div>
+          </form>
         </div>
+      </section>
+      <section class="shell patient-results-section" aria-labelledby="search-summary">
+        <p class="search-summary" id="search-summary" aria-live="polite"></p>
+        <div class="search-results" id="search-results"></div>
+        <p class="search-report-link">Have a Carmen Health QR code or four-digit report code? <a class="text-link" href="/reports/">View shared report <span aria-hidden="true">→</span></a></p>
       </section>
     </main>
     <!-- clinic-footer -->

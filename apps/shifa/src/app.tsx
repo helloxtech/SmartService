@@ -32,6 +32,8 @@ export function App()
     const [access, setAccess] = useState<Access>({ kind: "entry" });
     const [code, setCode] = useState("");
     const [busy, setBusy] = useState(false);
+    const codeInput = useRef<HTMLInputElement | null>(null);
+    const restoreCodeFocus = useRef(false);
     const active = useRef<AbortController | null>(null);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const expiry = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,11 +44,12 @@ export function App()
     /**
      * close
      * ----------------
-     * Clears all credentials, pending requests and visible health data.
+     * Clears all credentials, pending requests and visible health data, returning
+     * keyboard users to report-code entry only after an intentional report close.
      *
      * October 28, 2026: Created by Forrest Zhang for Shifa health reports
      */
-    function close(unavailable = false, restartPairing = false)
+    function close(unavailable = false, restartPairing = false, returnFocusToCode = false)
     {
         active.current?.abort(); active.current = null;
         if (timer.current) clearTimeout(timer.current);
@@ -54,6 +57,8 @@ export function App()
         pairingActive.current?.abort(); pairingActive.current = null;
         if (pairingTimer.current) clearTimeout(pairingTimer.current);
         if (!demoOnly) setPairing({ kind: "unavailable" });
+        if (returnFocusToCode) restoreCodeFocus.current = true;
+        setCode("");
         setAccess({ kind: unavailable ? "unavailable" : "entry" }); setBusy(false);
         if (restartPairing && !demoOnly)
         {
@@ -63,6 +68,13 @@ export function App()
             }, 0);
         }
     }
+    useEffect(() =>
+    {
+        if ((access.kind !== "entry" && access.kind !== "unavailable") || !restoreCodeFocus.current) return;
+        restoreCodeFocus.current = false;
+        const frame = requestAnimationFrame(() => codeInput.current?.focus());
+        return () => cancelAnimationFrame(frame);
+    }, [access.kind]);
     useEffect(() =>
     {
         const hide = () => close();
@@ -230,14 +242,14 @@ export function App()
         }
     }
     return access.kind === "report"
-        ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close(false, true)} expiresAt={access.expiresAt} /></Suspense>
+        ? <Suspense fallback={<p className="loading">{zh ? "正在打开报告…" : "Opening report…"}</p>}><ReportDashboard report={access.report} demo={access.demo} language={language} close={() => close(false, true, true)} expiresAt={access.expiresAt} /></Suspense>
         : <main className="entry"><section className={`entry-card${!demoOnly && access.kind !== "waiting" ? " entry-card--pairing" : ""}`}>
             <header className="entry-heading">
                 <span className="carmen-brand">Carmen Health</span>
                 <h1>{access.kind === "waiting" ? (zh ? "核对后即可查看" : "Ready for patient approval") : (zh ? "查看共享报告" : "View a shared report")}</h1>
             </header>
             {access.kind === "waiting" ? <><p>{zh ? "请让患者核对下面的短语，并在 Carmen 中点击“允许”。" : "Ask the patient to match this phrase and tap Allow in Carmen."}</p><div className="phrase">{access.phrase}</div><p className="muted">{zh ? "此请求约两分钟后过期。请确认患者手机收到相同短语；否则重新核对代码。" : "This request expires in about two minutes. If the phone does not show this phrase, check the code again."}</p><button className="text-button" onClick={() => close(false, true)}> {zh ? "重新输入" : "Enter another code"}</button></> : <>
-                <p className="entry-intro">{demoOnly ? "Enter the demo code to open a sample report." : "Ask the patient to scan this QR code in Carmen Health, or enter their four-digit report code yourself. No sign-in required."}</p>
+                <p className="entry-intro">{demoOnly ? "Enter 1234 to explore a fictional patient’s report." : "Ask the patient to scan this QR code in Carmen Health, or enter their four-digit report code yourself. No sign-in required."}</p>
                 {access.kind === "unavailable" && <p role="alert" className="error">{zh ? "访问已结束或暂时无法连接，请重新核对代码。" : "Report access has ended or is temporarily unavailable."}</p>}
                 <div className="entry-options">
                     <form onSubmit={(event) =>
@@ -256,7 +268,7 @@ export function App()
                                 </div>
                             </details>
                         </div>
-                        <input id="patient-code" value={code} inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder="0000" autoComplete="off" onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 4))} />
+                        <input ref={codeInput} id="patient-code" value={code} inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder="0000" autoComplete="off" onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 4))} />
                         <button disabled={busy || code.length !== 4 || (demoOnly && code !== demoCode)}>{busy ? (zh ? "正在连接…" : "Connecting…") : (demoOnly ? "Open demo report" : "Request report access")}</button>
                     </form>
                     {!demoOnly && <aside className="entry-pairing" aria-live="polite" aria-labelledby="pairing-heading">
@@ -272,7 +284,7 @@ export function App()
                         </>}
                     </aside>}
                 </div>
-                <p className="privacy-note">{demoOnly ? "All demo records are fictional. This site currently does not accept patient reports." : "Everyday records stay on the patient's phone. Only a selected snapshot is uploaded, with access ending and server deletion following expiry."}</p>
+                <p className="privacy-note">{demoOnly ? <>Preview only. For a patient’s report or QR pairing, use the <a className="entry-live" href="https://carmen.smartservice.ca/reports/" target="_blank" rel="noopener noreferrer">live Carmen Health page ↗</a>.</> : "Everyday records stay on the patient's phone. Only a selected snapshot is uploaded, with access ending and server deletion following expiry."}</p>
             </>}
         </section></main>;
 }

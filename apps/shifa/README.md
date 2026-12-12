@@ -1,6 +1,28 @@
 # Shifa visit reports
 
-## December 11, 2026 — Independent Shifa V2 review
+## December 11, 2026 — Shifa V2 and Carmen production release
+
+Production serves `shifa-live` source `d7ebe1a` from the standard build on Worker
+`shifa-health-reports`, version `94de8dae-937a-4ab4-a270-dcfa64f3dd39` at 100%.
+The previous version `434ed2cf-35cb-4ad1-b708-02bf7fee934b` is the rollback target.
+The Shifa site embeds https://carmen.smartservice.ca/reports/ for both four-digit
+access and QR pairing. Keep `VITE_SHIFA_DEMO_ONLY` unset for production.
+The API, production databases, routes and native app were unchanged.
+
+Verified all 30 served files against the tested build. The 19 web tests, seven
+routing/contact tests and ten isolated database sharing tests passed. Both
+desktop and mobile browser checks covered search, booking demo, form validation,
+and opening and closing the sample report. A synthetic inquiry was stored in
+isolated PostgreSQL only. No production inquiry was submitted.
+
+The production QR image decoded from the rendered Shifa page at 1440 and 390 px
+and the direct Carmen page at 390 px. A test client used the displayed QR to
+pair a synthetic share without typing a code. Revocation closed the browser
+report in 2.8 seconds. The live entry replaced an unused QR automatically after
+122 seconds and the replacement decoded successfully. This check did not use a
+physical iPhone camera.
+
+## December 11, 2026 — Independent Shifa V2 review (before release)
 
 The active clinic stays on `shifa-live` at `eec22cf` for this review. The
 `codex/shifa-independent-v2` branch is an alternative, with no production

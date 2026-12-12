@@ -80,7 +80,6 @@ it("resolves Vancouver DST midnights and shared scope accurately", () =>
     expect(scoped.readings.length).toBeGreaterThan(0);
     expect(scoped.readings.every((item) => item.context === "Before breakfast")).toBe(true);
     expect(scoped.events.every((item) => localDay(item.timestamp, demoReport.timezone) >= "2026-10-01" && localDay(item.timestamp, demoReport.timezone) <= "2026-10-07")).toBe(true);
-    expect(demoReport.metrics.length).toBe(24);
 });
 
 it("sorts absolute instants across different recorded UTC offsets", () =>

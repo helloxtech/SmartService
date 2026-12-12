@@ -30,9 +30,11 @@ The embedded sample passed at 320, 390, 768, 1024 and 1440 px in Chromium and
 390 px in WebKit, including dates, concern selection, measurements, record view
 and return focus. Mock responses exercised QR renewal, approval, revocation,
 four-digit phrase approval and expiry. The demo assets passed 209 internal path
-and fragment checks across nine pages. The existing model suite has 18 passes
-and one fixture discrepancy in `src/report-model.test.ts` (24 expected vs 18
-in `src/demo.ts`). Reconcile the intended sample coverage before release.
+and fragment checks across nine pages. All 19 frontend tests and the TypeScript
+check passed. The October 29 realism revision (02b06cf) removed six measures.
+The V2 demo test now verifies the 18 retained IDs and rejects duplicates.
+The previous 24-measure check was misplaced in the Vancouver DST test.
+This validation correction leaves the demo, report service and patient data unchanged.
 Before replacing V1, recheck real device pairing and revocation with an
 authorized synthetic share, and verify clinic delivery in an approved test target.
 
@@ -88,7 +90,7 @@ pnpm --filter @shifa/web typecheck
 pnpm --filter @shifa/api build
 ```
 
-Open `http://127.0.0.1:5180` and enter **1234**. This reserved code loads a public synthetic fixture locally: 24 measurement types over 180 days, 2,911 readings, paired blood pressure, measurement context, eight lab checkpoints, six ongoing concerns and 932 timeline events (401 symptom updates, 360 medication entries, 64 test events, 63 recorded actions, 26 notes and 18 visit summaries). It never retrieves a private patient's report.
+Open `http://127.0.0.1:5180` and enter **1234**. This reserved code loads a local synthetic example with 18 measurement types over 180 days, including paired blood pressure and eight lab measures. Six concerns have distinct histories with gaps and follow-up records. It never retrieves a private patient's report.
 
 For the real approval flow, first prepare the isolated database in `../shifa-api/README.md`. Then run `pnpm --filter @shifa/api dev:local` from the repository root. This server binds only loopback on port 8789 and uses synthetic keys. Never use real health data with this validation server. The Vite proxy forwards `/api/shifa` to it. The Carmen Debug simulator accepts the loopback-only `SHIFA_API_BASE_URL` environment override; Release uses the proposed HTTPS hostname.
 
@@ -119,7 +121,7 @@ The revised canvas has a compact measurement rail, consistent summary cards, one
 
 Browser verification exercised handle dragging, whole-range panning, keyboard adjustment, quick ranges, manual single-day input, source filtering, chart drag ordering, focus mode and linked raw records. The 390px viewport has no horizontal page overflow. New local synthetic review artifacts: `shifa-powerbi-overview.png`, `shifa-powerbi-selected.png`, `shifa-powerbi-mobile.png` in this task's `implementation` folder. Prior API/native test evidence is unchanged; this revision changes only the report frontend. Production deployment remains pending authorization and the prerequisites above.
 
-## Expanded demo data — October 28, 2026 PDT
+## Expanded demo data — October 28, 2026 PDT (superseded October 29)
 
 The user requested complete, rich sample content, especially symptom follow-up. All 24 measures now have observations in each 7/30/90-day preset. Six symptom scenarios include onset, changing severity, duration/context, recorded actions, visit notes and questions; each has a daily update throughout the most recent 30 days, so recent single-day selections remain useful. Morning/evening medication history includes recorded missed entries; lab values also appear as timeline events. These are synthetic scenarios only, with no real patient data, prescription or inferred diagnosis. Genuine report filtering and missing-data behavior remain unchanged.
 

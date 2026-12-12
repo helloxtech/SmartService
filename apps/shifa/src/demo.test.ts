@@ -6,6 +6,14 @@ describe("complete public demonstration report", () =>
 {
     it("keeps measurement history useful without inventing readings in every recent range", () =>
     {
+        const expectedMetricIds = [
+            "bp", "glucose", "heart", "weight", "oxygen", "temperature", "sleep", "steps", "activity", "waist",
+            "a1c", "ldl", "hdl", "triglycerides", "creatinine", "egfr", "hemoglobin", "tsh",
+        ];
+        const metricIds = demoReport.metrics.map((metric) => metric.id);
+        expect(metricIds).toHaveLength(expectedMetricIds.length);
+        expect(new Set(metricIds)).toEqual(new Set(expectedMetricIds));
+
         const end = localDay(demoReport.period.end, demoReport.timezone);
         const recent = filteredReport(demoReport, shiftDay(end, -6), end, "all", "all");
         for (const metric of demoReport.metrics)
